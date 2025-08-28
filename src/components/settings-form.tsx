@@ -117,8 +117,8 @@ export function SettingsForm() {
 
   return (
     <div className="space-y-8">
-      <div className="grid gap-8 md:grid-cols-[1fr_2fr]">
-        <div className="space-y-8 md:col-start-2">
+      <div className="grid gap-8">
+        <div className="space-y-8">
           {/* Account & Identity */}
           <SettingsSection
             icon={<UserCircle className="size-8 text-primary" />}
@@ -351,3 +351,5 @@ export function SettingsForm() {
     </div>
   );
 }
+
+    
