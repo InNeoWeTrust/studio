@@ -1,6 +1,9 @@
+
 "use client";
 
-import { useState, useMemo, useCallback } from "react";
+import { useState, useMemo, useCallback, useEffect } from "react";
+import Link from 'next/link';
+import { Settings } from 'lucide-react';
 import {
   SidebarProvider,
   Sidebar,
@@ -8,17 +11,19 @@ import {
   SidebarContent,
   SidebarSeparator,
   SidebarTrigger,
+  SidebarFooter,
 } from "@/components/ui/sidebar";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { AppHeader } from "@/components/app-header";
 import MapView from "@/components/map-view";
 import { AlertCard } from "@/components/alert-card";
-import { AlertFilters } from "@/components/alert-filters";
 import { MOCK_ALERTS, ALERT_CATEGORIES, type AlertCategory } from "@/lib/data";
 import type { Alert } from "@/lib/types";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Button } from "./ui/button";
+
+const LOCAL_STORAGE_KEY = "voz-alerts-categories";
 
 export default function MainPage() {
   const { toast } = useToast();
@@ -27,16 +32,18 @@ export default function MainPage() {
   );
   const [selectedAlert, setSelectedAlert] = useState<Alert | null>(null);
 
-  const handleCategoryChange = useCallback((category: AlertCategory, isSelected: boolean) => {
-    setSelectedCategories((prev) => {
-      const newSet = new Set(prev);
-      if (isSelected) {
-        newSet.add(category);
-      } else {
-        newSet.delete(category);
+  useEffect(() => {
+    const stored = localStorage.getItem(LOCAL_STORAGE_KEY);
+    if (stored) {
+       try {
+        const parsed = JSON.parse(stored);
+        if (Array.isArray(parsed)) {
+            setSelectedCategories(new Set(parsed));
+        }
+      } catch (error) {
+        console.error("Failed to parse categories from local storage", error);
       }
-      return newSet;
-    });
+    }
   }, []);
 
   const handleAlertSelect = useCallback((alert: Alert) => {
@@ -58,11 +65,6 @@ export default function MainPage() {
       <Sidebar collapsible="icon">
         <AppHeader />
         <SidebarSeparator />
-        <AlertFilters
-          selectedCategories={selectedCategories}
-          onCategoryChange={handleCategoryChange}
-        />
-        <SidebarSeparator />
         <SidebarContent>
           <ScrollArea className="h-full">
             <div className="p-4 space-y-3">
@@ -72,6 +74,15 @@ export default function MainPage() {
             </div>
           </ScrollArea>
         </SidebarContent>
+        <SidebarSeparator />
+        <SidebarFooter className="p-2">
+            <Button variant="ghost" asChild>
+                <Link href="/settings" className="flex items-center gap-2">
+                    <Settings className="size-5" />
+                    <span>Settings</span>
+                </Link>
+            </Button>
+        </SidebarFooter>
         <div className="flex items-center justify-center p-2">
             <SidebarTrigger />
         </div>
