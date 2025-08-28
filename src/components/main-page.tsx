@@ -118,7 +118,7 @@ export default function MainPage() {
           <MapView alerts={MOCK_ALERTS} selectedAlert={selectedAlert} onMarkerClick={handleAlertSelect} />
 
           <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10">
-            <Button asChild size="lg">
+            <Button asChild size="lg" variant="destructive">
                 <Link href="/live" className="flex items-center gap-2 shadow-2xl">
                     <Radio className="size-5" />
                     <span>Go Live</span>
@@ -130,7 +130,7 @@ export default function MainPage() {
             <div className="absolute bottom-20 left-1/2 -translate-x-1/2 w-full max-w-sm">
                  <Card className="bg-background/90 backdrop-blur-sm">
                     <CardHeader>
-                        <CardTitle className="text-lg">{selectedAlert.title}</CardTitle>
+                        <CardTitle>{selectedAlert.title}</CardTitle>
                     </CardHeader>
                     <CardContent>
                         <p className="text-sm text-muted-foreground">{selectedAlert.description}</p>
