@@ -35,12 +35,6 @@ export default function MainPage() {
   const { user, loading } = useAuth();
   const router = useRouter();
 
-  useEffect(() => {
-    if (!loading && !user) {
-      router.push('/login');
-    }
-  }, [user, loading, router]);
-  
   const handleAlertSelect = useCallback((alert: Alert) => {
     setSelectedAlert(alert);
     toast({
@@ -51,7 +45,7 @@ export default function MainPage() {
   
   const clearSelectedAlert = () => setSelectedAlert(null);
 
-  if (loading || !user) {
+  if (loading) {
     return (
       <div className="flex h-screen w-full items-center justify-center bg-background">
         <Logo className="size-24 animate-pulse" />
