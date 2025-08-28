@@ -1,7 +1,7 @@
 
 "use client";
 
-import type { FC } from "react";
+import { FC, useState, useEffect } from "react";
 import type { NewsArticle } from "@/lib/news-data";
 import {
   Card,
@@ -22,9 +22,15 @@ interface NewsCardProps {
 
 export const NewsCard: FC<NewsCardProps> = ({ article }) => {
   const isOfficial = article.type === "official";
-  const timeAgo = formatDistanceToNow(new Date(article.timestamp), {
-    addSuffix: true,
-  });
+  const [timeAgo, setTimeAgo] = useState("");
+
+  useEffect(() => {
+    setTimeAgo(
+        formatDistanceToNow(new Date(article.timestamp), {
+            addSuffix: true,
+        })
+    );
+  }, [article.timestamp]);
 
   const SourceIcon = isOfficial ? OfficialIcon : CommunityIcon;
 

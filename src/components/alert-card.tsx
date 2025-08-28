@@ -1,6 +1,7 @@
+
 "use client";
 
-import type { FC } from "react";
+import { FC, useState, useEffect } from "react";
 import type { Alert } from "@/lib/types";
 import {
   Card,
@@ -20,9 +21,15 @@ interface AlertCardProps {
 
 export const AlertCard: FC<AlertCardProps> = ({ alert, onSelect }) => {
   const isOfficial = alert.type === "official";
-  const timeAgo = formatDistanceToNow(new Date(alert.timestamp), {
-    addSuffix: true,
-  });
+  const [timeAgo, setTimeAgo] = useState("");
+
+  useEffect(() => {
+    setTimeAgo(
+      formatDistanceToNow(new Date(alert.timestamp), {
+        addSuffix: true,
+      })
+    );
+  }, [alert.timestamp]);
 
   return (
     <Card

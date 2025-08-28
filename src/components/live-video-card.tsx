@@ -1,7 +1,7 @@
 
 "use client";
 
-import type { FC } from "react";
+import { FC, useState, useEffect } from "react";
 import Image from "next/image";
 import { LiveVideo } from "@/lib/videos-data";
 import {
@@ -21,9 +21,16 @@ interface LiveVideoCardProps {
 }
 
 export const LiveVideoCard: FC<LiveVideoCardProps> = ({ video }) => {
-  const timeAgo = formatDistanceToNow(new Date(video.timestamp), {
-    addSuffix: true,
-  });
+  const [timeAgo, setTimeAgo] = useState("");
+
+  useEffect(() => {
+    setTimeAgo(
+        formatDistanceToNow(new Date(video.timestamp), {
+            addSuffix: true,
+        })
+    );
+  }, [video.timestamp]);
+
 
   return (
     <Card className="flex flex-col overflow-hidden transition-all hover:shadow-lg hover:-translate-y-1">
