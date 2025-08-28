@@ -1,6 +1,7 @@
 
 "use client";
 
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/hooks/use-auth";
 import { Button } from "@/components/ui/button";
@@ -17,12 +18,15 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Logo } from "@/components/icons";
 import { useToast } from "@/hooks/use-toast";
-import { useEffect } from "react";
 
 export default function LoginPage() {
-  const { user, signInAnonymously, loading } = useAuth();
+  const { user, signInAnonymously, loading, signUpWithEmail, signInWithEmail } = useAuth();
   const router = useRouter();
   const { toast } = useToast();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [isSignUp, setIsSignUp] = useState(false);
+
 
   useEffect(() => {
     if (user) {
@@ -49,14 +53,35 @@ export default function LoginPage() {
     }
   };
   
-  // Placeholder functions for other sign-in methods
   const handleGoogleSignIn = () => {
      toast({ variant: "destructive", title: "Not Implemented", description: "Google Sign-In is not yet available."});
   }
 
-  const handleEmailSignIn = (e: React.FormEvent) => {
+  const handleEmailAuth = async (e: React.FormEvent) => {
     e.preventDefault();
-    toast({ variant: "destructive", title: "Not Implemented", description: "Email Sign-In is not yet available."});
+    try {
+      if (isSignUp) {
+        await signUpWithEmail(email, password);
+        toast({
+          title: "Account Created",
+          description: "You have been successfully signed up.",
+        });
+      } else {
+        await signInWithEmail(email, password);
+        toast({
+          title: "Signed In",
+          description: "You have been successfully signed in.",
+        });
+      }
+      router.push("/");
+    } catch (error: any) {
+        toast({
+            variant: "destructive",
+            title: isSignUp ? "Sign Up Failed" : "Sign In Failed",
+            description: error.message || "An unexpected error occurred.",
+        });
+        console.error("Email auth error:", error);
+    }
   }
 
 
@@ -106,16 +131,24 @@ export default function LoginPage() {
                     <TabsTrigger value="google" onClick={handleGoogleSignIn}>Google</TabsTrigger>
                 </TabsList>
                 <TabsContent value="email">
-                    <form onSubmit={handleEmailSignIn} className="space-y-4 pt-4">
+                    <form onSubmit={handleEmailAuth} className="space-y-4 pt-4">
                          <div className="space-y-2">
                             <Label htmlFor="email">Email</Label>
-                            <Input id="email" type="email" placeholder="m@example.com" required />
+                            <Input id="email" type="email" placeholder="m@example.com" required value={email} onChange={(e) => setEmail(e.target.value)} />
                         </div>
                          <div className="space-y-2">
                             <Label htmlFor="password">Password</Label>
-                            <Input id="password" type="password" required />
+                            <Input id="password" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} />
                         </div>
-                        <Button type="submit" className="w-full">Sign In</Button>
+                        <Button type="submit" className="w-full">
+                            {isSignUp ? "Create Account" : "Sign In"}
+                        </Button>
+                         <p className="text-center text-sm text-muted-foreground">
+                            {isSignUp ? "Already have an account?" : "Don't have an account?"}{' '}
+                            <Button variant="link" type="button" onClick={() => setIsSignUp(!isSignUp)} className="p-0 h-auto">
+                                {isSignUp ? "Sign In" : "Sign Up"}
+                            </Button>
+                        </p>
                     </form>
                 </TabsContent>
             </Tabs>

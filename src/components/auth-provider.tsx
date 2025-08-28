@@ -2,7 +2,7 @@
 "use client";
 
 import { createContext, useState, useEffect, ReactNode } from "react";
-import { onAuthStateChanged, signInAnonymously, signOut, type User } from "firebase/auth";
+import { onAuthStateChanged, signInAnonymously, signOut, type User, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "@/lib/firebase";
 import { useRouter } from "next/navigation";
 
@@ -10,6 +10,8 @@ interface AuthContextType {
   user: User | null;
   loading: boolean;
   signInAnonymously: () => Promise<void>;
+  signUpWithEmail: (email: string, pass: string) => Promise<void>;
+  signInWithEmail: (email: string, pass: string) => Promise<void>;
   signOut: () => Promise<void>;
 }
 
@@ -45,6 +47,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   };
 
+  const handleSignUpWithEmail = async (email: string, pass: string) => {
+    try {
+        await createUserWithEmailAndPassword(auth, email, pass);
+    } catch (error) {
+        console.error("Error signing up with email:", error);
+        throw error;
+    }
+  }
+
+  const handleSignInWithEmail = async (email: string, pass: string) => {
+    try {
+        await signInWithEmailAndPassword(auth, email, pass);
+    } catch (error) {
+        console.error("Error signing in with email:", error);
+        throw error;
+    }
+  }
+
+
   const handleSignOut = async () => {
     try {
       await signOut(auth);
@@ -58,6 +79,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     user,
     loading,
     signInAnonymously: handleSignInAnonymously,
+    signUpWithEmail: handleSignUpWithEmail,
+    signInWithEmail: handleSignInWithEmail,
     signOut: handleSignOut,
   };
 
