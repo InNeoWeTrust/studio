@@ -26,13 +26,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       setUser(user);
       setLoading(false);
-      if (!user) {
-        // Redirect to login page if user is not logged in,
-        // but not if they are already on it.
-        if (window.location.pathname !== '/login') {
-            router.push('/login');
-        }
-      }
+      // if (!user) {
+      //   // Redirect to login page if user is not logged in,
+      //   // but not if they are already on it.
+      //   if (window.location.pathname !== '/login') {
+      //       router.push('/login');
+      //   }
+      // }
     });
 
     return () => unsubscribe();
