@@ -3,7 +3,7 @@
 
 import { useState, useMemo, useCallback, useEffect } from "react";
 import Link from 'next/link';
-import { Settings, Radio } from 'lucide-react';
+import { Settings, Radio, Newspaper } from 'lucide-react';
 import {
   SidebarProvider,
   Sidebar,
@@ -12,46 +12,23 @@ import {
   SidebarSeparator,
   SidebarTrigger,
   SidebarFooter,
+  SidebarMenu,
+  SidebarMenuItem,
+  SidebarMenuButton,
 } from "@/components/ui/sidebar";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { AppHeader } from "@/components/app-header";
 import MapView from "@/components/map-view";
 import { AlertCard } from "@/components/alert-card";
-import { MOCK_ALERTS, ALERT_CATEGORIES, type AlertCategory } from "@/lib/data";
+import { MOCK_ALERTS } from "@/lib/data";
 import type { Alert } from "@/lib/types";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Button } from "./ui/button";
-import { AlertFilters } from "./alert-filters";
-
-const LOCAL_STORAGE_KEY = "voz-alerts-categories";
 
 export default function MainPage() {
   const { toast } = useToast();
-  const [selectedCategories, setSelectedCategories] = useState<Set<AlertCategory>>(
-    new Set(ALERT_CATEGORIES)
-  );
   const [selectedAlert, setSelectedAlert] = useState<Alert | null>(null);
-
-  useEffect(() => {
-    const stored = localStorage.getItem(LOCAL_STORAGE_KEY);
-    if (stored) {
-       try {
-        const parsed = JSON.parse(stored);
-        if (Array.isArray(parsed)) {
-            setSelectedCategories(new Set(parsed));
-        }
-      } catch (error) {
-        console.error("Failed to parse categories from local storage", error);
-      }
-    }
-  }, []);
-  
-  useEffect(() => {
-    const categoriesToStore = JSON.stringify(Array.from(selectedCategories));
-    localStorage.setItem(LOCAL_STORAGE_KEY, categoriesToStore);
-  }, [selectedCategories]);
-
 
   const handleAlertSelect = useCallback((alert: Alert) => {
     setSelectedAlert(alert);
@@ -63,10 +40,6 @@ export default function MainPage() {
   
   const clearSelectedAlert = () => setSelectedAlert(null);
 
-  const filteredAlerts = useMemo(() => {
-    return MOCK_ALERTS.filter((alert) => selectedCategories.has(alert.category));
-  }, [selectedCategories]);
-
   return (
     <SidebarProvider>
       <Sidebar collapsible="icon">
@@ -75,9 +48,23 @@ export default function MainPage() {
         </div>
         <SidebarSeparator />
         <SidebarContent>
+            <SidebarMenu>
+                <SidebarMenuItem>
+                    <SidebarMenuButton href="/" isActive={true} tooltip="Map">
+                        <Newspaper />
+                        <span>Alerts Feed</span>
+                    </SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                    <SidebarMenuButton href="/news" tooltip="News">
+                        <Newspaper />
+                        <span>News</span>
+                    </SidebarMenuButton>
+                </SidebarMenuItem>
+            </SidebarMenu>
           <ScrollArea className="h-full">
             <div className="p-4 space-y-3">
-              {filteredAlerts.map((alert) => (
+              {MOCK_ALERTS.map((alert) => (
                 <AlertCard key={alert.id} alert={alert} onSelect={handleAlertSelect} />
               ))}
             </div>
@@ -98,7 +85,7 @@ export default function MainPage() {
       </Sidebar>
       <SidebarInset>
         <div className="relative h-full w-full">
-          <MapView alerts={filteredAlerts} selectedAlert={selectedAlert} onMarkerClick={handleAlertSelect} />
+          <MapView alerts={MOCK_ALERTS} selectedAlert={selectedAlert} onMarkerClick={handleAlertSelect} />
 
           <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10">
             <Button asChild size="lg">
