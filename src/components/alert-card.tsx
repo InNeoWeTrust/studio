@@ -24,26 +24,29 @@ export const AlertCard: FC<AlertCardProps> = ({ alert, onSelect }) => {
   const [timeAgo, setTimeAgo] = useState("");
 
   useEffect(() => {
-    setTimeAgo(
-      formatDistanceToNow(new Date(alert.timestamp), {
-        addSuffix: true,
-      })
-    );
+    // This check is important to prevent hydration errors in Next.js
+    if (typeof window !== "undefined") {
+        setTimeAgo(
+            formatDistanceToNow(new Date(alert.timestamp), {
+                addSuffix: true,
+            })
+        );
+    }
   }, [alert.timestamp]);
 
   return (
     <Card
-      className="cursor-pointer transition-all hover:shadow-md hover:-translate-y-0.5"
+      className="cursor-pointer transition-all hover:shadow-md hover:bg-muted/50"
       onClick={() => onSelect(alert)}
     >
-      <CardHeader>
-        <div className="flex items-start justify-between gap-4">
+      <CardHeader className="p-3">
+        <div className="flex items-start justify-between gap-3">
           <div className="flex-grow">
-            <CardTitle className="text-base font-bold flex items-center gap-2">
+            <CardTitle className="text-sm font-bold flex items-center gap-2 leading-snug">
               {isOfficial ? (
-                <OfficialIcon className="size-5 text-primary" />
+                <OfficialIcon className="size-4 text-primary" />
               ) : (
-                <CommunityIcon className="size-5 text-accent-foreground" />
+                <CommunityIcon className="size-4 text-accent-foreground" />
               )}
               {alert.title}
             </CardTitle>
@@ -54,8 +57,8 @@ export const AlertCard: FC<AlertCardProps> = ({ alert, onSelect }) => {
           </Badge>
         </div>
       </CardHeader>
-      <CardContent>
-        <p className="text-sm text-muted-foreground">{alert.description}</p>
+      <CardContent className="px-3 pb-3">
+        <p className="text-xs text-muted-foreground line-clamp-2">{alert.description}</p>
       </CardContent>
     </Card>
   );
