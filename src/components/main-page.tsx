@@ -8,7 +8,6 @@ import {
   SidebarContent,
   SidebarSeparator,
   SidebarTrigger,
-  SidebarRail,
 } from "@/components/ui/sidebar";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { AppHeader } from "@/components/app-header";
@@ -73,9 +72,9 @@ export default function MainPage() {
             </div>
           </ScrollArea>
         </SidebarContent>
-        <SidebarRail>
+        <div className="flex items-center justify-center p-2">
             <SidebarTrigger />
-        </SidebarRail>
+        </div>
       </Sidebar>
       <SidebarInset>
         <div className="relative h-full w-full">
