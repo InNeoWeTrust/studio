@@ -25,8 +25,9 @@ import type { Alert } from "@/lib/types";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Button } from "./ui/button";
-import { AlertFilters } from "./alert-filters";
 import { type AlertCategory } from "@/lib/data";
+
+const LOCAL_STORAGE_KEY = "voz-alerts-categories";
 
 
 export default function MainPage() {
@@ -35,21 +36,29 @@ export default function MainPage() {
   const [selectedCategories, setSelectedCategories] = useState<Set<AlertCategory>>(
     new Set()
   );
-
-  const handleCategoryChange = (category: AlertCategory, isSelected: boolean) => {
-    setSelectedCategories(prev => {
-      const newSet = new Set(prev);
-      if (isSelected) {
-        newSet.add(category);
-      } else {
-        newSet.delete(category);
+  
+  useEffect(() => {
+    const stored = localStorage.getItem(LOCAL_STORAGE_KEY);
+    if (stored) {
+      try {
+        const parsed = JSON.parse(stored);
+        if (Array.isArray(parsed)) {
+          setSelectedCategories(new Set(parsed));
+        }
+      } catch (error) {
+        console.error("Failed to parse categories from local storage", error);
+        // If parsing fails, maybe default to all categories
+        setSelectedCategories(new Set());
       }
-      return newSet;
-    });
-  };
+    } else {
+        // If nothing is in local storage, default to all categories selected
+        setSelectedCategories(new Set());
+    }
+  }, []);
+
 
   const filteredAlerts = useMemo(() => {
-    if (selectedCategories.size === 0) {
+     if (selectedCategories.size === 0) {
       return MOCK_ALERTS;
     }
     return MOCK_ALERTS.filter(alert => selectedCategories.has(alert.category));
@@ -70,6 +79,9 @@ export default function MainPage() {
       <Sidebar collapsible="icon">
         <div className="flex items-center justify-between p-2">
           <AppHeader />
+           <div className="hidden group-data-[collapsible=icon]:block">
+             <SidebarTrigger />
+          </div>
         </div>
         <SidebarSeparator />
         <SidebarContent>
@@ -93,10 +105,6 @@ export default function MainPage() {
                     </SidebarMenuButton>
                 </SidebarMenuItem>
             </SidebarMenu>
-             <AlertFilters 
-                selectedCategories={selectedCategories}
-                onCategoryChange={handleCategoryChange}
-             />
           <ScrollArea className="h-full">
             <div className="p-4 space-y-3">
               {filteredAlerts.map((alert) => (
@@ -114,7 +122,7 @@ export default function MainPage() {
                 </Link>
             </Button>
         </SidebarFooter>
-        <div className="flex items-center justify-center p-2">
+         <div className="flex items-center justify-center p-2 group-data-[collapsible=icon]:hidden">
             <SidebarTrigger />
         </div>
       </Sidebar>
