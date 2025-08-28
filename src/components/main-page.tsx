@@ -3,7 +3,7 @@
 
 import { useState, useMemo, useCallback, useEffect } from "react";
 import Link from 'next/link';
-import { Settings } from 'lucide-react';
+import { Settings, Radio } from 'lucide-react';
 import {
   SidebarProvider,
   Sidebar,
@@ -45,6 +45,12 @@ export default function MainPage() {
       }
     }
   }, []);
+  
+  useEffect(() => {
+    const categoriesToStore = JSON.stringify(Array.from(selectedCategories));
+    localStorage.setItem(LOCAL_STORAGE_KEY, categoriesToStore);
+  }, [selectedCategories]);
+
 
   const handleAlertSelect = useCallback((alert: Alert) => {
     setSelectedAlert(alert);
@@ -63,7 +69,15 @@ export default function MainPage() {
   return (
     <SidebarProvider>
       <Sidebar collapsible="icon">
-        <AppHeader />
+        <div className="flex items-center justify-between p-2">
+          <AppHeader />
+          <Button variant="ghost" asChild>
+            <Link href="/live" className="flex items-center gap-2">
+              <Radio className="size-5 text-red-500" />
+              <span>Go Live</span>
+            </Link>
+          </Button>
+        </div>
         <SidebarSeparator />
         <SidebarContent>
           <ScrollArea className="h-full">
