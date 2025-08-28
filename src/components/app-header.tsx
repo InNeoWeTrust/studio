@@ -10,7 +10,7 @@ export function AppHeader() {
           Voz
         </h1>
         <p className="text-[10px] text-sidebar-primary leading-tight drop-shadow-sm">
-          It takes a village to protect one
+          Your Voice. Your Safety. Our Community
         </p>
       </div>
     </div>
