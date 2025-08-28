@@ -2,7 +2,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
@@ -39,7 +38,10 @@ import {
   Award,
   Palette,
   HelpCircle,
+  LogOut,
+  UserPlus
 } from "lucide-react";
+import { useAuth } from "@/hooks/use-auth";
 
 const LOCAL_STORAGE_KEY = "voz-alerts-categories";
 
@@ -67,11 +69,11 @@ const SettingsSection = ({
 );
 
 export function SettingsForm() {
+  const { user, signOut } = useAuth();
   const [selectedCategories, setSelectedCategories] = useState<Set<AlertCategory>>(
     new Set(ALERT_CATEGORIES)
   );
   const [radius, setRadius] = useState([5]);
-  const router = useRouter();
   const { toast } = useToast();
 
   useEffect(() => {
@@ -112,8 +114,18 @@ export function SettingsForm() {
       title: "Settings Saved",
       description: "Your alert filter preferences have been updated.",
     });
-    // We don't navigate away anymore to allow other settings to be changed.
   };
+  
+  const handleSignOut = async () => {
+    try {
+      await signOut();
+      toast({ title: "Signed Out", description: "You have been successfully signed out." });
+      // The auth provider will redirect to the login page.
+    } catch (error) {
+      toast({ variant: "destructive", title: "Sign Out Failed", description: "Could not sign you out. Please try again."});
+    }
+  }
+
 
   return (
     <div className="space-y-8">
@@ -129,23 +141,35 @@ export function SettingsForm() {
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-4">
                   <Avatar>
-                    <AvatarImage src="https://picsum.photos/100" />
-                    <AvatarFallback>U</AvatarFallback>
+                    <AvatarImage src={user?.photoURL || undefined} />
+                    <AvatarFallback>
+                      {user?.isAnonymous ? "A" : user?.email?.charAt(0).toUpperCase() || "U"}
+                    </AvatarFallback>
                   </Avatar>
                   <div>
-                    <p className="font-semibold">Username</p>
-                    <p className="text-xs text-muted-foreground">
-                      Anonymous User
+                    <p className="font-semibold">
+                      {user?.isAnonymous ? "Anonymous User" : user?.displayName || user?.email}
+                    </p>
+                    <p className="text-xs text-muted-foreground break-all">
+                      UID: {user?.uid}
                     </p>
                   </div>
                 </div>
-                <Button variant="outline" size="sm">
-                  Edit Profile
-                </Button>
+                {user?.isAnonymous ? (
+                    <Button variant="outline" size="sm">
+                       <UserPlus className="mr-2"/>
+                       Link Account
+                    </Button>
+                ) : (
+                    <Button variant="outline" size="sm">
+                      Edit Profile
+                    </Button>
+                )}
               </div>
               <div className="flex items-center justify-between">
-                <Label>Login Method</Label>
-                <Button variant="destructive" size="sm">
+                <Label>{user?.isAnonymous ? "Anonymous Session" : "Login Method"}</Label>
+                <Button variant="destructive" size="sm" onClick={handleSignOut}>
+                  <LogOut className="mr-2"/>
                   Logout
                 </Button>
               </div>
@@ -227,7 +251,7 @@ export function SettingsForm() {
           >
             <div className="space-y-4">
                <div className="flex items-center justify-between">
-                    <Label htmlFor="anonymous-mode">Anonymous Mode</Label>
+                    <Label htmlFor="anonymous-mode">Anonymous Mode While Streaming</Label>
                     <Switch id="anonymous-mode" defaultChecked/>
                 </div>
                 <div className="flex items-center justify-between">

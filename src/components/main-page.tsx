@@ -3,6 +3,7 @@
 
 import { useState, useMemo, useCallback, useEffect } from "react";
 import Link from 'next/link';
+import { useRouter } from "next/navigation";
 import { Settings, Radio, Newspaper, Video, Users } from 'lucide-react';
 import {
   SidebarProvider,
@@ -25,10 +26,20 @@ import type { Alert } from "@/lib/types";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Button } from "./ui/button";
+import { useAuth } from "@/hooks/use-auth";
+import { Logo } from "@/components/icons";
 
 export default function MainPage() {
   const { toast } = useToast();
   const [selectedAlert, setSelectedAlert] = useState<Alert | null>(null);
+  const { user, loading } = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!loading && !user) {
+      router.push('/login');
+    }
+  }, [user, loading, router]);
   
   const handleAlertSelect = useCallback((alert: Alert) => {
     setSelectedAlert(alert);
@@ -39,6 +50,14 @@ export default function MainPage() {
   }, [toast]);
   
   const clearSelectedAlert = () => setSelectedAlert(null);
+
+  if (loading || !user) {
+    return (
+      <div className="flex h-screen w-full items-center justify-center bg-background">
+        <Logo className="size-24 animate-pulse" />
+      </div>
+    );
+  }
 
   return (
     <SidebarProvider>
