@@ -40,10 +40,10 @@ export const AlertCard: FC<AlertCardProps> = ({ alert, onSelect }) => {
 
   return (
     <Card
-      className="cursor-pointer transition-all hover:shadow-md hover:bg-muted/50"
+      className="cursor-pointer transition-all hover:shadow-md hover:bg-muted/50 border-transparent"
       onClick={() => onSelect(alert)}
     >
-      <CardHeader className="p-3">
+      <CardHeader className="p-2">
         <div className="flex items-start justify-between gap-3">
           <div className="flex-grow">
             <div className="flex items-center justify-between">
@@ -73,7 +73,7 @@ export const AlertCard: FC<AlertCardProps> = ({ alert, onSelect }) => {
           </Badge>
         </div>
       </CardHeader>
-      <CardContent className="px-3 pb-3">
+      <CardContent className="px-2 pb-2">
         <p className="text-xs text-muted-foreground line-clamp-2">{alert.description}</p>
       </CardContent>
     </Card>
