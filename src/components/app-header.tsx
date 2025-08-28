@@ -8,7 +8,7 @@ export function AppHeader() {
         <h1 className="text-2xl font-bold tracking-tight text-foreground">
           Voz
         </h1>
-        <p className="text-xs text-muted-foreground">
+        <p className="text-xs text-foreground drop-shadow-sm">
           It takes a village to protect one
         </p>
       </div>
