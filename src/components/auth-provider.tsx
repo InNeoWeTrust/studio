@@ -2,8 +2,8 @@
 "use client";
 
 import { createContext, useState, useEffect, ReactNode } from "react";
-import { onAuthStateChanged, signInAnonymously, signOut, type User, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "firebase/auth";
-import { auth } from "@/lib/firebase";
+import { onAuthStateChanged, signInAnonymously, signOut, type User, createUserWithEmailAndPassword, signInWithEmailAndPassword, type Auth } from "firebase/auth";
+import { getAuth } from "@/lib/firebase";
 import { useRouter } from "next/navigation";
 
 interface AuthContextType {
@@ -20,10 +20,15 @@ export const AuthContext = createContext<AuthContextType | undefined>(undefined)
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
+  const [auth, setAuth] = useState<Auth | null>(null);
   const router = useRouter();
 
+
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
+    const authInstance = getAuth();
+    setAuth(authInstance);
+
+    const unsubscribe = onAuthStateChanged(authInstance, (user) => {
       setUser(user);
       setLoading(false);
     });
@@ -32,6 +37,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, [router]);
 
   const handleSignInAnonymously = async () => {
+    if (!auth) return;
     try {
       await signInAnonymously(auth);
     } catch (error) {
@@ -41,6 +47,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const handleSignUpWithEmail = async (email: string, pass: string) => {
+    if (!auth) return;
     try {
         await createUserWithEmailAndPassword(auth, email, pass);
     } catch (error) {
@@ -50,6 +57,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }
 
   const handleSignInWithEmail = async (email: string, pass: string) => {
+    if (!auth) return;
     try {
         await signInWithEmailAndPassword(auth, email, pass);
     } catch (error) {
@@ -60,6 +68,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
 
   const handleSignOut = async () => {
+    if (!auth) return;
     try {
       await signOut(auth);
     } catch (error) {
