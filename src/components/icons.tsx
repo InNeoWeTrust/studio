@@ -1,6 +1,6 @@
 
 import type { SVGProps } from "react";
-import { Megaphone, Users, Radio, CircleUserRound, Shield, Newspaper } from "lucide-react";
+import { Megaphone, Users, Radio, CircleUserRound, Shield, Newspaper, Video } from "lucide-react";
 
 export const Logo = (props: SVGProps<SVGSVGElement>) => (
   <svg
@@ -61,4 +61,4 @@ export const Logo = (props: SVGProps<SVGSVGElement>) => (
 
 export const OfficialIcon = Megaphone;
 export const CommunityIcon = Users;
-export { Radio, CircleUserRound, Shield, Newspaper };
+export { Radio, CircleUserRound, Shield, Newspaper, Video };

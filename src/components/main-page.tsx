@@ -3,7 +3,7 @@
 
 import { useState, useMemo, useCallback, useEffect } from "react";
 import Link from 'next/link';
-import { Settings, Radio, Newspaper } from 'lucide-react';
+import { Settings, Radio, Newspaper, Video } from 'lucide-react';
 import {
   SidebarProvider,
   Sidebar,
@@ -25,10 +25,35 @@ import type { Alert } from "@/lib/types";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Button } from "./ui/button";
+import { AlertFilters } from "./alert-filters";
+import { type AlertCategory } from "@/lib/data";
+
 
 export default function MainPage() {
   const { toast } = useToast();
   const [selectedAlert, setSelectedAlert] = useState<Alert | null>(null);
+  const [selectedCategories, setSelectedCategories] = useState<Set<AlertCategory>>(
+    new Set()
+  );
+
+  const handleCategoryChange = (category: AlertCategory, isSelected: boolean) => {
+    setSelectedCategories(prev => {
+      const newSet = new Set(prev);
+      if (isSelected) {
+        newSet.add(category);
+      } else {
+        newSet.delete(category);
+      }
+      return newSet;
+    });
+  };
+
+  const filteredAlerts = useMemo(() => {
+    if (selectedCategories.size === 0) {
+      return MOCK_ALERTS;
+    }
+    return MOCK_ALERTS.filter(alert => selectedCategories.has(alert.category));
+  }, [selectedCategories]);
 
   const handleAlertSelect = useCallback((alert: Alert) => {
     setSelectedAlert(alert);
@@ -49,10 +74,16 @@ export default function MainPage() {
         <SidebarSeparator />
         <SidebarContent>
             <SidebarMenu>
-                <SidebarMenuItem>
-                    <SidebarMenuButton href="/" isActive={true} tooltip="Map">
+                 <SidebarMenuItem>
+                    <SidebarMenuButton href="/" isActive={true} tooltip="Alerts Feed">
                         <Newspaper />
                         <span>Alerts Feed</span>
+                    </SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                    <SidebarMenuButton href="/videos" tooltip="Live Videos">
+                        <Video />
+                        <span>Live Videos</span>
                     </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
@@ -62,9 +93,13 @@ export default function MainPage() {
                     </SidebarMenuButton>
                 </SidebarMenuItem>
             </SidebarMenu>
+             <AlertFilters 
+                selectedCategories={selectedCategories}
+                onCategoryChange={handleCategoryChange}
+             />
           <ScrollArea className="h-full">
             <div className="p-4 space-y-3">
-              {MOCK_ALERTS.map((alert) => (
+              {filteredAlerts.map((alert) => (
                 <AlertCard key={alert.id} alert={alert} onSelect={handleAlertSelect} />
               ))}
             </div>
@@ -85,7 +120,7 @@ export default function MainPage() {
       </Sidebar>
       <SidebarInset>
         <div className="relative h-full w-full">
-          <MapView alerts={MOCK_ALERTS} selectedAlert={selectedAlert} onMarkerClick={handleAlertSelect} />
+          <MapView alerts={filteredAlerts} selectedAlert={selectedAlert} onMarkerClick={handleAlertSelect} />
 
           <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10">
             <Button asChild size="lg">
