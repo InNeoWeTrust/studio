@@ -93,7 +93,7 @@ export default function MainPage() {
                 </SidebarMenuItem>
             </SidebarMenu>
           <ScrollArea className="h-full">
-            <div className="p-2 space-y-2">
+            <div className="space-y-2 p-2">
               {MOCK_ALERTS.map((alert) => (
                 <AlertCard key={alert.id} alert={alert} onSelect={handleAlertSelect} />
               ))}
