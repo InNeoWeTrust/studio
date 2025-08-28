@@ -29,6 +29,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { ALERT_CATEGORIES, type AlertCategory } from "@/lib/data";
+import type { Alert } from "@/lib/types";
 
 export default function VideosPage() {
     const [selectedVideo, setSelectedVideo] = useState<LiveVideo | null>(null);
@@ -62,6 +63,20 @@ export default function VideosPage() {
 
         return videos;
     }, [selectedCategories, sortBy]);
+
+    const videoAlerts: Alert[] = useMemo(() => {
+        return filteredVideos.map(video => ({
+            id: video.id,
+            type: video.streamer.trustScore && video.streamer.trustScore > 80 ? 'official' : 'community',
+            category: video.category,
+            title: video.title,
+            description: `Live stream by ${video.streamer.name}`,
+            location: video.location,
+            timestamp: video.timestamp,
+            source: video.streamer.name
+        }));
+    }, [filteredVideos]);
+
 
     return (
         <div className="flex flex-col h-screen bg-background">
@@ -129,7 +144,7 @@ export default function VideosPage() {
                     </TabsContent>
                      <TabsContent value="map" className="flex-1 bg-muted">
                         <MapView 
-                            alerts={MOCK_ALERTS} // Pass video locations as alerts
+                            alerts={videoAlerts}
                             selectedAlert={null}
                             onMarkerClick={() => {}}
                          />
