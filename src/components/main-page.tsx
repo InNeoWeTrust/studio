@@ -25,45 +25,11 @@ import type { Alert } from "@/lib/types";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Button } from "./ui/button";
-import { type AlertCategory } from "@/lib/data";
-
-const LOCAL_STORAGE_KEY = "voz-alerts-categories";
-
 
 export default function MainPage() {
   const { toast } = useToast();
   const [selectedAlert, setSelectedAlert] = useState<Alert | null>(null);
-  const [selectedCategories, setSelectedCategories] = useState<Set<AlertCategory>>(
-    new Set()
-  );
   
-  useEffect(() => {
-    const stored = localStorage.getItem(LOCAL_STORAGE_KEY);
-    if (stored) {
-      try {
-        const parsed = JSON.parse(stored);
-        if (Array.isArray(parsed)) {
-          setSelectedCategories(new Set(parsed));
-        }
-      } catch (error) {
-        console.error("Failed to parse categories from local storage", error);
-        // If parsing fails, maybe default to all categories
-        setSelectedCategories(new Set());
-      }
-    } else {
-        // If nothing is in local storage, default to all categories selected
-        setSelectedCategories(new Set());
-    }
-  }, []);
-
-
-  const filteredAlerts = useMemo(() => {
-     if (selectedCategories.size === 0) {
-      return MOCK_ALERTS;
-    }
-    return MOCK_ALERTS.filter(alert => selectedCategories.has(alert.category));
-  }, [selectedCategories]);
-
   const handleAlertSelect = useCallback((alert: Alert) => {
     setSelectedAlert(alert);
     toast({
@@ -78,7 +44,9 @@ export default function MainPage() {
     <SidebarProvider>
       <Sidebar collapsible="icon">
         <div className="flex items-center justify-between p-2">
-          <AppHeader />
+          <div className="group-data-[collapsible=icon]:hidden">
+            <AppHeader />
+          </div>
            <div className="hidden group-data-[collapsible=icon]:block">
              <SidebarTrigger />
           </div>
@@ -113,7 +81,7 @@ export default function MainPage() {
             </SidebarMenu>
           <ScrollArea className="h-full">
             <div className="p-4 space-y-3">
-              {filteredAlerts.map((alert) => (
+              {MOCK_ALERTS.map((alert) => (
                 <AlertCard key={alert.id} alert={alert} onSelect={handleAlertSelect} />
               ))}
             </div>
@@ -134,7 +102,7 @@ export default function MainPage() {
       </Sidebar>
       <SidebarInset>
         <div className="relative h-full w-full">
-          <MapView alerts={filteredAlerts} selectedAlert={selectedAlert} onMarkerClick={handleAlertSelect} />
+          <MapView alerts={MOCK_ALERTS} selectedAlert={selectedAlert} onMarkerClick={handleAlertSelect} />
 
           <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10">
             <Button asChild size="lg">
