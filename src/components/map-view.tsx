@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useEffect, type FC } from "react";
@@ -11,6 +12,7 @@ import type { Alert } from "@/lib/types";
 import { CommunityIcon, OfficialIcon } from "./icons";
 
 const MAP_ID = "c1e13635b71fe112";
+const PLACEHOLDER_API_KEY = "YOUR_API_KEY_HERE";
 
 interface MapViewProps {
   alerts: Alert[];
@@ -21,10 +23,15 @@ interface MapViewProps {
 const MapView: FC<MapViewProps> = ({ alerts, selectedAlert, onMarkerClick }) => {
   const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
 
-  if (!apiKey) {
+  if (!apiKey || apiKey === PLACEHOLDER_API_KEY) {
     return (
       <div className="flex h-full w-full items-center justify-center bg-muted">
-        <p className="text-muted-foreground">Google Maps API Key is missing.</p>
+        <p className="text-center text-muted-foreground p-4">
+          <b>Google Maps API Key is missing.</b>
+          <br />
+          Please add your key to the
+          <code className="bg-background p-1 rounded-sm text-xs mx-1">.env.local</code> file.
+        </p>
       </div>
     );
   }
