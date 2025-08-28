@@ -15,6 +15,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Users, MapPin, ShieldCheck } from "lucide-react";
 import type { CommunityGroup } from "@/lib/groups-data";
+import { ShareButton } from "./share-button";
 
 interface GroupCardProps {
   group: CommunityGroup;
@@ -22,6 +23,10 @@ interface GroupCardProps {
 
 export const GroupCard: FC<GroupCardProps> = ({ group }) => {
   const isVerified = group.isVerified;
+
+  const shareUrl = typeof window !== 'undefined' ? `${window.location.origin}/groups?group=${group.id}` : '';
+  const shareText = `Join the "${group.name}" group on Voz Alerts to stay connected with the ${group.location} community.`;
+
 
   return (
     <Card className="flex flex-col overflow-hidden transition-all hover:shadow-lg hover:-translate-y-1">
@@ -47,18 +52,18 @@ export const GroupCard: FC<GroupCardProps> = ({ group }) => {
         <CardTitle className="text-lg font-bold leading-tight">{group.name}</CardTitle>
         <CardDescription className="mt-2 text-sm line-clamp-2">{group.description}</CardDescription>
       </CardContent>
-      <CardFooter className="flex items-center justify-between p-4 bg-muted/50 text-xs text-muted-foreground">
-        <div className="flex items-center gap-4">
-            <div className="flex items-center gap-1.5">
-                <Users className="size-4" />
-                <span>{group.memberCount.toLocaleString()} members</span>
-            </div>
-            <div className="flex items-center gap-1.5">
-                <MapPin className="size-4" />
-                <span>{group.location}</span>
-            </div>
+      <CardFooter className="flex items-center justify-between p-4 bg-muted/50">
+        <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
+            <Users className="size-4" />
+            <span>{group.memberCount.toLocaleString()}</span>
+            <span className="text-muted-foreground/50 mx-1">|</span>
+            <MapPin className="size-4" />
+            <span>{group.location}</span>
         </div>
-        <Button size="sm" variant="outline">Join</Button>
+        <div className="flex items-center gap-1">
+            <ShareButton title={group.name} text={shareText} url={shareUrl} size="sm" variant="ghost" />
+            <Button size="sm" variant="outline">Join</Button>
+        </div>
       </CardFooter>
     </Card>
   );

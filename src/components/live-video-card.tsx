@@ -15,6 +15,7 @@ import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Eye, MapPin, Award } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
+import { ShareButton } from "./share-button";
 
 interface LiveVideoCardProps {
   video: LiveVideo;
@@ -31,6 +32,8 @@ export const LiveVideoCard: FC<LiveVideoCardProps> = ({ video }) => {
     );
   }, [video.timestamp]);
 
+  const shareUrl = typeof window !== 'undefined' ? `${window.location.origin}/videos?v=${video.id}` : '';
+  const shareText = `Watch live: ${video.title} happening now in ${video.location.name}. Stay informed with Voz Alerts.`;
 
   return (
     <Card className="flex flex-col overflow-hidden transition-all hover:shadow-lg hover:-translate-y-1">
@@ -51,6 +54,15 @@ export const LiveVideoCard: FC<LiveVideoCardProps> = ({ video }) => {
                 <Eye className="mr-1.5 size-3" />
                 {video.viewerCount.toLocaleString()}
             </Badge>
+          </div>
+           <div className="absolute top-2 right-2">
+            <ShareButton 
+                title={video.title}
+                text={shareText}
+                url={shareUrl}
+                size="sm"
+                className="bg-black/50 text-white hover:bg-white/30"
+            />
           </div>
         </div>
       </CardHeader>

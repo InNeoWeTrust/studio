@@ -13,6 +13,7 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { CommunityIcon, OfficialIcon } from "@/components/icons";
 import { formatDistanceToNow } from "date-fns";
+import { ShareButton } from "./share-button";
 
 interface AlertCardProps {
   alert: Alert;
@@ -34,6 +35,9 @@ export const AlertCard: FC<AlertCardProps> = ({ alert, onSelect }) => {
     }
   }, [alert.timestamp]);
 
+  const shareUrl = typeof window !== 'undefined' ? `${window.location.origin}?alert=${alert.id}` : '';
+
+
   return (
     <Card
       className="cursor-pointer transition-all hover:shadow-md hover:bg-muted/50"
@@ -42,14 +46,26 @@ export const AlertCard: FC<AlertCardProps> = ({ alert, onSelect }) => {
       <CardHeader className="p-3">
         <div className="flex items-start justify-between gap-3">
           <div className="flex-grow">
-            <CardTitle className="text-sm font-bold flex items-center gap-2 leading-snug">
-              {isOfficial ? (
-                <OfficialIcon className="size-4 text-primary" />
-              ) : (
-                <CommunityIcon className="size-4 text-accent-foreground" />
-              )}
-              {alert.title}
-            </CardTitle>
+            <div className="flex items-center justify-between">
+                <CardTitle className="text-sm font-bold flex items-center gap-2 leading-snug">
+                {isOfficial ? (
+                    <OfficialIcon className="size-4 text-primary" />
+                ) : (
+                    <CommunityIcon className="size-4 text-accent-foreground" />
+                )}
+                {alert.title}
+                </CardTitle>
+                <div onClick={(e) => e.stopPropagation()}>
+                    <ShareButton 
+                        title={alert.title}
+                        text={alert.description}
+                        url={shareUrl}
+                        size="sm"
+                        variant="ghost"
+                        className="h-7 w-7"
+                    />
+                </div>
+            </div>
             <CardDescription className="mt-1 text-xs">{timeAgo}</CardDescription>
           </div>
           <Badge variant={isOfficial ? "default" : "secondary"} className="text-xs shrink-0 rounded-md">

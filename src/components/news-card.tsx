@@ -14,7 +14,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Bookmark, ExternalLink } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
-import { OfficialIcon, CommunityIcon } from "./icons";
+import { OfficialIcon, CommunityIcon, Share2 } from "./icons";
+import { ShareButton } from "./share-button";
 
 interface NewsCardProps {
   article: NewsArticle;
@@ -58,7 +59,15 @@ export const NewsCard: FC<NewsCardProps> = ({ article }) => {
       </CardHeader>
       <CardFooter className="mt-auto flex justify-between items-center bg-muted/50 py-3 px-6">
         <p className="text-xs text-muted-foreground font-semibold uppercase tracking-wider">{article.location}</p>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1">
+            <ShareButton
+                title={article.headline}
+                text={`Voz Alert: ${article.headline}`}
+                url={article.url}
+                variant="ghost"
+                size="icon"
+                className="h-8 w-8"
+            />
             <Button variant="ghost" size="icon" className="h-8 w-8">
                 <Bookmark className="size-4" />
             </Button>
