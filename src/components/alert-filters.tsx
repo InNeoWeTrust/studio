@@ -31,7 +31,7 @@ export const AlertFilters: FC<AlertFiltersProps> = ({
             />
             <Label
               htmlFor={category}
-              className="text-sm font-normal text-muted-foreground"
+              className="text-sm font-normal text-foreground"
             >
               {category}
             </Label>
