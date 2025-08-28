@@ -6,15 +6,71 @@ import { useRouter } from "next/navigation";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Slider } from "@/components/ui/slider";
+import { Switch } from "@/components/ui/switch";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ALERT_CATEGORIES, type AlertCategory } from "@/lib/data";
 import { useToast } from "@/hooks/use-toast";
+import {
+  UserCircle,
+  MapPin,
+  ShieldCheck,
+  Award,
+  Palette,
+  HelpCircle,
+} from "lucide-react";
 
 const LOCAL_STORAGE_KEY = "voz-alerts-categories";
+
+const SettingsSection = ({
+  icon,
+  title,
+  description,
+  children,
+}: {
+  icon: React.ReactNode;
+  title: string;
+  description: string;
+  children: React.ReactNode;
+}) => (
+  <Card className="overflow-hidden">
+    <CardHeader className="flex flex-row items-start gap-4 space-y-0 bg-muted/50">
+      <div className="shrink-0">{icon}</div>
+      <div className="flex-grow">
+        <CardTitle>{title}</CardTitle>
+        <CardDescription>{description}</CardDescription>
+      </div>
+    </CardHeader>
+    <CardContent className="p-6 text-sm">{children}</CardContent>
+  </Card>
+);
 
 export function SettingsForm() {
   const [selectedCategories, setSelectedCategories] = useState<Set<AlertCategory>>(
     new Set(ALERT_CATEGORIES)
   );
+  const [radius, setRadius] = useState([5]);
   const router = useRouter();
   const { toast } = useToast();
 
@@ -24,7 +80,7 @@ export function SettingsForm() {
       try {
         const parsed = JSON.parse(stored);
         if (Array.isArray(parsed)) {
-            setSelectedCategories(new Set(parsed));
+          setSelectedCategories(new Set(parsed));
         }
       } catch (error) {
         console.error("Failed to parse categories from local storage", error);
@@ -32,7 +88,10 @@ export function SettingsForm() {
     }
   }, []);
 
-  const handleCategoryChange = (category: AlertCategory, isSelected: boolean) => {
+  const handleCategoryChange = (
+    category: AlertCategory,
+    isSelected: boolean
+  ) => {
     setSelectedCategories((prev) => {
       const newSet = new Set(prev);
       if (isSelected) {
@@ -43,45 +102,252 @@ export function SettingsForm() {
       return newSet;
     });
   };
-  
+
   const handleSaveChanges = () => {
-    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(Array.from(selectedCategories)));
+    localStorage.setItem(
+      LOCAL_STORAGE_KEY,
+      JSON.stringify(Array.from(selectedCategories))
+    );
     toast({
-        title: "Settings Saved",
-        description: "Your alert filter preferences have been updated.",
+      title: "Settings Saved",
+      description: "Your alert filter preferences have been updated.",
     });
-    router.push('/');
-  }
+    // We don't navigate away anymore to allow other settings to be changed.
+  };
 
   return (
-    <div className="space-y-8 max-w-md">
-      <div>
-        <h3 className="text-lg font-medium">Filter Alerts by Category</h3>
-        <p className="text-sm text-muted-foreground">
-          Select which types of alerts you want to see on the map and in your feed.
-        </p>
-      </div>
-      <div className="grid grid-cols-2 gap-x-8 gap-y-4">
-        {ALERT_CATEGORIES.map((category) => (
-          <div key={category} className="flex items-center space-x-3">
-            <Checkbox
-              id={category}
-              checked={selectedCategories.has(category)}
-              onCheckedChange={(checked) =>
-                handleCategoryChange(category, !!checked)
-              }
-              className="size-5"
-            />
-            <Label
-              htmlFor={category}
-              className="text-base font-normal text-foreground"
+    <div className="space-y-8">
+      <div className="grid gap-8 md:grid-cols-[1fr_2fr]">
+        <div className="space-y-8 md:col-start-2">
+          {/* Account & Identity */}
+          <SettingsSection
+            icon={<UserCircle className="size-8 text-primary" />}
+            title="Account & Identity"
+            description="Manage your profile, login methods, and language."
+          >
+            <div className="space-y-6">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-4">
+                  <Avatar>
+                    <AvatarImage src="https://picsum.photos/100" />
+                    <AvatarFallback>U</AvatarFallback>
+                  </Avatar>
+                  <div>
+                    <p className="font-semibold">Username</p>
+                    <p className="text-xs text-muted-foreground">
+                      Anonymous User
+                    </p>
+                  </div>
+                </div>
+                <Button variant="outline" size="sm">
+                  Edit Profile
+                </Button>
+              </div>
+              <div className="flex items-center justify-between">
+                <Label>Login Method</Label>
+                <Button variant="destructive" size="sm">
+                  Logout
+                </Button>
+              </div>
+              <div>
+                <Label htmlFor="language-select" className="mb-2 block">
+                  Language Preference
+                </Label>
+                <Select defaultValue="en">
+                  <SelectTrigger id="language-select" className="w-[180px]">
+                    <SelectValue placeholder="Select language" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="en">English</SelectItem>
+                    <SelectItem value="es">Español</SelectItem>
+                  </SelectContent>
+                </Select>
+              </div>
+            </div>
+          </SettingsSection>
+
+          {/* Location & Alerts */}
+          <SettingsSection
+            icon={<MapPin className="size-8 text-primary" />}
+            title="Location & Alerts"
+            description="Control your location settings and what you get notified about."
+          >
+            <div className="space-y-6">
+              <div>
+                <Label>Home Radius: {radius[0]} miles</Label>
+                <Slider
+                  defaultValue={[5]}
+                  max={50}
+                  step={1}
+                  onValueChange={setRadius}
+                  className="mt-2"
+                />
+                <p className="text-xs text-muted-foreground mt-1">Set the default alert radius around your location.</p>
+              </div>
+              <div>
+                <h4 className="mb-2 font-medium">Alert Categories</h4>
+                <div className="grid grid-cols-2 gap-4">
+                  {ALERT_CATEGORIES.map((category) => (
+                    <div key={category} className="flex items-center space-x-2">
+                      <Checkbox
+                        id={category}
+                        checked={selectedCategories.has(category)}
+                        onCheckedChange={(checked) =>
+                          handleCategoryChange(category, !!checked)
+                        }
+                      />
+                      <Label htmlFor={category} className="font-normal">
+                        {category}
+                      </Label>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <h4 className="mb-2 font-medium">Notification Preferences</h4>
+                <div className="space-y-2">
+                    <div className="flex items-center justify-between">
+                        <Label htmlFor="push-alerts">Push Alerts</Label>
+                        <Switch id="push-alerts" defaultChecked />
+                    </div>
+                     <div className="flex items-center justify-between">
+                        <Label htmlFor="quiet-hours">Quiet Hours (10pm - 8am)</Label>
+                        <Switch id="quiet-hours" />
+                    </div>
+                </div>
+              </div>
+            </div>
+          </SettingsSection>
+
+          {/* Privacy & Safety */}
+          <SettingsSection
+            icon={<ShieldCheck className="size-8 text-primary" />}
+            title="Privacy & Safety"
+            description="Adjust your privacy settings for reporting and location sharing."
+          >
+            <div className="space-y-4">
+               <div className="flex items-center justify-between">
+                    <Label htmlFor="anonymous-mode">Anonymous Mode</Label>
+                    <Switch id="anonymous-mode" defaultChecked/>
+                </div>
+                <div className="flex items-center justify-between">
+                    <Label htmlFor="location-sharing">Location Sharing (Approximate)</Label>
+                    <Switch id="location-sharing" defaultChecked/>
+                </div>
+                <div className="flex items-center justify-between">
+                    <Label htmlFor="data-privacy">Contribute Anonymous Analytics</Label>
+                    <Switch id="data-privacy" />
+                </div>
+                 <div className="flex items-center justify-between pt-4">
+                    <p className="font-medium">Trusted Circle</p>
+                    <Button variant="outline" size="sm">Manage</Button>
+                </div>
+            </div>
+          </SettingsSection>
+
+          {/* Verification & Trust */}
+            <SettingsSection
+                icon={<Award className="size-8 text-primary" />}
+                title="Verification & Trust"
+                description="View your contribution history and community standing."
             >
-              {category}
-            </Label>
+                <Tabs defaultValue="history">
+                    <TabsList className="grid w-full grid-cols-2">
+                        <TabsTrigger value="history">Report History</TabsTrigger>
+                        <TabsTrigger value="trust">Trust Score</TabsTrigger>
+                    </TabsList>
+                    <TabsContent value="history" className="mt-4">
+                        <p className="text-muted-foreground">You haven&apos;t reported any incidents yet.</p>
+                    </TabsContent>
+                    <TabsContent value="trust" className="mt-4 text-center">
+                        <p className="text-6xl font-bold">78</p>
+                        <p className="text-muted-foreground">Your community trust score.</p>
+                        <a href="#" className="text-xs text-primary hover:underline mt-2 inline-block">Learn how this is calculated</a>
+                    </TabsContent>
+                </Tabs>
+            </SettingsSection>
+
+
+          {/* App Preferences */}
+          <SettingsSection
+            icon={<Palette className="size-8 text-primary" />}
+            title="App Preferences"
+            description="Customize the look and feel of the app."
+          >
+             <div className="space-y-6">
+                <div>
+                    <Label htmlFor="theme-select" className="mb-2 block">
+                    Theme
+                    </Label>
+                    <Select defaultValue="system">
+                    <SelectTrigger id="theme-select" className="w-[180px]">
+                        <SelectValue placeholder="Select theme" />
+                    </SelectTrigger>
+                    <SelectContent>
+                        <SelectItem value="light">Light</SelectItem>
+                        <SelectItem value="dark">Dark</SelectItem>
+                        <SelectItem value="system">System</SelectItem>
+                    </SelectContent>
+                    </Select>
+                </div>
+                <div>
+                    <Label>Accessibility</Label>
+                    <div className="space-y-2 mt-2">
+                         <div className="flex items-center justify-between">
+                            <Label htmlFor="text-to-speech" className="font-normal">Enable Text-to-Speech</Label>
+                            <Switch id="text-to-speech" />
+                        </div>
+                    </div>
+                </div>
+             </div>
+          </SettingsSection>
+          
+          {/* Support & Info */}
+            <SettingsSection
+                icon={<HelpCircle className="size-8 text-primary" />}
+                title="Support & Info"
+                description="Get help, contact us, and read our policies."
+            >
+                 <Accordion type="single" collapsible className="w-full">
+                    <AccordionItem value="item-1">
+                        <AccordionTrigger>FAQ & Help Center</AccordionTrigger>
+                        <AccordionContent>
+                        Visit our help center for answers to common questions.
+                        </AccordionContent>
+                    </AccordionItem>
+                    <AccordionItem value="item-2">
+                        <AccordionTrigger>Contact Support</AccordionTrigger>
+                        <AccordionContent>
+                        Email us at support@vozalerts.com for assistance.
+                        </AccordionContent>
+                    </AccordionItem>
+                     <AccordionItem value="item-3">
+                        <AccordionTrigger>Terms of Service</AccordionTrigger>
+                        <AccordionContent>
+                        Read our terms of service here.
+                        </AccordionContent>
+                    </AccordionItem>
+                     <AccordionItem value="item-4">
+                        <AccordionTrigger>Privacy Policy</AccordionTrigger>
+                        <AccordionContent>
+                        Your privacy is important to us. Read our policy.
+                        </AccordionContent>
+                    </AccordionItem>
+                    <AccordionItem value="item-5">
+                        <AccordionTrigger>About Voz</AccordionTrigger>
+                        <AccordionContent>
+                        Learn about our mission to build a safer community.
+                        </AccordionContent>
+                    </AccordionItem>
+                </Accordion>
+            </SettingsSection>
+
+
+          <div className="flex justify-end">
+            <Button onClick={handleSaveChanges}>Save Preferences</Button>
           </div>
-        ))}
+        </div>
       </div>
-       <Button onClick={handleSaveChanges}>Save Changes</Button>
     </div>
   );
-};
+}
