@@ -22,6 +22,7 @@ import type { Alert } from "@/lib/types";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Button } from "./ui/button";
+import { AlertFilters } from "./alert-filters";
 
 const LOCAL_STORAGE_KEY = "voz-alerts-categories";
 
@@ -71,12 +72,6 @@ export default function MainPage() {
       <Sidebar collapsible="icon">
         <div className="flex items-center justify-between p-2">
           <AppHeader />
-          <Button variant="ghost" asChild>
-            <Link href="/live" className="flex items-center gap-2">
-              <Radio className="size-5 text-red-500" />
-              <span>Go Live</span>
-            </Link>
-          </Button>
         </div>
         <SidebarSeparator />
         <SidebarContent>
@@ -104,8 +99,18 @@ export default function MainPage() {
       <SidebarInset>
         <div className="relative h-full w-full">
           <MapView alerts={filteredAlerts} selectedAlert={selectedAlert} onMarkerClick={handleAlertSelect} />
+
+          <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10">
+            <Button asChild size="lg">
+                <Link href="/live" className="flex items-center gap-2 shadow-2xl">
+                    <Radio className="size-5" />
+                    <span>Go Live</span>
+                </Link>
+            </Button>
+          </div>
+
           {selectedAlert && (
-            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 w-full max-w-sm">
+            <div className="absolute bottom-20 left-1/2 -translate-x-1/2 w-full max-w-sm">
                  <Card className="bg-background/90 backdrop-blur-sm">
                     <CardHeader>
                         <CardTitle className="text-lg">{selectedAlert.title}</CardTitle>
