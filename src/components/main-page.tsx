@@ -3,7 +3,7 @@
 
 import { useState, useMemo, useCallback, useEffect } from "react";
 import Link from 'next/link';
-import { Settings, Radio, Newspaper, Video } from 'lucide-react';
+import { Settings, Radio, Newspaper, Video, Users } from 'lucide-react';
 import {
   SidebarProvider,
   Sidebar,
@@ -96,6 +96,12 @@ export default function MainPage() {
                     <SidebarMenuButton href="/videos" tooltip="Live Videos">
                         <Video />
                         <span>Live Videos</span>
+                    </SidebarMenuButton>
+                </SidebarMenuItem>
+                 <SidebarMenuItem>
+                    <SidebarMenuButton href="/groups" tooltip="Community Groups">
+                        <Users />
+                        <span>Groups</span>
                     </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
