@@ -16,6 +16,7 @@ import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
+  SidebarMenuBadge,
 } from "@/components/ui/sidebar";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { AppHeader } from "@/components/app-header";
@@ -101,6 +102,7 @@ export default function MainPage() {
                     <SidebarMenuButton href="/weather" tooltip="Weather Alerts">
                         <CloudSun />
                         <span>Weather</span>
+                        <SidebarMenuBadge>72°</SidebarMenuBadge>
                     </SidebarMenuButton>
                 </SidebarMenuItem>
             </SidebarMenu>
@@ -114,9 +116,11 @@ export default function MainPage() {
         </SidebarContent>
         <SidebarSeparator />
         <SidebarFooter className="p-2 space-y-1">
-             <Button variant="default" className="w-full justify-start text-base py-6">
-                <Megaphone className="mr-4"/>
-                Create Alert
+             <Button variant="default" className="w-full justify-start text-base py-6" asChild>
+                <Link href="/live">
+                    <Megaphone className="mr-4"/>
+                    Create Alert
+                </Link>
             </Button>
             <Button variant="ghost" asChild>
                 <Link href="/settings" className="flex items-center justify-start gap-2">
