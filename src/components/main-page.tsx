@@ -64,8 +64,14 @@ export default function MainPage() {
           </div>
         </div>
         <SidebarSeparator />
-        <SidebarContent>
+        <SidebarContent className="p-2">
             <SidebarMenu>
+                <SidebarMenuItem>
+                     <SidebarMenuButton href="/live" size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 mb-2">
+                        <Megaphone />
+                        <span>Create Alert</span>
+                    </SidebarMenuButton>
+                </SidebarMenuItem>
                  <SidebarMenuItem>
                     <SidebarMenuButton href="/" isActive={true} tooltip="Alerts Feed">
                         <Newspaper />
@@ -107,12 +113,6 @@ export default function MainPage() {
         </SidebarContent>
         <SidebarSeparator />
         <SidebarFooter className="p-2 space-y-1">
-             <Button variant="default" className="w-full justify-start text-base py-6" asChild>
-                <Link href="/live">
-                    <Megaphone className="mr-4"/>
-                    Create Alert
-                </Link>
-            </Button>
             <Button variant="ghost" asChild>
                 <Link href="/settings" className="flex items-center justify-start gap-2">
                     <Settings className="size-5" />
