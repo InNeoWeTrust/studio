@@ -14,7 +14,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { MessageCircle, Send, Map, Video, Newspaper, Shield, User } from "lucide-react";
+import { MessageCircle, Send, Map, Video, Newspaper, Shield, User, AlertTriangle, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { chat } from "@/ai/flows/support-chat-flow";
 import { type ChatInput } from "@/ai/flows/support-chat";
@@ -23,13 +23,22 @@ import { Logo } from "./icons";
 import { Skeleton } from "./ui/skeleton";
 import { useAuth } from "@/hooks/use-auth";
 import { addMessageToConversation, getOrCreateConversation, type Message } from "@/lib/chat-service";
+import { Alert, AlertDescription, AlertTitle } from "./ui/alert";
+
 
 const QUICK_REPLIES = [
-    { text: "Learn how to use the map", icon: <Map className="size-4 mr-2" /> },
-    { text: "Start or join a live stream", icon: <Video className="size-4 mr-2" /> },
-    { text: "Share or read community news", icon: <Newspaper className="size-4 mr-2" /> },
-    { text: "Report an incident (protest, ICE raid, crime)", icon: <Shield className="size-4 mr-2" /> },
-    { text: "Talk to a human support", icon: <User className="size-4 mr-2" /> },
+    { id: "map", text: "Learn how to use the map", icon: <Map className="size-4 mr-2" /> },
+    { id: "stream", text: "Start or join a live stream", icon: <Video className="size-4 mr-2" /> },
+    { id: "news", text: "Share or read community news", icon: <Newspaper className="size-4 mr-2" /> },
+    { id: "report", text: "Report an incident (protest, ICE raid, crime)", icon: <Shield className="size-4 mr-2" /> },
+    { id: "human", text: "Talk to a human support", icon: <User className="size-4 mr-2" /> },
+];
+
+const REPORT_QUICK_REPLIES = [
+    { id: "protest", text: "Protest", icon: <Users className="size-4 mr-2" /> },
+    { id: "ice", text: "ICE raid", icon: <Shield className="size-4 mr-2" /> },
+    { id: "crime", text: "Crime", icon: <AlertTriangle className="size-4 mr-2" /> },
+    { id: "other", text: "Other", icon: <MessageCircle className="size-4 mr-2" /> },
 ];
 
 
@@ -39,6 +48,7 @@ export function SupportChatbot() {
   const [isOpen, setIsOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [conversationId, setConversationId] = useState<string | null>(null);
+  const [activeQuickReplies, setActiveQuickReplies] = useState(QUICK_REPLIES);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
   const { user } = useAuth();
@@ -60,6 +70,10 @@ export function SupportChatbot() {
         if (conversation) {
             setMessages(conversation.messages);
             setConversationId(conversation.id);
+            // If there's history, don't show initial quick replies
+            if (conversation.messages.length > 0) {
+                setActiveQuickReplies([]);
+            }
         }
     } catch (error) {
         console.error("Error loading conversation:", error);
@@ -76,6 +90,9 @@ export function SupportChatbot() {
   useEffect(() => {
     if (isOpen && user) {
         loadConversation();
+    } else if (!isOpen) {
+        // Reset to initial state when closing
+        setActiveQuickReplies(QUICK_REPLIES);
     }
   }, [isOpen, user, loadConversation]);
 
@@ -83,6 +100,7 @@ export function SupportChatbot() {
   const sendMessage = useCallback(async (messageText: string) => {
     if (!messageText.trim() || isLoading || !user || !conversationId) return;
 
+    setActiveQuickReplies([]);
     const userMessage: Message = { role: "user", content: messageText };
     setMessages((prev) => [...prev, userMessage]);
     await addMessageToConversation(conversationId, userMessage);
@@ -91,9 +109,10 @@ export function SupportChatbot() {
     setIsLoading(true);
 
     try {
+        const currentHistory = [...messages, userMessage];
         const chatInput: ChatInput = {
             message: messageText,
-            history: messages,
+            history: currentHistory.map(({role, content}) => ({role, content})),
         }
         const result = await chat(chatInput);
         const modelMessage: Message = { role: "model", content: result.response };
@@ -108,8 +127,7 @@ export function SupportChatbot() {
         title: "Chatbot Error",
         description: "Could not get a response. Please try again.",
       });
-      // In a real app, you might want to handle this more gracefully,
-      // e.g., by adding an error message to the chat history in Firestore.
+      // remove the user message if the bot fails to respond
        setMessages(prev => prev.slice(0, -1));
     } finally {
         setIsLoading(false);
@@ -122,8 +140,24 @@ export function SupportChatbot() {
     sendMessage(input);
   };
   
-  const handleQuickReply = (text: string) => {
-    sendMessage(text);
+  const handleQuickReply = async (id: string, text: string) => {
+    if (id === 'report') {
+        setActiveQuickReplies([]);
+        const userMessage: Message = { role: "user", content: text };
+        const botResponse1: Message = { role: "model", content: "Thanks for keeping the community safe. What type of report do you want to file?" };
+        const botResponse2: Message = { role: "model", content: "⚠️ If this is an emergency, please call 911 immediately. Voz cannot replace emergency services." };
+        
+        setMessages(prev => [...prev, userMessage, botResponse1, botResponse2]);
+        if(conversationId) {
+            await addMessageToConversation(conversationId, userMessage);
+            await addMessageToConversation(conversationId, botResponse1);
+            await addMessageToConversation(conversationId, botResponse2);
+        }
+        setActiveQuickReplies(REPORT_QUICK_REPLIES);
+
+    } else {
+        sendMessage(text);
+    }
   }
 
   const renderWelcomeMessage = () => (
@@ -140,14 +174,6 @@ export function SupportChatbot() {
         <p className="text-muted-foreground text-sm mt-1">
              I’m here to help you explore, stay safe, and connect with your community. What would you like to do today?
         </p>
-        <div className="grid grid-cols-1 gap-2 mt-6 w-full">
-            {QUICK_REPLIES.map((reply, index) => (
-                <Button key={index} variant="outline" className="justify-start h-auto py-2" onClick={() => handleQuickReply(reply.text)}>
-                    {reply.icon}
-                    <span>{reply.text}</span>
-                </Button>
-            ))}
-        </div>
     </div>
   );
 
@@ -171,26 +197,37 @@ export function SupportChatbot() {
         </SheetHeader>
         <ScrollArea className="flex-1" ref={scrollAreaRef}>
             <div className="p-4 space-y-6">
-                {messages.length > 0 && messages.map((message, index) => (
-                    <div key={index} className={cn(
-                        "flex items-start gap-3",
-                        message.role === "user" ? "justify-end" : "justify-start"
-                    )}>
-                        {message.role === 'model' && (
-                             <Avatar className="h-8 w-8">
-                                <AvatarImage asChild src="/logo.svg">
-                                    <Logo />
-                                </AvatarImage>
-                                <AvatarFallback>VB</AvatarFallback>
-                            </Avatar>
-                        )}
-                        <div className={cn(
-                            "p-3 rounded-lg max-w-xs md:max-w-md",
-                            message.role === 'user' ? 'bg-primary text-primary-foreground' : 'bg-muted'
+                {messages.length === 0 && !isLoading && renderWelcomeMessage()}
+
+                {messages.map((message, index) => (
+                    message.content.startsWith('⚠️') ? (
+                         <Alert key={index} variant="destructive" className="bg-destructive/10">
+                            <AlertTriangle className="size-4" />
+                            <AlertDescription>
+                               {message.content.substring(2)}
+                            </AlertDescription>
+                        </Alert>
+                    ) : (
+                        <div key={index} className={cn(
+                            "flex items-start gap-3",
+                            message.role === "user" ? "justify-end" : "justify-start"
                         )}>
-                            <p className="text-sm whitespace-pre-wrap">{message.content}</p>
+                            {message.role === 'model' && (
+                                 <Avatar className="h-8 w-8">
+                                    <AvatarImage asChild src="/logo.svg">
+                                        <Logo />
+                                    </AvatarImage>
+                                    <AvatarFallback>VB</AvatarFallback>
+                                </Avatar>
+                            )}
+                            <div className={cn(
+                                "p-3 rounded-lg max-w-xs md:max-w-md",
+                                message.role === 'user' ? 'bg-primary text-primary-foreground' : 'bg-muted'
+                            )}>
+                                <p className="text-sm whitespace-pre-wrap">{message.content}</p>
+                            </div>
                         </div>
-                    </div>
+                    )
                 ))}
                 {isLoading && (
                      <div className="flex items-start gap-3 justify-start">
@@ -205,23 +242,32 @@ export function SupportChatbot() {
                         </div>
                      </div>
                 )}
-                 {messages.length === 0 && !isLoading && renderWelcomeMessage()}
             </div>
         </ScrollArea>
-        <SheetFooter className="p-4 border-t bg-background">
-          <form onSubmit={handleSubmit} className="flex w-full items-center gap-2">
-            <Input
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask a question..."
-              autoComplete="off"
-              disabled={isLoading || !user}
-            />
-            <Button type="submit" size="icon" disabled={isLoading || !input.trim() || !user}>
-              <Send className="h-4 w-4" />
-              <span className="sr-only">Send</span>
-            </Button>
-          </form>
+        <SheetFooter className="p-4 border-t bg-background flex-col space-y-2">
+            {activeQuickReplies.length > 0 && (
+                <div className="grid grid-cols-2 gap-2 w-full">
+                    {activeQuickReplies.map((reply) => (
+                        <Button key={reply.id} variant="outline" className="justify-start h-auto py-2" onClick={() => handleQuickReply(reply.id, reply.text)}>
+                            {reply.icon}
+                            <span>{reply.text}</span>
+                        </Button>
+                    ))}
+                </div>
+            )}
+            <form onSubmit={handleSubmit} className="flex w-full items-center gap-2">
+                <Input
+                value={input}
+                onChange={(e) => setInput(e.target.value)}
+                placeholder="Ask a question..."
+                autoComplete="off"
+                disabled={isLoading || !user}
+                />
+                <Button type="submit" size="icon" disabled={isLoading || !input.trim() || !user}>
+                <Send className="h-4 w-4" />
+                <span className="sr-only">Send</span>
+                </Button>
+            </form>
         </SheetFooter>
       </SheetContent>
     </Sheet>
