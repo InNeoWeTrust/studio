@@ -16,9 +16,9 @@ export type Scholarship = {
     description: string;
     category: ScholarshipCategory;
     organization: string;
-    amount: string;
+    amount: number;
     deadline: string;
-    eligibility: string[];
+    tags: string[];
     url: string;
 };
 
@@ -29,9 +29,9 @@ export const MOCK_SCHOLARSHIPS: Scholarship[] = [
         description: 'A scholarship for underrepresented students pursuing a degree in computer science or a related field.',
         category: 'Scholarships',
         organization: 'Tech for Tomorrow Foundation',
-        amount: '$10,000',
+        amount: 10000,
         deadline: format(addMonths(new Date(), 2), 'PPP'),
-        eligibility: ['Undergraduate', 'Computer Science', 'Latino', 'Black'],
+        tags: ['Undergraduate', 'STEM', 'Latino', 'Black', 'First-Gen'],
         url: '#',
     },
     {
@@ -40,9 +40,9 @@ export const MOCK_SCHOLARSHIPS: Scholarship[] = [
         description: 'Provides funding for local artists to create public art projects that reflect community values.',
         category: 'Grants',
         organization: 'City Arts Council',
-        amount: '$5,000',
+        amount: 5000,
         deadline: format(addMonths(new Date(), 1), 'PPP'),
-        eligibility: ['All Levels', 'Arts', 'Community Project'],
+        tags: ['All Levels', 'Arts', 'Community Project'],
         url: '#',
     },
     {
@@ -51,9 +51,9 @@ export const MOCK_SCHOLARSHIPS: Scholarship[] = [
         description: 'A one-year fellowship for recent graduates passionate about environmental policy and community advocacy.',
         category: 'Fellowships',
         organization: 'Green Future Initiative',
-        amount: 'Paid Fellowship',
+        amount: 45000, // Representing a stipend
         deadline: format(addMonths(new Date(), 3), 'PPP'),
-        eligibility: ['Graduate', 'Environmental Science', 'Policy'],
+        tags: ['Graduate', 'Environmental Science', 'Policy', 'Advocacy'],
         url: '#',
     },
     {
@@ -62,9 +62,9 @@ export const MOCK_SCHOLARSHIPS: Scholarship[] = [
         description: 'Comprehensive financial and academic support for first-generation college students.',
         category: 'Scholarships',
         organization: 'United Education Fund',
-        amount: 'Full Tuition',
+        amount: 50000, // Representing full tuition
         deadline: format(addMonths(new Date(), 4), 'PPP'),
-        eligibility: ['Undergraduate', 'First-Generation'],
+        tags: ['Undergraduate', 'First-Gen'],
         url: '#',
     },
     {
@@ -73,9 +73,9 @@ export const MOCK_SCHOLARSHIPS: Scholarship[] = [
         description: 'A free 2-day workshop covering digital marketing, web development, and business planning for aspiring entrepreneurs.',
         category: 'Workshops',
         organization: 'Small Business Alliance',
-        amount: 'Free Workshop',
+        amount: 0,
         deadline: format(addMonths(new Date(), 0), 'PPP'),
-        eligibility: ['All Levels', 'Business', 'Workshop'],
+        tags: ['All Levels', 'Business', 'Workshop', 'Community'],
         url: '#',
     },
     {
@@ -84,9 +84,31 @@ export const MOCK_SCHOLARSHIPS: Scholarship[] = [
         description: 'Financial assistance for Native American students enrolled in health and medical degree programs.',
         category: 'Grants',
         organization: 'Tribal Health Scholars',
-        amount: '$15,000',
+        amount: 15000,
         deadline: format(addMonths(new Date(), 2), 'PPP'),
-        eligibility: ['Graduate', 'Healthcare', 'Native American'],
+        tags: ['Graduate', 'Healthcare', 'Native American'],
         url: '#',
-    }
+    },
+    {
+        id: 'scholarship-7',
+        title: 'Women in STEM Leadership Award',
+        description: 'Recognizing outstanding women pursuing leadership roles in STEM fields.',
+        category: 'Scholarships',
+        organization: 'Women in Tech Org',
+        amount: 20000,
+        deadline: format(addMonths(new Date(), 3), 'PPP'),
+        tags: ['Graduate', 'STEM', 'Women', 'Leadership'],
+        url: '#',
+    },
+    {
+        id: 'scholarship-8',
+        title: 'Pride Foundation Scholarship',
+        description: 'A scholarship for LGBTQ+ students who are leaders in their communities.',
+        category: 'Scholarships',
+        organization: 'Pride Foundation',
+        amount: 8000,
+        deadline: format(addMonths(new Date(), 1), 'PPP'),
+        tags: ['All Levels', 'LGBTQ+', 'Leadership', 'Community'],
+        url: '#',
+    },
 ];

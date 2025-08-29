@@ -3,13 +3,23 @@
 
 import { useState } from "react";
 import Link from 'next/link';
-import { ArrowLeft, GraduationCap, Search } from "lucide-react";
+import { ArrowLeft, GraduationCap, Search, SlidersHorizontal, PlusCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { MOCK_SCHOLARSHIPS, SCHOLARSHIP_CATEGORIES, type ScholarshipCategory } from "@/lib/education-data";
 import { ScholarshipCard } from "@/components/scholarship-card";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger
+} from "@/components/ui/dropdown-menu";
+
 
 export default function EducationPage() {
     const [searchQuery, setSearchQuery] = useState("");
@@ -22,6 +32,8 @@ export default function EducationPage() {
                  item.description.toLowerCase().includes(searchQuery.toLowerCase()))
         );
     };
+
+    const allTags = [...new Set(MOCK_SCHOLARSHIPS.flatMap(s => s.tags))];
 
     return (
         <div className="flex flex-col h-screen bg-background">
@@ -50,6 +62,32 @@ export default function EducationPage() {
                             onChange={(e) => setSearchQuery(e.target.value)}
                         />
                     </div>
+                     <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                           <Button variant="outline">
+                                <SlidersHorizontal className="mr-2"/>
+                                Filter by Tag
+                            </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent>
+                            <DropdownMenuLabel>Filter by Tag</DropdownMenuLabel>
+                            <DropdownMenuSeparator />
+                            {allTags.map(tag => (
+                                <DropdownMenuItem key={tag}>
+                                    {tag}
+                                </DropdownMenuItem>
+                            ))}
+                        </DropdownMenuContent>
+                     </DropdownMenu>
+                    <Select defaultValue="deadline">
+                        <SelectTrigger className="w-[180px]">
+                            <SelectValue placeholder="Sort by..." />
+                        </SelectTrigger>
+                        <SelectContent>
+                            <SelectItem value="deadline">Sort by Deadline</SelectItem>
+                            <SelectItem value="amount">Sort by Amount</SelectItem>
+                        </SelectContent>
+                    </Select>
                  </div>
             </header>
 

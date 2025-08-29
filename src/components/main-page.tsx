@@ -4,7 +4,7 @@
 import { useState, useMemo, useCallback, useEffect } from "react";
 import Link from 'next/link';
 import { useRouter } from "next/navigation";
-import { Settings, Radio, Newspaper, Video, Users, CloudSun, GraduationCap } from 'lucide-react';
+import { Settings, Radio, Newspaper, Video, Users, CloudSun, GraduationCap, Megaphone } from 'lucide-react';
 import {
   SidebarProvider,
   Sidebar,
@@ -113,9 +113,13 @@ export default function MainPage() {
           </ScrollArea>
         </SidebarContent>
         <SidebarSeparator />
-        <SidebarFooter className="p-2">
+        <SidebarFooter className="p-2 space-y-1">
+             <Button variant="default" className="w-full justify-start text-base py-6">
+                <Megaphone className="mr-4"/>
+                Create Alert
+            </Button>
             <Button variant="ghost" asChild>
-                <Link href="/settings" className="flex items-center gap-2">
+                <Link href="/settings" className="flex items-center justify-start gap-2">
                     <Settings className="size-5" />
                     <span>Settings</span>
                 </Link>

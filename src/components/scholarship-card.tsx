@@ -40,7 +40,7 @@ export const ScholarshipCard: FC<ScholarshipCardProps> = ({ item }) => {
         <div className="flex items-center gap-4 text-sm font-semibold">
              <div className="flex items-center gap-1.5 text-primary">
                 <DollarSign className="size-4"/>
-                <span>{item.amount}</span>
+                <span>{item.amount.toLocaleString('en-US', { style: 'currency', currency: 'USD' })}</span>
             </div>
             <div className="flex items-center gap-1.5 text-muted-foreground">
                 <Calendar className="size-4"/>
@@ -48,9 +48,9 @@ export const ScholarshipCard: FC<ScholarshipCardProps> = ({ item }) => {
             </div>
         </div>
         <div className="mt-4">
-             <h4 className="text-xs font-semibold text-muted-foreground mb-2">Eligibility</h4>
+             <h4 className="text-xs font-semibold text-muted-foreground mb-2">Eligibility Tags</h4>
             <div className="flex flex-wrap gap-2">
-                {item.eligibility.map((tag) => (
+                {item.tags.map((tag) => (
                     <Badge key={tag} variant="outline">{tag}</Badge>
                 ))}
             </div>
@@ -70,8 +70,7 @@ export const ScholarshipCard: FC<ScholarshipCardProps> = ({ item }) => {
         </Button>
         <Button variant="outline" size="sm" asChild>
              <a href={item.url} target="_blank" rel="noopener noreferrer">
-                <ExternalLink className="mr-2"/>
-                Apply
+                Apply Now
             </a>
         </Button>
       </CardFooter>
