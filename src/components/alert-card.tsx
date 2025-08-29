@@ -49,10 +49,10 @@ export const AlertCard: FC<AlertCardProps> = ({ alert, onSelect, isSelected }) =
       onClick={() => onSelect(alert)}
     >
       <CardHeader className="p-2">
-        <div className="flex items-start justify-between gap-3">
+        <div className="flex items-start justify-between gap-2">
           <div className="flex-grow overflow-hidden">
             <div className="flex items-center justify-between">
-                <CardTitle className="text-sm font-bold flex items-center gap-2 leading-snug truncate">
+                <CardTitle className="text-xs font-bold flex items-center gap-1.5 leading-snug truncate">
                 {isOfficial ? (
                     <OfficialIcon className="size-4 text-primary shrink-0" />
                 ) : (
@@ -67,19 +67,19 @@ export const AlertCard: FC<AlertCardProps> = ({ alert, onSelect, isSelected }) =
                         url={shareUrl}
                         size="sm"
                         variant="ghost"
-                        className="h-7 w-7"
+                        className="h-6 w-6"
                     />
                 </div>
             </div>
-            <CardDescription className="mt-1 text-xs">{timeAgo}</CardDescription>
+            <CardDescription className="mt-0.5 text-[10px]">{timeAgo}</CardDescription>
           </div>
-          <Badge variant={isOfficial ? "default" : "secondary"} className="text-xs shrink-0 rounded-md">
+          <Badge variant={isOfficial ? "default" : "secondary"} className="text-[10px] shrink-0 rounded-md whitespace-nowrap">
             {alert.category}
           </Badge>
         </div>
       </CardHeader>
       <CardContent className="px-2 pb-2">
-        <p className="text-xs text-muted-foreground line-clamp-2">{alert.description}</p>
+        <p className="text-[11px] text-muted-foreground line-clamp-2">{alert.description}</p>
       </CardContent>
     </Card>
   );
