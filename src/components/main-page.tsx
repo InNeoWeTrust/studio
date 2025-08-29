@@ -1,10 +1,10 @@
 
 "use client";
 
-import { useState, useMemo, useCallback, useEffect } from "react";
+import { useState, useCallback } from "react";
 import Link from 'next/link';
 import { useRouter } from "next/navigation";
-import { Settings, Radio, Newspaper, Video, Users, CloudSun, GraduationCap, Megaphone, MapPin, Shield } from 'lucide-react';
+import { Settings, Newspaper, Video, Users, CloudSun, GraduationCap, Shield, Megaphone } from 'lucide-react';
 import {
   SidebarProvider,
   Sidebar,
@@ -125,11 +125,9 @@ export default function MainPage() {
         </div>
       </Sidebar>
       <SidebarInset>
-        <Tabs defaultValue="incidents" className="h-full w-full">
-            <div className="relative h-full w-full">
-                <MapView alerts={MOCK_ALERTS} selectedAlert={selectedAlert} onMarkerClick={handleAlertSelect} />
-
-                <div className="absolute top-4 left-1/2 -translate-x-1/2 z-10 w-full max-w-sm px-4">
+        <Tabs defaultValue="incidents" className="h-full w-full flex">
+            <div className="w-96 border-r flex flex-col">
+                <div className="p-4 border-b">
                      <TabsList className="grid w-full grid-cols-2 shrink-0 h-12 shadow-lg">
                         <TabsTrigger value="incidents" className="text-sm">
                             <Shield className="mr-1.5" />
@@ -141,51 +139,39 @@ export default function MainPage() {
                         </TabsTrigger>
                     </TabsList>
                 </div>
-
-
-                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10">
-                    <Button asChild size="lg" variant="destructive">
-                        <Link href="/live" className="flex items-center gap-2 shadow-2xl">
-                            <Radio className="size-5" />
-                            <span>Go Live</span>
-                        </Link>
-                    </Button>
-                </div>
-
+                 <TabsContent value="incidents" className="flex-1">
+                    <ScrollArea className="h-full">
+                        <div className="space-y-1 p-2">
+                        {MOCK_ALERTS.map((alert) => (
+                            <AlertCard key={alert.id} alert={alert} onSelect={handleAlertSelect} isSelected={selectedAlert?.id === alert.id} />
+                        ))}
+                        </div>
+                    </ScrollArea>
+                </TabsContent>
+                <TabsContent value="users" className="flex-1">
+                    <div className="p-4 text-center text-sm text-muted-foreground h-full flex items-center justify-center">
+                        <p>Nearby user functionality is coming soon.</p>
+                    </div>
+                </TabsContent>
+            </div>
+            <div className="relative h-full flex-1">
+                <MapView alerts={MOCK_ALERTS} selectedAlert={selectedAlert} onMarkerClick={handleAlertSelect} />
                 {selectedAlert && (
-                    <div className="absolute bottom-20 left-1/2 -translate-x-1/2 w-full max-w-sm z-10">
+                    <div className="absolute bottom-4 left-1/2 -translate-x-1/2 w-full max-w-sm z-10">
                         <Card className="bg-background/90 backdrop-blur-sm">
-                            <CardHeader className="p-4">
+                            <CardHeader className="p-4 flex-row items-center justify-between">
                                 <CardTitle className="text-lg">{selectedAlert.title}</CardTitle>
+                                 <Button variant="ghost" size="sm" onClick={clearSelectedAlert}>
+                                    Close
+                                </Button>
                             </CardHeader>
                             <CardContent className="p-4 pt-0">
                                 <p className="text-sm text-muted-foreground">{selectedAlert.description}</p>
-                                <Button variant="outline" size="sm" className="mt-4 w-full" onClick={clearSelectedAlert}>
-                                    Close
-                                </Button>
                             </CardContent>
                         </Card>
                     </div>
                 )}
             </div>
-
-            {/* These contents now live in a hidden container, controlled by the TabsList on the map */}
-             <div className="hidden">
-                <TabsContent value="incidents">
-                    <ScrollArea className="h-full">
-                        <div className="space-y-1 p-2">
-                        {MOCK_ALERTS.map((alert) => (
-                            <AlertCard key={alert.id} alert={alert} onSelect={handleAlertSelect} />
-                        ))}
-                        </div>
-                    </ScrollArea>
-                </TabsContent>
-                <TabsContent value="users">
-                    <div className="p-4 text-center text-sm text-muted-foreground">
-                        <p>Nearby user functionality is coming soon.</p>
-                    </div>
-                </TabsContent>
-             </div>
         </Tabs>
       </SidebarInset>
     </SidebarProvider>
