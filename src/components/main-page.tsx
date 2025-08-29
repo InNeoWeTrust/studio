@@ -4,7 +4,7 @@
 import { useState, useMemo, useCallback, useEffect } from "react";
 import Link from 'next/link';
 import { useRouter } from "next/navigation";
-import { Settings, Radio, Newspaper, Video, Users } from 'lucide-react';
+import { Settings, Radio, Newspaper, Video, Users, CloudSun } from 'lucide-react';
 import {
   SidebarProvider,
   Sidebar,
@@ -110,6 +110,12 @@ export default function MainPage() {
                     <SidebarMenuButton href="/news" tooltip="News">
                         <Newspaper />
                         <span>News</span>
+                    </SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                    <SidebarMenuButton href="/weather" tooltip="Weather Alerts">
+                        <CloudSun />
+                        <span>Weather</span>
                     </SidebarMenuButton>
                 </SidebarMenuItem>
             </SidebarMenu>
