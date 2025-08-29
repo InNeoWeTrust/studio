@@ -135,7 +135,7 @@ export function SupportChatbot() {
                 )}
                  {messages.length === 0 && !isLoading && (
                     <div className="text-center text-muted-foreground text-sm p-8">
-                        <p>Welcome to Voz Support! How can I help you today?</p>
+                        <p>Welcome to Voz Support! Send a message to start the conversation.</p>
                     </div>
                 )}
             </div>
