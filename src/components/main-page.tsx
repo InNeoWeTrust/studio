@@ -4,7 +4,7 @@
 import { useState, useMemo, useCallback, useEffect } from "react";
 import Link from 'next/link';
 import { useRouter } from "next/navigation";
-import { Settings, Radio, Newspaper, Video, Users, CloudSun, GraduationCap, Megaphone, MapPin } from 'lucide-react';
+import { Settings, Radio, Newspaper, Video, Users, CloudSun, GraduationCap, Megaphone, MapPin, Shield } from 'lucide-react';
 import {
   SidebarProvider,
   Sidebar,
@@ -21,7 +21,6 @@ import {
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { AppHeader } from "@/components/app-header";
 import MapView from "@/components/map-view";
-import { AlertCard } from "@/components/alert-card";
 import { MOCK_ALERTS } from "@/lib/data";
 import type { Alert } from "@/lib/types";
 import { useToast } from "@/hooks/use-toast";
@@ -29,6 +28,9 @@ import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Button } from "./ui/button";
 import { useAuth } from "@/hooks/use-auth";
 import { Logo } from "@/components/icons";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { AlertCard } from "@/components/alert-card";
+
 
 export default function MainPage() {
   const { toast } = useToast();
@@ -38,11 +40,7 @@ export default function MainPage() {
 
   const handleAlertSelect = useCallback((alert: Alert) => {
     setSelectedAlert(alert);
-    toast({
-      title: `Navigating to: ${alert.title}`,
-      description: "The map has been centered on the selected alert.",
-    });
-  }, [toast]);
+  }, []);
   
   const clearSelectedAlert = () => setSelectedAlert(null);
 
@@ -72,12 +70,6 @@ export default function MainPage() {
                     <SidebarMenuButton href="/" isActive={true} tooltip="Alerts Feed">
                         <Newspaper />
                         <span>Alerts Feed</span>
-                    </SidebarMenuButton>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                    <SidebarMenuButton href="/nearby" tooltip="Nearby">
-                        <MapPin />
-                        <span>Nearby</span>
                     </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
@@ -112,13 +104,34 @@ export default function MainPage() {
                     </SidebarMenuButton>
                 </SidebarMenuItem>
             </SidebarMenu>
-          <ScrollArea className="h-full">
-            <div className="space-y-1 p-2">
-              {MOCK_ALERTS.map((alert) => (
-                <AlertCard key={alert.id} alert={alert} onSelect={handleAlertSelect} />
-              ))}
+          <Tabs defaultValue="incidents" className="flex-1 flex flex-col h-full">
+            <div className="px-2">
+                <TabsList className="grid w-full grid-cols-2 shrink-0">
+                    <TabsTrigger value="incidents" className="text-xs">
+                        <Shield className="mr-1.5" />
+                        Incidents ({MOCK_ALERTS.length})
+                    </TabsTrigger>
+                    <TabsTrigger value="users" className="text-xs">
+                        <Users className="mr-1.5" />
+                        Users (0)
+                    </TabsTrigger>
+                </TabsList>
             </div>
-          </ScrollArea>
+            <TabsContent value="incidents" className="flex-1 overflow-y-auto">
+                 <ScrollArea className="h-full">
+                    <div className="space-y-1 p-2">
+                    {MOCK_ALERTS.map((alert) => (
+                        <AlertCard key={alert.id} alert={alert} onSelect={handleAlertSelect} />
+                    ))}
+                    </div>
+                </ScrollArea>
+            </TabsContent>
+            <TabsContent value="users" className="flex-1 overflow-y-auto">
+                <div className="p-4 text-center text-sm text-muted-foreground">
+                    <p>Nearby user functionality is coming soon.</p>
+                </div>
+            </TabsContent>
+           </Tabs>
         </SidebarContent>
         <SidebarSeparator />
         <SidebarFooter className="p-2 space-y-1">
@@ -153,14 +166,14 @@ export default function MainPage() {
           </div>
 
           {selectedAlert && (
-            <div className="absolute bottom-20 left-1/2 -translate-x-1/2 w-full max-w-sm">
+            <div className="absolute bottom-20 left-1/2 -translate-x-1/2 w-full max-w-sm z-10">
                  <Card className="bg-background/90 backdrop-blur-sm">
-                    <CardHeader>
-                        <CardTitle>{selectedAlert.title}</CardTitle>
+                    <CardHeader className="p-4">
+                        <CardTitle className="text-lg">{selectedAlert.title}</CardTitle>
                     </CardHeader>
-                    <CardContent>
+                    <CardContent className="p-4 pt-0">
                         <p className="text-sm text-muted-foreground">{selectedAlert.description}</p>
-                        <Button variant="ghost" size="sm" className="mt-4 w-full" onClick={clearSelectedAlert}>
+                        <Button variant="outline" size="sm" className="mt-4 w-full" onClick={clearSelectedAlert}>
                             Close
                         </Button>
                     </CardContent>

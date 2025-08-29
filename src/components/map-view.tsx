@@ -59,14 +59,6 @@ const MapContent: FC<MapContentProps> = ({ alerts, selectedAlert, onMarkerClick 
 
     useEffect(() => {
         if (!map) return;
-
-        // The request mentions loading different GeoJSON based on zoom level.
-        // A full implementation would involve:
-        // 1. Setting up multiple GeoJSON files (states, counties, cities).
-        // 2. Listening to the 'zoom_changed' event on the map.
-        // 3. Based on the zoom level, clear existing data layers and load the appropriate one.
-        // e.g., if (zoom > 10) { loadCities(); } else if (zoom > 6) { loadCounties(); } else { loadStates(); }
-        // For simplicity, we load one static GeoJSON file for US states.
         
         const dataLayer = new google.maps.Data({ map });
         dataLayer.loadGeoJson('/us-states.json');
@@ -80,8 +72,7 @@ const MapContent: FC<MapContentProps> = ({ alerts, selectedAlert, onMarkerClick 
         });
 
         return () => {
-            // Clean up data layer when component unmounts
-            if (map) {
+            if (map && map.data) {
                 map.data.forEach((feature) => {
                     map.data.remove(feature);
                 });

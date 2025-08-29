@@ -14,13 +14,15 @@ import { Badge } from "@/components/ui/badge";
 import { CommunityIcon, OfficialIcon } from "@/components/icons";
 import { formatDistanceToNow } from "date-fns";
 import { ShareButton } from "./share-button";
+import { cn } from "@/lib/utils";
 
 interface AlertCardProps {
   alert: Alert;
   onSelect: (alert: Alert) => void;
+  isSelected?: boolean;
 }
 
-export const AlertCard: FC<AlertCardProps> = ({ alert, onSelect }) => {
+export const AlertCard: FC<AlertCardProps> = ({ alert, onSelect, isSelected }) => {
   const isOfficial = alert.type === "official";
   const [timeAgo, setTimeAgo] = useState("");
 
@@ -40,7 +42,10 @@ export const AlertCard: FC<AlertCardProps> = ({ alert, onSelect }) => {
 
   return (
     <Card
-      className="cursor-pointer transition-all hover:shadow-md hover:bg-muted/50 border-transparent"
+      className={cn(
+        "cursor-pointer transition-all hover:shadow-md border",
+        isSelected ? "bg-muted ring-2 ring-primary border-primary" : "bg-card hover:bg-muted/50 border-transparent"
+        )}
       onClick={() => onSelect(alert)}
     >
       <CardHeader className="p-2">
