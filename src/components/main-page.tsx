@@ -174,7 +174,7 @@ export default function MainPage() {
             </Card>
         )}
         <div className="absolute bottom-4 right-4 z-10">
-            <Button size="lg" asChild className="rounded-full h-16 w-16">
+            <Button size="lg" asChild className="rounded-full h-16 w-16 bg-sidebar text-sidebar-foreground hover:bg-sidebar/90">
                 <Link href="/live">
                     <Video />
                     <span className="sr-only">Go Live</span>
