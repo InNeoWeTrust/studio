@@ -68,6 +68,12 @@ export default function MainPage() {
         <SidebarContent className="p-2">
             <SidebarMenu>
                  <SidebarMenuItem>
+                    <SidebarMenuButton href="/live" size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 mb-2">
+                        <Megaphone />
+                        <span>Create Alert</span>
+                    </SidebarMenuButton>
+                 </SidebarMenuItem>
+                 <SidebarMenuItem>
                     <SidebarMenuButton href="/" isActive={true} tooltip="Alerts Feed">
                         <Newspaper />
                         <span>Alerts Feed</span>
