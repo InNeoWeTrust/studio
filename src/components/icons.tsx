@@ -3,60 +3,74 @@ import type { SVGProps } from "react";
 import { Megaphone, Users, Radio, CircleUserRound, Shield, Newspaper, Video, Share2 } from "lucide-react";
 
 export const Logo = (props: SVGProps<SVGSVGElement>) => (
-  <svg
-    {...props}
-    viewBox="0 0 100 100"
-    xmlns="http://www.w3.org/2000/svg"
-  >
-    <style>
-      {`
-        .fist-path {
-          animation: draw-fist 1.5s ease-in-out forwards;
-          stroke-dasharray: 500;
-          stroke-dashoffset: 500;
-        }
-        @keyframes draw-fist {
-          to {
-            stroke-dashoffset: 0;
+    <svg
+      {...props}
+      viewBox="0 0 120 100"
+      xmlns="http://www.w3.org/2000/svg"
+      fontFamily="sans-serif"
+    >
+      <style>
+        {`
+          .figure { animation: float 6s ease-in-out infinite; }
+          .figure-1 { animation-delay: 0s; }
+          .figure-2 { animation-delay: 0.5s; }
+          .figure-3 { animation-delay: 1s; }
+          .figure-4 { animation-delay: 1.5s; }
+          @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-2px); }
           }
-        }
-        .protest-sign-1 { animation: float 4s ease-in-out infinite; animation-delay: 0.2s; }
-        .protest-sign-2 { animation: float 4.5s ease-in-out infinite; animation-delay: 0.5s; }
-        .protest-sign-3 { animation: float 5s ease-in-out infinite; animation-delay: 0.8s; }
-        @keyframes float {
-          0%, 100% { transform: translateY(0); }
-          50% { transform: translateY(-3px); }
-        }
-      `}
-    </style>
-    <g className="protest-sign-1">
-      <rect x="10" y="25" width="25" height="15" rx="2" fill="#F6DADA" />
-      <text x="13" y="36" fontSize="8" fill="#333" fontWeight="bold">RESIST</text>
-      <line x1="22.5" y1="40" x2="22.5" y2="55" stroke="#333" strokeWidth="2" />
-    </g>
-    <g className="protest-sign-2">
-      <rect x="65" y="20" width="25" height="15" rx="2" fill="#C7DAF2" />
-      <text x="68" y="31" fontSize="8" fill="#333" fontWeight="bold">UNITY</text>
-      <line x1="77.5" y1="35" x2="77.5" y2="50" stroke="#333" strokeWidth="2" />
-    </g>
-     <g transform="translate(35, 40)">
-      <path
-        className="fist-path"
-        d="M20,38 C20,38 18,22 25,22 C32,22 30,38 30,38 M15,40 C15,40 13,26 20,26 C27,26 25,40 25,40 M10,42 C10,42 8,28 15,28 C22,28 20,42 20,42 M5,45 C5,45 4,30 10,30 C16,30 15,45 15,45 M18,55 C18,55 22,42 30,42 C38,42 34,55 34,55"
-        strokeWidth="3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        stroke="hsl(var(--foreground))"
-        fill="none"
-      />
-    </g>
-    <g className="protest-sign-3">
-       <rect x="38" y="15" width="25" height="15" rx="2" fill="#FFFFFF" stroke="#333" strokeWidth="1" />
-       <text x="43" y="26" fontSize="8" fill="#333" fontWeight="bold">HOPE</text>
-       <line x1="50.5" y1="30" x2="50.5" y2="45" stroke="#333" strokeWidth="2" />
-    </g>
-  </svg>
-);
+          .sign-text {
+            font-size: 5px;
+            font-weight: bold;
+            fill: hsl(var(--foreground));
+            text-anchor: middle;
+          }
+          .skin-1 { fill: #8D5524; } /* Black Man */
+          .skin-2 { fill: #C68642; } /* Mexican Female */
+          .skin-3 { fill: #F1C27D; } /* Asian Woman */
+          .skin-4 { fill: #A05E2C; } /* Indian Male */
+          .hair { fill: #1C1C1C; }
+        `}
+      </style>
+
+      {/*-- Person 1: Black Man --*/}
+      <g className="figure figure-1" transform="translate(5, 20)">
+        <circle cx="10" cy="15" r="8" className="skin-1" />
+        <rect x="7" y="5" width="6" height="5" rx="1" className="hair" /> {/* Hair */}
+        <rect x="2" y="23" width="16" height="25" rx="4" fill="#5A9BD5" /> {/* Torso */}
+        <rect x="-2" y="48" width="24" height="15" rx="2" fill="hsl(var(--primary))" />
+        <text x="10" y="58" className="sign-text">VOZ</text>
+      </g>
+
+      {/*-- Person 2: Mexican Female --*/}
+      <g className="figure figure-2" transform="translate(30, 20)">
+        <circle cx="15" cy="15" r="8" className="skin-2" />
+        <path d="M7,12 Q15,5 23,12 L20,20 L10,20 Z" className="hair" /> {/* Hair */}
+        <rect x="7" y="23" width="16" height="25" rx="4" fill="#ED7D31" /> {/* Torso */}
+        <rect x="3" y="48" width="24" height="15" rx="2" fill="hsl(var(--secondary))" />
+        <text x="15" y="58" className="sign-text">UNIDA</text>
+      </g>
+
+      {/*-- Person 3: Asian Woman --*/}
+      <g className="figure figure-3" transform="translate(60, 20)">
+        <circle cx="15" cy="15" r="8" className="skin-3" />
+        <path d="M7,8 h16 v10 h-16 z" className="hair" /> {/* Hair */}
+        <rect x="7" y="23" width="16" height="25" rx="4" fill="#FFC000" /> {/* Torso */}
+        <rect x="3" y="48" width="24" height="15" rx="2" fill="#C7DAF2" />
+        <text x="15" y="58" className="sign-text">HOPE</text>
+      </g>
+
+      {/*-- Person 4: Indian Male --*/}
+      <g className="figure figure-4" transform="translate(90, 20)">
+        <circle cx="15" cy="15" r="8" className="skin-4" />
+        <rect x="10" y="7" width="10" height="5" rx="1" className="hair" /> {/* Hair */}
+        <rect x="7" y="23" width="16" height="25" rx="4" fill="#70AD47" /> {/* Torso */}
+        <rect x="3" y="48" width="24" height="15" rx="2" fill="#F6DADA" />
+        <text x="15" y="58" className="sign-text">SAFE</text>
+      </g>
+    </svg>
+  );
 
 
 export const OfficialIcon = Megaphone;
