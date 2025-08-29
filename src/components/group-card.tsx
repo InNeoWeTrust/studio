@@ -42,7 +42,7 @@ export const GroupCard: FC<GroupCardProps> = ({ group }) => {
                 data-ai-hint="community people"
               />
                {isVerified && (
-                 <Badge variant="default" className="absolute top-2 right-2 bg-primary text-primary-foreground">
+                 <Badge variant="default" className="absolute top-2 right-2 bg-primary text-primary-foreground text-xs">
                     <ShieldCheck className="mr-1.5 size-3" />
                     Verified
                 </Badge>

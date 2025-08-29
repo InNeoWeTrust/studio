@@ -75,9 +75,9 @@ export default function GroupDetailPage() {
                         <p className="text-muted-foreground">{group.description}</p>
                     </div>
                      {group.isVerified && (
-                        <Badge variant="default" className="bg-primary text-primary-foreground text-sm">
+                        <Badge variant="default" className="bg-primary text-primary-foreground text-sm py-1 px-3">
                             <ShieldCheck className="mr-1.5" />
-                            Verified
+                            Verified Voice
                         </Badge>
                      )}
                 </div>
