@@ -9,6 +9,9 @@ export const ALERT_CATEGORIES = [
   'Enforcement Action',
   'Community Event',
   'Local Business',
+  'Weather',
+  'Missing Person',
+  'Safety Hazard',
 ] as const;
 
 export type AlertCategory = (typeof ALERT_CATEGORIES)[number];
