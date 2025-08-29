@@ -50,15 +50,15 @@ export const AlertCard: FC<AlertCardProps> = ({ alert, onSelect, isSelected }) =
     >
       <CardHeader className="p-2">
         <div className="flex items-start justify-between gap-3">
-          <div className="flex-grow">
+          <div className="flex-grow overflow-hidden">
             <div className="flex items-center justify-between">
-                <CardTitle className="text-sm font-bold flex items-center gap-2 leading-snug">
+                <CardTitle className="text-sm font-bold flex items-center gap-2 leading-snug truncate">
                 {isOfficial ? (
-                    <OfficialIcon className="size-4 text-primary" />
+                    <OfficialIcon className="size-4 text-primary shrink-0" />
                 ) : (
-                    <CommunityIcon className="size-4 text-accent-foreground" />
+                    <CommunityIcon className="size-4 text-accent-foreground shrink-0" />
                 )}
-                {alert.title}
+                <span className="truncate">{alert.title}</span>
                 </CardTitle>
                 <div onClick={(e) => e.stopPropagation()}>
                     <ShareButton 
