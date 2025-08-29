@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useRef, useEffect, type FormEvent } from "react";
+import { useState, useRef, useEffect, type FormEvent, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -10,7 +10,6 @@ import {
   SheetTitle,
   SheetFooter,
   SheetTrigger,
-  SheetClose,
 } from "@/components/ui/sheet";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -22,19 +21,18 @@ import { type ChatInput } from "@/ai/flows/support-chat";
 import { useToast } from "@/hooks/use-toast";
 import { Logo } from "./icons";
 import { Skeleton } from "./ui/skeleton";
-
-interface Message {
-  role: "user" | "model";
-  content: string;
-}
+import { useAuth } from "@/hooks/use-auth";
+import { addMessageToConversation, getOrCreateConversation, type Message } from "@/lib/chat-service";
 
 export function SupportChatbot() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [input, setInput] = useState("");
   const [isOpen, setIsOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [conversationId, setConversationId] = useState<string | null>(null);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
+  const { user } = useAuth();
 
   useEffect(() => {
     if (scrollAreaRef.current) {
@@ -45,12 +43,42 @@ export function SupportChatbot() {
     }
   }, [messages]);
 
+  const loadConversation = useCallback(async () => {
+    if (!user) return;
+    setIsLoading(true);
+    try {
+        const conversation = await getOrCreateConversation(user.uid);
+        if (conversation) {
+            setMessages(conversation.messages);
+            setConversationId(conversation.id);
+        }
+    } catch (error) {
+        console.error("Error loading conversation:", error);
+        toast({
+            variant: "destructive",
+            title: "Load Error",
+            description: "Could not load your chat history.",
+        });
+    } finally {
+        setIsLoading(false);
+    }
+  }, [user, toast]);
+
+  useEffect(() => {
+    if (isOpen && user) {
+        loadConversation();
+    }
+  }, [isOpen, user, loadConversation]);
+
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!input.trim() || isLoading) return;
+    if (!input.trim() || isLoading || !user || !conversationId) return;
 
     const userMessage: Message = { role: "user", content: input };
     setMessages((prev) => [...prev, userMessage]);
+    await addMessageToConversation(conversationId, userMessage);
+
     setInput("");
     setIsLoading(true);
 
@@ -61,6 +89,8 @@ export function SupportChatbot() {
         }
         const result = await chat(chatInput);
         const modelMessage: Message = { role: "model", content: result.response };
+        
+        await addMessageToConversation(conversationId, modelMessage);
         setMessages((prev) => [...prev, modelMessage]);
 
     } catch (error) {
@@ -70,7 +100,8 @@ export function SupportChatbot() {
         title: "Chatbot Error",
         description: "Could not get a response. Please try again.",
       });
-      // remove the user message if the call fails
+      // In a real app, you might want to handle this more gracefully,
+      // e.g., by adding an error message to the chat history in Firestore.
        setMessages(prev => prev.slice(0, -1));
     } finally {
         setIsLoading(false);
@@ -118,7 +149,7 @@ export function SupportChatbot() {
                         </div>
                     </div>
                 ))}
-                {isLoading && (
+                {isLoading && messages.length === 0 && (
                      <div className="flex items-start gap-3 justify-start">
                          <Avatar className="h-8 w-8">
                             <AvatarImage asChild src="/logo.svg">
@@ -147,9 +178,9 @@ export function SupportChatbot() {
               onChange={(e) => setInput(e.target.value)}
               placeholder="Ask a question..."
               autoComplete="off"
-              disabled={isLoading}
+              disabled={isLoading || !user}
             />
-            <Button type="submit" size="icon" disabled={isLoading || !input.trim()}>
+            <Button type="submit" size="icon" disabled={isLoading || !input.trim() || !user}>
               <Send className="h-4 w-4" />
               <span className="sr-only">Send</span>
             </Button>

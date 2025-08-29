@@ -15,67 +15,39 @@ const firebaseConfig = {
   measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID,
 };
 
-let app: FirebaseApp | null = null;
-let auth: Auth | null = null;
-let db: Firestore | null = null;
-let storage: FirebaseStorage | null = null;
-let functions: Functions | null = null;
-
-function initializeFirebase() {
-    if (getApps().length === 0) {
-        // Check if all required environment variables are present on the client
-        if (
-            typeof window !== 'undefined' &&
-            firebaseConfig.apiKey &&
-            firebaseConfig.authDomain &&
-            firebaseConfig.projectId
-        ) {
-            app = initializeApp(firebaseConfig);
-        }
-    } else {
-        app = getApp();
-    }
-
-    if (app) {
-        auth = getAuth(app);
-        db = getFirestore(app);
-        storage = getStorage(app);
-        functions = getFunctions(app);
-    }
+let app: FirebaseApp;
+if (getApps().length === 0) {
+  app = initializeApp(firebaseConfig);
+} else {
+  app = getApp();
 }
 
-// Call initialization
-initializeFirebase();
+const auth = getAuth(app);
+const db = getFirestore(app);
+const storage = getStorage(app);
+const functions = getFunctions(app);
 
-// We export getters to ensure Firebase is initialized before use
+// We export getters to ensure consumers get the initialized instances.
 function getFirebaseAuth() {
-    if (!auth) initializeFirebase();
-    if (!auth) throw new Error("Firebase Auth is not initialized.");
     return auth;
 }
 
-function getFirebaseDb() {
-    if (!db) initializeFirebase();
-    if (!db) throw new Error("Firestore is not initialized.");
+function getFirebaseFirestore() {
     return db;
 }
 
 function getFirebaseStorage() {
-    if (!storage) initializeFirebase();
-    if (!storage) throw new Error("Firebase Storage is not initialized.");
     return storage;
 }
 
 function getFirebaseFunctions() {
-    if (!functions) initializeFirebase();
-    if (!functions) throw new Error("Firebase Functions is not initialized.");
     return functions;
 }
 
 export {
   app,
   getFirebaseAuth as getAuth,
-  getFirebaseDb as getDb,
+  getFirebaseFirestore as getFirestore,
   getFirebaseStorage as getStorage,
   getFirebaseFunctions as getFunctions
 };
