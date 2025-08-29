@@ -5,6 +5,7 @@ import { FC, useState, useEffect } from "react";
 import type { NewsArticle } from "@/lib/news-data";
 import {
   Card,
+  CardContent,
   CardDescription,
   CardHeader,
   CardTitle,
@@ -14,8 +15,11 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Bookmark, ExternalLink } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
-import { OfficialIcon, CommunityIcon, Share2 } from "./icons";
+import { OfficialIcon, CommunityIcon, Share2, Sparkles } from "./icons";
 import { ShareButton } from "./share-button";
+import { summarizeNews } from "@/ai/flows/summarize-news-flow";
+import { useToast } from "@/hooks/use-toast";
+import { Skeleton } from "./ui/skeleton";
 
 interface NewsCardProps {
   article: NewsArticle;
@@ -24,6 +28,9 @@ interface NewsCardProps {
 export const NewsCard: FC<NewsCardProps> = ({ article }) => {
   const isOfficial = article.type === "official";
   const [timeAgo, setTimeAgo] = useState("");
+  const [summary, setSummary] = useState<string | null>(null);
+  const [isLoadingSummary, setIsLoadingSummary] = useState(false);
+  const { toast } = useToast();
 
   useEffect(() => {
     setTimeAgo(
@@ -32,6 +39,31 @@ export const NewsCard: FC<NewsCardProps> = ({ article }) => {
         })
     );
   }, [article.timestamp]);
+
+  const handleSummarize = async (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    if (summary) {
+        setSummary(null); // Allow re-summarizing or hiding
+        return;
+    }
+
+    setIsLoadingSummary(true);
+    try {
+        const result = await summarizeNews({ content: article.content });
+        setSummary(result.summary);
+    } catch (error) {
+        console.error("Error summarizing article:", error);
+        toast({
+            variant: "destructive",
+            title: "Summarization Failed",
+            description: "Could not generate a summary for this article.",
+        });
+    } finally {
+        setIsLoadingSummary(false);
+    }
+  };
 
   const SourceIcon = isOfficial ? OfficialIcon : CommunityIcon;
 
@@ -57,9 +89,26 @@ export const NewsCard: FC<NewsCardProps> = ({ article }) => {
             </Badge>
         </div>
       </CardHeader>
+      <CardContent className="py-0">
+          <p className="text-sm text-muted-foreground line-clamp-3">{article.description}</p>
+          {isLoadingSummary && (
+            <div className="mt-4 space-y-2">
+                <Skeleton className="h-4 w-full" />
+                <Skeleton className="h-4 w-5/6" />
+            </div>
+          )}
+          {summary && (
+              <div className="mt-4 p-3 rounded-md bg-muted/50 border border-border">
+                  <p className="text-sm font-medium text-foreground">{summary}</p>
+              </div>
+          )}
+      </CardContent>
       <CardFooter className="mt-auto flex justify-between items-center bg-muted/50 py-3 px-6">
         <p className="text-xs text-muted-foreground font-semibold uppercase tracking-wider">{article.location}</p>
         <div className="flex items-center gap-1">
+            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={handleSummarize} disabled={isLoadingSummary}>
+                <Sparkles className={`size-4 ${summary ? 'text-primary' : ''}`} />
+            </Button>
             <ShareButton
                 title={article.headline}
                 text={`Voz Alert: ${article.headline}`}

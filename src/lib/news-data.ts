@@ -18,6 +18,7 @@ export type NewsArticle = {
   location: string;
   timestamp: string;
   url: string;
+  content: string;
 };
 
 export const MOCK_NEWS_ARTICLES: NewsArticle[] = [
@@ -31,6 +32,7 @@ export const MOCK_NEWS_ARTICLES: NewsArticle[] = [
     location: 'Washington, D.C.',
     timestamp: new Date(Date.now() - 3600000 * 2).toISOString(), // 2 hours ago
     url: 'https://www.ice.gov/news/releases/ice-ero-washington-dc-arrests-2-unlawfully-present-noncitizens-convicted-rape',
+    content: 'WASHINGTON — Enforcement and Removal Operations (ERO) Washington, D.C. arrested two noncitizens with criminal convictions during targeted enforcement actions in Virginia in April. The foreign fugitives, who were unlawfully present in the United States, were convicted of rape and aggravated homicide. ERO Washington, D.C. officers assigned to the an ERO mobile criminal apprehension team, arrested a 40-year-old citizen of El Salvador in Fairfax on April 22. He is an unlawfully present foreign fugitive who was convicted of aggravated homicide in El Salvador in November 2011 and sentenced to 10 years in prison. He is also a member of a transnational criminal street gang. The Salvadoran man illegally entered the United States on an unknown date and at an unknown location without being inspected or admitted by a U.S. immigration official.',
   },
   {
     id: 'news-2',
@@ -42,6 +44,7 @@ export const MOCK_NEWS_ARTICLES: NewsArticle[] = [
     location: 'Austin, TX',
     timestamp: new Date(Date.now() - 3600000 * 5).toISOString(), // 5 hours ago
     url: '#',
+    content: 'AUSTIN — A broad coalition of community and immigrant rights organizations will hold a peaceful demonstration at the Texas State Capitol this Saturday. Organizers say the goal is to raise awareness about recent state-level immigration policies and to advocate for a more humane approach. The event is scheduled to begin at 2 p.m. and will feature speakers from various advocacy groups, as well as live music. "We want our voices to be heard," said organizer Maria Sanchez. "This is about families, about our neighbors, and about the economic and cultural contributions of immigrants to our state." Local police have stated they are aware of the event and will be present to ensure public safety. Some traffic delays are expected in the downtown area during the rally.',
   },
   {
     id: 'news-3',
@@ -53,6 +56,7 @@ export const MOCK_NEWS_ARTICLES: NewsArticle[] = [
     location: 'National',
     timestamp: new Date(Date.now() - 3600000 * 24).toISOString(), // 1 day ago
     url: 'https://cde.ucr.cjis.gov/',
+    content: 'WASHINGTON — The Federal Bureau of Investigation today released its annual compilation of crime statistics, known as the Uniform Crime Reporting (UCR) Program. The data, collected from law enforcement agencies across the United States, provides a comprehensive overview of crime in the nation. The 2023 report indicates a 3.1% decrease in violent crime compared to the previous year, while property crime saw a slight increase of 1.5%. The report also breaks down data by state and metropolitan area, offering insights into regional crime trends. Criminologists caution that the data represents reported crimes and does not capture all criminal activity. The full report and interactive data tools are available on the FBI\'s website.',
   },
   {
     id: 'news-4',
@@ -64,6 +68,7 @@ export const MOCK_NEWS_ARTICLES: NewsArticle[] = [
     location: 'Los Angeles, CA',
     timestamp: new Date(Date.now() - 3600000 * 48).toISOString(), // 2 days ago
     url: '#',
+    content: 'LOS ANGELES — The nonprofit organization Immigrant Hope has announced it will be holding free legal aid clinics every Friday this month. The clinics are aimed at providing legal assistance to individuals and families seeking asylum in the United States. Volunteer attorneys will be available to answer questions, help with paperwork, and provide information about the complex legal process. "Access to legal representation is a major barrier for many asylum seekers," said a spokesperson for the organization. "We hope these clinics can provide a much-needed resource for our community." The clinics will be held at their downtown office, and appointments are recommended, though walk-ins will be accepted if space is available.',
   },
   {
     id: 'news-5',
@@ -75,6 +80,7 @@ export const MOCK_NEWS_ARTICLES: NewsArticle[] = [
     location: 'Boston, MA',
     timestamp: new Date(Date.now() - 3600000 * 72).toISOString(), // 3 days ago
     url: 'https://www.ice.gov/news/releases/ero-boston-removes-unlawfully-present-brazilian-man-convicted-child-rape-wanted',
+    content: 'BOSTON — Enforcement and Removal Operations (ERO) Boston removed a 28-year-old unlawfully present Brazilian national on May 15. The man was convicted of aggravated rape of a child in the Worcester Superior Court in December 2020 and sentenced to five to seven years in prison. He was also wanted by law enforcement authorities in Brazil for a homicide. The Brazilian national was transferred to ERO Boston custody on May 10 and removed from the United States via an ICE Air Operations flight. He was turned over to Brazilian law enforcement authorities upon his arrival in Brazil.',
   },
    {
     id: 'news-6',
@@ -86,5 +92,6 @@ export const MOCK_NEWS_ARTICLES: NewsArticle[] = [
     location: 'Chicago, IL',
     timestamp: new Date(Date.now() - 3600000 * 96).toISOString(), // 4 days ago
     url: '#',
+    content: 'CHICAGO — An estimated 5,000 people marched through downtown Chicago on Monday, calling for increased wages and improved safety protections for essential workers. The march, organized by a coalition of labor unions, included healthcare workers, grocery store employees, and delivery drivers. Protesters carried signs with messages like "Heroes Pay" and "Safety First." The march began at Millennium Park and proceeded to City Hall, where union leaders delivered speeches. The event was peaceful, and while there were some traffic disruptions, no arrests were made. Organizers said they hope the march will put pressure on employers and lawmakers to address their concerns.',
   },
 ];
