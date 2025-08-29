@@ -7,9 +7,9 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { MOCK_GROUPS, type CommunityGroup } from '@/lib/groups-data';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { ArrowLeft, Users, MapPin, ShieldCheck, PlusCircle, MessageSquare } from 'lucide-react';
+import { ArrowLeft, Users, MapPin, ShieldCheck, PlusCircle, MessageSquare, Mic, Radio } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -31,6 +31,8 @@ export default function GroupDetailPage() {
       </div>
     );
   }
+
+  const voiceChat = group.voiceChat;
 
   return (
     <div className="flex flex-col h-screen bg-muted/40">
@@ -67,6 +69,39 @@ export default function GroupDetailPage() {
           </div>
 
           <div className="p-4 md:p-8 space-y-8">
+
+            {voiceChat && voiceChat.isActive && (
+              <Card className="bg-primary/20 border-primary/50">
+                  <CardHeader>
+                    <div className="flex items-center justify-between">
+                         <CardTitle className="flex items-center gap-3 text-primary-foreground">
+                            <Radio className="text-primary animate-pulse"/>
+                            Live Voice Chat
+                        </CardTitle>
+                        <Button variant="default">
+                            <Mic className="mr-2" />
+                            Join Voice Chat
+                        </Button>
+                    </div>
+                  </CardHeader>
+                <CardContent>
+                  <p className="font-semibold text-foreground mb-4">{voiceChat.topic}</p>
+                   <div className="flex items-center gap-4">
+                        <div className="flex -space-x-2 overflow-hidden">
+                            {voiceChat.speakers.map(speaker => (
+                                <Avatar key={speaker.name} className="inline-block border-2 border-background">
+                                    <AvatarImage src={speaker.avatarUrl} alt={speaker.name} />
+                                    <AvatarFallback>{speaker.name.charAt(0)}</AvatarFallback>
+                                </Avatar>
+                            ))}
+                        </div>
+                        <p className="text-sm text-muted-foreground font-medium">{voiceChat.speakers.length}+ speakers currently active.</p>
+                   </div>
+                </CardContent>
+              </Card>
+            )}
+
+
             <Card>
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">

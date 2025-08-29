@@ -19,6 +19,11 @@ export type CommunityGroup = {
     isVerified: boolean;
     imageUrl: string;
     privacy: 'Public' | 'Private';
+    voiceChat?: {
+      isActive: boolean;
+      topic: string;
+      speakers: { name: string; avatarUrl: string }[];
+    };
 };
   
 export const MOCK_GROUPS: CommunityGroup[] = [
@@ -32,6 +37,15 @@ export const MOCK_GROUPS: CommunityGroup[] = [
       isVerified: true,
       imageUrl: 'https://picsum.photos/600/400?random=10',
       privacy: 'Public',
+      voiceChat: {
+        isActive: true,
+        topic: 'Weekly safety check-in and Q&A',
+        speakers: [
+            { name: 'Maria', avatarUrl: 'https://i.pravatar.cc/48?u=10' },
+            { name: 'David', avatarUrl: 'https://i.pravatar.cc/48?u=11' },
+            { name: 'Carlos', avatarUrl: 'https://i.pravatar.cc/48?u=12' },
+        ]
+      }
     },
     {
       id: 'group-2',
