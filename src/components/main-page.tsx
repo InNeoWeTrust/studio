@@ -28,6 +28,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { Logo } from "@/components/icons";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AlertCard } from "@/components/alert-card";
+import { WeatherDisplay } from "./weather-display";
 
 
 export default function MainPage() {
@@ -35,10 +36,9 @@ export default function MainPage() {
   const [selectedAlert, setSelectedAlert] = useState<Alert | null>(null);
   const { user, loading } = useAuth();
   const router = useRouter();
-  const [activeTab, setActiveTab] = useState("incidents");
 
   const handleAlertSelect = useCallback((alert: Alert) => {
-    setSelectedAlert(alert);
+    setSelectedAlert((prev) => (prev?.id === alert.id ? null : alert));
   }, []);
 
   const handleCloseCard = () => {
@@ -127,21 +127,23 @@ export default function MainPage() {
             </Tabs>
         </SidebarContent>
         <SidebarSeparator />
-        <SidebarFooter className="p-2">
-             <Button variant="ghost" asChild>
-                <Link href="/settings" className="flex items-center justify-start gap-2">
-                    <Settings className="size-5" />
-                    <span>Settings</span>
-                </Link>
-            </Button>
+        <SidebarFooter className="p-2 flex flex-col gap-2">
+            <div className="flex items-center justify-between group-data-[collapsible=icon]:justify-center">
+                 <WeatherDisplay />
+                 <Button variant="ghost" asChild className="group-data-[collapsible=icon]:size-8">
+                    <Link href="/settings" className="flex items-center justify-start gap-2">
+                        <Settings className="size-5" />
+                        <span className="group-data-[collapsible=icon]:hidden">Settings</span>
+                    </Link>
+                </Button>
+            </div>
+             <div className="flex items-center justify-center p-2 group-data-[collapsible=icon]:hidden">
+                <SidebarTrigger />
+            </div>
         </SidebarFooter>
-         <div className="flex items-center justify-center p-2 group-data-[collapsible=icon]:hidden">
-            <SidebarTrigger />
-        </div>
       </Sidebar>
       <main className="flex-1 relative">
-        <Tabs defaultValue="incidents" className="w-full h-full">
-            <MapView alerts={MOCK_ALERTS} selectedAlert={selectedAlert} onMarkerClick={handleAlertSelect} />
+         <Tabs defaultValue="incidents" className="w-full h-full">
             <TabsList className="absolute top-4 left-1/2 -translate-x-1/2 z-10 h-12 shadow-lg">
                 <TabsTrigger value="incidents">
                     <Shield className="mr-1.5" />
@@ -153,6 +155,7 @@ export default function MainPage() {
                 </TabsTrigger>
             </TabsList>
         </Tabs>
+        <MapView alerts={MOCK_ALERTS} selectedAlert={selectedAlert} onMarkerClick={handleAlertSelect} />
         
         {selectedAlert && (
             <Card className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 w-full max-w-md shadow-2xl">
