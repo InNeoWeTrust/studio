@@ -140,19 +140,20 @@ export default function MainPage() {
         </div>
       </Sidebar>
       <main className="flex-1 relative">
-        <MapView alerts={MOCK_ALERTS} selectedAlert={selectedAlert} onMarkerClick={handleAlertSelect} />
+        <Tabs defaultValue="incidents" className="w-full h-full">
+            <MapView alerts={MOCK_ALERTS} selectedAlert={selectedAlert} onMarkerClick={handleAlertSelect} />
+            <TabsList className="absolute top-4 left-1/2 -translate-x-1/2 z-10 h-12 shadow-lg">
+                <TabsTrigger value="incidents">
+                    <Shield className="mr-1.5" />
+                    Incidents ({MOCK_ALERTS.length})
+                </TabsTrigger>
+                <TabsTrigger value="users">
+                    <Users className="mr-1.5" />
+                    Users (0)
+                </TabsTrigger>
+            </TabsList>
+        </Tabs>
         
-        <TabsList className="absolute top-4 left-1/2 -translate-x-1/2 z-10 h-12 shadow-lg">
-            <TabsTrigger value="incidents" onClick={() => setActiveTab("incidents")}>
-                <Shield className="mr-1.5" />
-                Incidents ({MOCK_ALERTS.length})
-            </TabsTrigger>
-            <TabsTrigger value="users" onClick={() => setActiveTab("users")}>
-                <Users className="mr-1.5" />
-                Users (0)
-            </TabsTrigger>
-        </TabsList>
-
         {selectedAlert && (
             <Card className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 w-full max-w-md shadow-2xl">
                 <CardHeader>
