@@ -66,44 +66,7 @@ export default function MainPage() {
           </div>
         </div>
         <SidebarSeparator />
-        <SidebarContent className="p-0">
-             <Tabs defaultValue="incidents" className="h-full w-full flex flex-col">
-                <div className="p-2">
-                     <TabsList className="grid w-full grid-cols-2">
-                        <TabsTrigger value="incidents">
-                            <Shield className="mr-1.5" />
-                            Incidents
-                        </TabsTrigger>
-                        <TabsTrigger value="users">
-                            <Users className="mr-1.5" />
-                            Users
-                        </TabsTrigger>
-                    </TabsList>
-                </div>
-                 <TabsContent value="incidents" className="m-0 flex-1">
-                    <ScrollArea className="h-full">
-                        <div className="space-y-1 p-2">
-                        {MOCK_ALERTS.map((alert) => (
-                            <AlertCard key={alert.id} alert={alert} onSelect={handleAlertSelect} isSelected={selectedAlert?.id === alert.id} />
-                        ))}
-                        </div>
-                    </ScrollArea>
-                </TabsContent>
-                <TabsContent value="users" className="m-0 flex-1">
-                    <div className="p-4 text-center text-sm text-muted-foreground h-full flex items-center justify-center">
-                        <p>Nearby user functionality is coming soon.</p>
-                    </div>
-                </TabsContent>
-            </Tabs>
-        </SidebarContent>
-        <SidebarSeparator />
-        <SidebarFooter className="p-2 space-y-1">
-             <Button variant="ghost" asChild>
-                <Link href="/settings" className="flex items-center justify-start gap-2">
-                    <Settings className="size-5" />
-                    <span>Settings</span>
-                </Link>
-            </Button>
+        <SidebarContent className="p-2 flex flex-col gap-2">
             <SidebarMenu>
                 <SidebarMenuItem>
                     <SidebarMenuButton href="/videos" tooltip="Live Videos">
@@ -136,6 +99,41 @@ export default function MainPage() {
                     </SidebarMenuButton>
                 </SidebarMenuItem>
             </SidebarMenu>
+             <Tabs defaultValue="incidents" className="h-full w-full flex flex-col">
+                <TabsList className="grid w-full grid-cols-2">
+                    <TabsTrigger value="incidents">
+                        <Shield className="mr-1.5" />
+                        Incidents
+                    </TabsTrigger>
+                    <TabsTrigger value="users">
+                        <Users className="mr-1.5" />
+                        Users
+                    </TabsTrigger>
+                </TabsList>
+                 <TabsContent value="incidents" className="m-0 flex-1">
+                    <ScrollArea className="h-full">
+                        <div className="space-y-1 py-2">
+                        {MOCK_ALERTS.map((alert) => (
+                            <AlertCard key={alert.id} alert={alert} onSelect={handleAlertSelect} isSelected={selectedAlert?.id === alert.id} />
+                        ))}
+                        </div>
+                    </ScrollArea>
+                </TabsContent>
+                <TabsContent value="users" className="m-0 flex-1">
+                    <div className="p-4 text-center text-sm text-muted-foreground h-full flex items-center justify-center">
+                        <p>Nearby user functionality is coming soon.</p>
+                    </div>
+                </TabsContent>
+            </Tabs>
+        </SidebarContent>
+        <SidebarSeparator />
+        <SidebarFooter className="p-2">
+             <Button variant="ghost" asChild>
+                <Link href="/settings" className="flex items-center justify-start gap-2">
+                    <Settings className="size-5" />
+                    <span>Settings</span>
+                </Link>
+            </Button>
         </SidebarFooter>
          <div className="flex items-center justify-center p-2 group-data-[collapsible=icon]:hidden">
             <SidebarTrigger />
