@@ -28,11 +28,11 @@ import { Alert, AlertDescription, AlertTitle } from "./ui/alert";
 
 
 const QUICK_REPLIES = [
-    { id: "map", text: "Learn how to use the map", icon: <Map className="size-4 mr-2" /> },
-    { id: "stream", text: "Start or join a live stream", icon: <Video className="size-4 mr-2" /> },
-    { id: "news", text: "Share or read community news", icon: <Newspaper className="size-4 mr-2" /> },
-    { id: "report", text: "Report an incident (protest, ICE raid, crime)", icon: <Shield className="size-4 mr-2" /> },
-    { id: "human", text: "Talk to a human support", icon: <User className="size-4 mr-2" /> },
+    { id: "map", text: "Use the Map", icon: <Map className="size-4 mr-2" /> },
+    { id: "stream", text: "Live Streams", icon: <Video className="size-4 mr-2" /> },
+    { id: "news", text: "Community News", icon: <Newspaper className="size-4 mr-2" /> },
+    { id: "report", text: "Report an Incident", icon: <Shield className="size-4 mr-2" /> },
+    { id: "human", text: "Talk to Support", icon: <User className="size-4 mr-2" /> },
 ];
 
 const REPORT_QUICK_REPLIES = [
@@ -95,6 +95,7 @@ export function SupportChatbot() {
         loadConversation();
     } else if (!isOpen) {
         // Reset to initial state when closing
+        setMessages([]);
         setActiveQuickReplies(QUICK_REPLIES);
         setCurrentFlow('chat');
         setIncidentType(null);
@@ -122,7 +123,7 @@ export function SupportChatbot() {
                 userId: user.uid,
                 message: messageText,
                 incidentType: incidentType,
-                history: currentHistory.map(({role, content}) => ({role, content: content as string})),
+                history: currentHistory.map(({role, content}) => ({role: role === 'model' ? 'model' : 'tool' || 'user', content: content as string})),
             };
             result = await reportIncident(reportInput);
 
@@ -309,3 +310,5 @@ export function SupportChatbot() {
     </Sheet>
   );
 }
+
+    
