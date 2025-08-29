@@ -14,7 +14,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { MessageCircle, Send } from "lucide-react";
+import { MessageCircle, Send, Map, Video, Newspaper, Shield, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { chat } from "@/ai/flows/support-chat-flow";
 import { type ChatInput } from "@/ai/flows/support-chat";
@@ -23,6 +23,15 @@ import { Logo } from "./icons";
 import { Skeleton } from "./ui/skeleton";
 import { useAuth } from "@/hooks/use-auth";
 import { addMessageToConversation, getOrCreateConversation, type Message } from "@/lib/chat-service";
+
+const QUICK_REPLIES = [
+    { text: "Learn how to use the map", icon: <Map className="size-4 mr-2" /> },
+    { text: "Start or join a live stream", icon: <Video className="size-4 mr-2" /> },
+    { text: "Share or read community news", icon: <Newspaper className="size-4 mr-2" /> },
+    { text: "Report an incident (protest, ICE raid, crime)", icon: <Shield className="size-4 mr-2" /> },
+    { text: "Talk to a human support", icon: <User className="size-4 mr-2" /> },
+];
+
 
 export function SupportChatbot() {
   const [messages, setMessages] = useState<Message[]>([]);
@@ -71,11 +80,10 @@ export function SupportChatbot() {
   }, [isOpen, user, loadConversation]);
 
 
-  const handleSubmit = async (e: FormEvent) => {
-    e.preventDefault();
-    if (!input.trim() || isLoading || !user || !conversationId) return;
+  const sendMessage = useCallback(async (messageText: string) => {
+    if (!messageText.trim() || isLoading || !user || !conversationId) return;
 
-    const userMessage: Message = { role: "user", content: input };
+    const userMessage: Message = { role: "user", content: messageText };
     setMessages((prev) => [...prev, userMessage]);
     await addMessageToConversation(conversationId, userMessage);
 
@@ -84,7 +92,7 @@ export function SupportChatbot() {
 
     try {
         const chatInput: ChatInput = {
-            message: input,
+            message: messageText,
             history: messages,
         }
         const result = await chat(chatInput);
@@ -106,7 +114,42 @@ export function SupportChatbot() {
     } finally {
         setIsLoading(false);
     }
+  }, [isLoading, user, conversationId, messages, toast]);
+
+
+  const handleSubmit = async (e: FormEvent) => {
+    e.preventDefault();
+    sendMessage(input);
   };
+  
+  const handleQuickReply = (text: string) => {
+    sendMessage(text);
+  }
+
+  const renderWelcomeMessage = () => (
+    <div className="flex flex-col items-center text-center p-4">
+         <Avatar className="h-12 w-12 mb-4">
+            <AvatarImage asChild src="/logo.svg">
+                <Logo />
+            </AvatarImage>
+            <AvatarFallback>VB</AvatarFallback>
+        </Avatar>
+        <p className="font-semibold text-foreground">
+             👋 Hi, I’m VozBot!
+        </p>
+        <p className="text-muted-foreground text-sm mt-1">
+             I’m here to help you explore, stay safe, and connect with your community. What would you like to do today?
+        </p>
+        <div className="grid grid-cols-1 gap-2 mt-6 w-full">
+            {QUICK_REPLIES.map((reply, index) => (
+                <Button key={index} variant="outline" className="justify-start h-auto py-2" onClick={() => handleQuickReply(reply.text)}>
+                    {reply.icon}
+                    <span>{reply.text}</span>
+                </Button>
+            ))}
+        </div>
+    </div>
+  );
 
   return (
     <Sheet open={isOpen} onOpenChange={setIsOpen}>
@@ -128,7 +171,7 @@ export function SupportChatbot() {
         </SheetHeader>
         <ScrollArea className="flex-1" ref={scrollAreaRef}>
             <div className="p-4 space-y-6">
-                {messages.map((message, index) => (
+                {messages.length > 0 && messages.map((message, index) => (
                     <div key={index} className={cn(
                         "flex items-start gap-3",
                         message.role === "user" ? "justify-end" : "justify-start"
@@ -149,7 +192,7 @@ export function SupportChatbot() {
                         </div>
                     </div>
                 ))}
-                {isLoading && messages.length === 0 && (
+                {isLoading && (
                      <div className="flex items-start gap-3 justify-start">
                          <Avatar className="h-8 w-8">
                             <AvatarImage asChild src="/logo.svg">
@@ -159,16 +202,10 @@ export function SupportChatbot() {
                         </Avatar>
                         <div className="p-3 rounded-lg bg-muted space-y-2">
                             <Skeleton className="h-3 w-24" />
-                            <Skeleton className="h-3 w-32" />
-                            <Skeleton className="h-3 w-28" />
                         </div>
                      </div>
                 )}
-                 {messages.length === 0 && !isLoading && (
-                    <div className="text-center text-muted-foreground text-sm p-8">
-                        <p>Welcome to Voz Support! Send a message to start the conversation.</p>
-                    </div>
-                )}
+                 {messages.length === 0 && !isLoading && renderWelcomeMessage()}
             </div>
         </ScrollArea>
         <SheetFooter className="p-4 border-t bg-background">
