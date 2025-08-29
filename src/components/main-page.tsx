@@ -67,12 +67,6 @@ export default function MainPage() {
         <SidebarSeparator />
         <SidebarContent className="p-2">
             <SidebarMenu>
-                <SidebarMenuItem>
-                     <SidebarMenuButton href="/live" size="lg" className="bg-primary text-primary-foreground hover:bg-primary/90 mb-2">
-                        <Megaphone />
-                        <span>Create Alert</span>
-                    </SidebarMenuButton>
-                </SidebarMenuItem>
                  <SidebarMenuItem>
                     <SidebarMenuButton href="/" isActive={true} tooltip="Alerts Feed">
                         <Newspaper />
@@ -156,11 +150,10 @@ export default function MainPage() {
             </TabsList>
             <MapView alerts={MOCK_ALERTS} selectedAlert={selectedAlert} onMarkerClick={handleAlertSelect} />
             {selectedAlert && (
-                <div className="absolute bottom-4 left-1/2 -translate-x-1/2 w-full max-w-sm z-10">
+                <div className="absolute bottom-20 left-1/2 -translate-x-1/2 w-full max-w-sm z-10">
                     <Card className="bg-background/90 backdrop-blur-sm">
                         <CardHeader className="p-4 flex-row items-center justify-between">
-                            <CardTitle className="text-lg">{selectedAlert.title}</CardTitle>
-                             <Button variant="ghost" size="sm" onClick={clearSelectedAlert}>
+                            <CardTitle className="text-lg">{selectedAlert.title}</CardTitle>                             <Button variant="ghost" size="sm" onClick={clearSelectedAlert}>
                                 Close
                             </Button>
                         </CardHeader>
@@ -170,6 +163,14 @@ export default function MainPage() {
                     </Card>
                 </div>
             )}
+             <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10">
+                <Button size="lg" asChild>
+                    <Link href="/live">
+                        <Video className="mr-2" />
+                        Go Live
+                    </Link>
+                </Button>
+            </div>
         </div>
       </SidebarInset>
     </Tabs>
