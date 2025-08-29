@@ -60,7 +60,7 @@ const SettingsSection = ({
   children: React.ReactNode;
 }) => (
   <Card className="overflow-hidden">
-    <CardHeader className="flex flex-row items-start gap-4 space-y-0 bg-muted/50">
+    <CardHeader className="flex flex-row items-start gap-4 space-y-0 bg-muted/50 p-6">
       <div className="shrink-0">{icon}</div>
       <div className="flex-grow">
         <CardTitle>{title}</CardTitle>
@@ -399,3 +399,5 @@ export function SettingsForm() {
     </div>
   );
 }
+
+    
