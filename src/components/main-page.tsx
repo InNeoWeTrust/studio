@@ -94,8 +94,13 @@ export default function MainPage() {
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                     <SidebarMenuButton href="/weather" tooltip="Weather Alerts">
-                        <CloudSun />
-                        <span>Weather</span>
+                        <div className="flex justify-between w-full items-center">
+                            <div className="flex items-center gap-2">
+                                <CloudSun />
+                                <span>Weather</span>
+                            </div>
+                            <WeatherDisplay />
+                        </div>
                     </SidebarMenuButton>
                 </SidebarMenuItem>
             </SidebarMenu>
@@ -128,8 +133,7 @@ export default function MainPage() {
         </SidebarContent>
         <SidebarSeparator />
         <SidebarFooter className="p-2 flex flex-col gap-2">
-            <div className="flex items-center justify-between group-data-[collapsible=icon]:justify-center">
-                 <WeatherDisplay />
+            <div className="flex items-center justify-end group-data-[collapsible=icon]:justify-center">
                  <Button variant="ghost" asChild className="group-data-[collapsible=icon]:size-8">
                     <Link href="/settings" className="flex items-center justify-start gap-2">
                         <Settings className="size-5" />

@@ -5,15 +5,16 @@ import { useState, useEffect } from 'react';
 import { Skeleton } from './ui/skeleton';
 import { Sun, Cloud, CloudRain, CloudSnow, CloudLightning, HelpCircle } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { cn } from '@/lib/utils';
 
 const getWeatherIcon = (shortForecast: string) => {
     const forecast = shortForecast.toLowerCase();
-    if (forecast.includes('sunny') || forecast.includes('clear')) return <Sun className="size-5 text-yellow-400" />;
-    if (forecast.includes('rain') || forecast.includes('showers')) return <CloudRain className="size-5 text-blue-400" />;
-    if (forecast.includes('thunderstorm')) return <CloudLightning className="size-5 text-purple-400" />;
-    if (forecast.includes('snow')) return <CloudSnow className="size-5 text-white" />;
-    if (forecast.includes('cloudy')) return <Cloud className="size-5 text-gray-400" />;
-    return <HelpCircle className="size-5 text-gray-500" />;
+    if (forecast.includes('sunny') || forecast.includes('clear')) return <Sun className="size-4 text-yellow-400" />;
+    if (forecast.includes('rain') || forecast.includes('showers')) return <CloudRain className="size-4 text-blue-400" />;
+    if (forecast.includes('thunderstorm')) return <CloudLightning className="size-4 text-purple-400" />;
+    if (forecast.includes('snow')) return <CloudSnow className="size-4 text-white" />;
+    if (forecast.includes('cloudy')) return <Cloud className="size-4 text-gray-400" />;
+    return <HelpCircle className="size-4 text-gray-500" />;
 };
 
 
@@ -80,9 +81,9 @@ export function WeatherDisplay() {
 
     if (loading) {
         return (
-            <div className="flex items-center gap-2">
-                <Skeleton className="h-5 w-5 rounded-full" />
-                <Skeleton className="h-4 w-10 group-data-[collapsible=icon]:hidden" />
+            <div className="flex items-center gap-2 group-data-[collapsible=icon]:hidden">
+                <Skeleton className="h-4 w-4 rounded-full" />
+                <Skeleton className="h-3 w-8" />
             </div>
         );
     }
@@ -92,9 +93,9 @@ export function WeatherDisplay() {
     }
 
     return (
-        <div className="flex items-center gap-2 font-medium text-sm text-sidebar-foreground">
+        <div className="flex items-center gap-1.5 font-medium text-xs text-sidebar-foreground/80 group-data-[collapsible=icon]:hidden">
             {getWeatherIcon(weather.shortForecast)}
-            <span className="group-data-[collapsible=icon]:hidden">{weather.temp}°F</span>
+            <span>{weather.temp}°F</span>
         </div>
     );
 }
