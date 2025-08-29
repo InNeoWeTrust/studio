@@ -40,6 +40,9 @@ const chatPrompt = ai.definePrompt({
 });
 
 export async function chat(input: ChatInput) {
+  if (!input.message) {
+    return { response: "Hi there! How can I help you today?" };
+  }
   const llmResponse = await chatPrompt(input);
   const responseText = llmResponse.output?.response ?? "I'm sorry, I'm having trouble responding right now. Please try again later.";
   return { response: responseText };

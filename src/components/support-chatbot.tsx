@@ -17,6 +17,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { MessageCircle, Send, Map, Video, Newspaper, Shield, User, AlertTriangle, Users } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { chat } from "@/ai/flows/support-chat-flow";
+import { reportIncident, type ReportIncidentInput } from "@/ai/flows/report-incident-flow";
 import { type ChatInput } from "@/ai/flows/support-chat";
 import { useToast } from "@/hooks/use-toast";
 import { Logo } from "./icons";
@@ -49,6 +50,8 @@ export function SupportChatbot() {
   const [isLoading, setIsLoading] = useState(false);
   const [conversationId, setConversationId] = useState<string | null>(null);
   const [activeQuickReplies, setActiveQuickReplies] = useState(QUICK_REPLIES);
+  const [currentFlow, setCurrentFlow] = useState<'chat' | 'report'>('chat');
+  const [incidentType, setIncidentType] = useState<'Protest' | 'ICE raid' | 'Crime' | 'Other' | null>(null);
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
   const { user } = useAuth();
@@ -93,6 +96,8 @@ export function SupportChatbot() {
     } else if (!isOpen) {
         // Reset to initial state when closing
         setActiveQuickReplies(QUICK_REPLIES);
+        setCurrentFlow('chat');
+        setIncidentType(null);
     }
   }, [isOpen, user, loadConversation]);
 
@@ -110,11 +115,25 @@ export function SupportChatbot() {
 
     try {
         const currentHistory = [...messages, userMessage];
-        const chatInput: ChatInput = {
-            message: messageText,
-            history: currentHistory.map(({role, content}) => ({role, content})),
+        let result: { response: string };
+
+        if (currentFlow === 'report' && incidentType) {
+            const reportInput: ReportIncidentInput = {
+                userId: user.uid,
+                message: messageText,
+                incidentType: incidentType,
+                history: currentHistory.map(({role, content}) => ({role, content: content as string})),
+            };
+            result = await reportIncident(reportInput);
+
+        } else {
+            const chatInput: ChatInput = {
+                message: messageText,
+                history: currentHistory.map(({role, content}) => ({role, content})),
+            };
+            result = await chat(chatInput);
         }
-        const result = await chat(chatInput);
+        
         const modelMessage: Message = { role: "model", content: result.response };
         
         await addMessageToConversation(conversationId, modelMessage);
@@ -132,7 +151,7 @@ export function SupportChatbot() {
     } finally {
         setIsLoading(false);
     }
-  }, [isLoading, user, conversationId, messages, toast]);
+  }, [isLoading, user, conversationId, messages, toast, currentFlow, incidentType]);
 
 
   const handleSubmit = async (e: FormEvent) => {
@@ -154,10 +173,27 @@ export function SupportChatbot() {
             await addMessageToConversation(conversationId, botResponse2);
         }
         setActiveQuickReplies(REPORT_QUICK_REPLIES);
-
-    } else {
-        sendMessage(text);
+        return;
     }
+
+    if (['protest', 'ice', 'crime', 'other'].includes(id)) {
+        const selectedType = text as 'Protest' | 'ICE raid' | 'Crime' | 'Other';
+        setCurrentFlow('report');
+        setIncidentType(selectedType);
+
+        const userMessage: Message = { role: "user", content: text };
+        const botResponse: Message = { role: "model", content: `Understood. I'm ready to take your report about the ${text}. Please describe what is happening in as much detail as you can.` };
+        
+        setMessages(prev => [...prev, userMessage, botResponse]);
+        if (conversationId) {
+            await addMessageToConversation(conversationId, userMessage);
+            await addMessageToConversation(conversationId, botResponse);
+        }
+        setActiveQuickReplies([]);
+        return;
+    }
+
+    sendMessage(text);
   }
 
   const renderWelcomeMessage = () => (

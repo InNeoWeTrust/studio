@@ -32,15 +32,14 @@ export interface Conversation {
 }
 
 
-const db = getFirestore();
-const conversationsCollection = collection(db, "conversations");
-
 /**
  * Gets the most recent 'open' conversation for a user, or creates a new one if none exists.
  * @param userId The user's UID.
  * @returns The conversation object or null if an error occurs.
  */
 export async function getOrCreateConversation(userId: string): Promise<(Conversation & { id: string }) | null> {
+    const db = getFirestore();
+    const conversationsCollection = collection(db, "conversations");
     const q = query(
         conversationsCollection, 
         where("userId", "==", userId), 
@@ -86,6 +85,7 @@ export async function getOrCreateConversation(userId: string): Promise<(Conversa
  * @returns A boolean indicating success or failure.
  */
 export async function addMessageToConversation(conversationId: string, message: Message): Promise<boolean> {
+    const db = getFirestore();
     const conversationRef = doc(db, "conversations", conversationId);
     
     try {
