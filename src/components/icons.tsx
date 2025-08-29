@@ -11,57 +11,54 @@ export const Logo = (props: SVGProps<SVGSVGElement>) => (
     >
       <style>
         {`
-          .fist-path {
-            stroke: hsl(var(--foreground));
-            stroke-width: 2;
-            fill: none;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-            animation: draw-fist 1.5s ease-in-out forwards;
-            stroke-dasharray: 500;
-            stroke-dashoffset: 500;
-          }
-          @keyframes draw-fist {
-            to {
-              stroke-dashoffset: 0;
-            }
-          }
-          .protest-sign {
-            font-size: 9px;
-            font-weight: bold;
-            fill: hsl(var(--foreground));
-            text-anchor: middle;
-          }
-          .protest-sign-1 { animation: float 4s ease-in-out infinite; animation-delay: 0.2s; }
-          .protest-sign-2 { animation: float 4.5s ease-in-out infinite; animation-delay: 0.5s; }
-          .protest-sign-3 { animation: float 5s ease-in-out infinite; animation-delay: 0.8s; }
+          .figure { animation: float 6s ease-in-out infinite; }
+          .figure-1 { animation-delay: 0s; }
+          .figure-2 { animation-delay: 0.5s; }
+          .figure-3 { animation-delay: 1s; }
+          .figure-4 { animation-delay: 1.5s; }
           @keyframes float {
             0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-3px); }
+            50% { transform: translateY(-2px); }
+          }
+          .sign-text {
+            font-size: 8px;
+            font-weight: bold;
+            fill: hsl(var(--sidebar-primary-foreground));
+            text-anchor: middle;
           }
         `}
       </style>
       
-      {/* Raised Fist */}
-      <g transform="translate(10, 10) scale(0.8)">
-        <path
-          className="fist-path"
-          d="M55.5,43.5c0,0-2.2-12.8,0-15c2.2-2.2,5.8-3,8-2c2.2,1,3,4.2,2,6.2c-1,2-4.8,4.8-4.8,4.8s-1.2-10.8,0-12s3-2.2,5-2s3.2,3.2,2.2,5s-3.8,4-3.8,4s-0.5-9,0-10s2-2.2,4-2s3.5,2.5,2.5,4s-3.2,4.2-3.2,4.2s0.8-7.2,1.8-8s2.2-1.5,3.8-1s2.2,2.2,1.5,3.2s-2.8,4.2-2.8,4.2V16.8c0,0,3.2-9.2,10-8s8.2,7.2,8.2,14.2s-2,14-2,14s-0.8,5.2,2,8s5.2,4,2,8s-10,1-13,0s-10.2-10-10.2-10s-4.8-1-6.8-1s-8,1-8,1s-2.2,6-2.2,11s3.2,9,0,12s-8.5,2-11.5,0s-5-6-5-6s-0.2-19.8-0.2-22.8s0.5-6,3.5-8s6-2,6-2s4.8,0,6.8,1.8c2,1.8,5,8.2,5,13.2s-2.2,13-2.2,13"
-        />
-      </g>
-      
-      {/* Protest Signs */}
-      <g className="protest-sign-1" transform="translate(15, 80)">
-        <rect x="0" y="0" width="28" height="15" rx="2" fill="hsl(var(--primary))" />
-        <text x="14" y="11" className="protest-sign">VOZ</text>
-      </g>
-      <g className="protest-sign-2" transform="translate(50, 75)">
-        <rect x="0" y="0" width="35" height="15" rx="2" fill="hsl(var(--secondary))" />
-        <text x="17.5" y="11" className="protest-sign">UNIDA</text>
-      </g>
-       <g className="protest-sign-3" transform="translate(25, 60)">
-        <rect x="0" y="0" width="30" height="15" rx="2" fill="#F6DADA" />
-        <text x="15" y="11" className="protest-sign">HOPE</text>
+      <g transform="translate(0, 10)">
+        {/* Person 4 (Back) */}
+        <g className="figure figure-4" transform="translate(70, 25)">
+          <circle cx="15" cy="15" r="8" fill="hsl(var(--secondary))" opacity="0.7"/>
+          <path d="M 5,30 A 15,15 0 0,1 25,30 Z" fill="hsl(var(--secondary))" opacity="0.7"/>
+           <rect x="7" y="40" width="16" height="25" rx="2" fill="hsl(var(--primary))" />
+           <text x="15" y="55" className="sign-text">SAFE</text>
+        </g>
+        
+        {/* Person 3 (Middle) */}
+        <g className="figure figure-3" transform="translate(10, 20)">
+           <circle cx="15" cy="15" r="10" fill="hsl(var(--primary))" />
+           <path d="M 0,35 A 20,20 0 0,1 30,35 Z" fill="hsl(var(--primary))"/>
+           <rect x="5" y="45" width="20" height="30" rx="2" fill="hsl(var(--secondary))" />
+           <text x="15" y="65" className="sign-text">UNIDA</text>
+        </g>
+
+        {/* Person 2 (Front) */}
+         <g className="figure figure-2" transform="translate(45, 15)">
+          <circle cx="20" cy="20" r="12" fill="hsl(var(--accent))" />
+          <path d="M 5,45 A 25,25 0 0,1 35,45 Z" fill="hsl(var(--accent))"/>
+          <rect x="10" y="55" width="20" height="30" rx="2" fill="hsl(var(--primary))" />
+          <text x="20" y="75" className="sign-text">VOZ</text>
+        </g>
+
+        {/* Person 1 (Far back) */}
+        <g className="figure figure-1" transform="translate(-5, 30)">
+          <circle cx="10" cy="10" r="7" fill="hsl(var(--muted))" opacity="0.6"/>
+          <path d="M 0,25 A 12,12 0 0,1 20,25 Z" fill="hsl(var(--muted))" opacity="0.6"/>
+        </g>
       </g>
     </svg>
   );
