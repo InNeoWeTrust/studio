@@ -4,7 +4,7 @@
 import { useState, useCallback } from "react";
 import Link from 'next/link';
 import { useRouter } from "next/navigation";
-import { Settings, Newspaper, Video, Users, CloudSun, GraduationCap, Shield, Megaphone, MapPin } from 'lucide-react';
+import { Settings, Newspaper, Video, Users, CloudSun, GraduationCap, Shield, Megaphone, MapPin, X } from 'lucide-react';
 import {
   SidebarProvider,
   Sidebar,
@@ -22,13 +22,12 @@ import MapView from "@/components/map-view";
 import { MOCK_ALERTS } from "@/lib/data";
 import type { Alert } from "@/lib/types";
 import { useToast } from "@/hooks/use-toast";
-import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "./ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "./ui/card";
 import { Button } from "./ui/button";
 import { useAuth } from "@/hooks/use-auth";
 import { Logo } from "@/components/icons";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AlertCard } from "@/components/alert-card";
-import { X } from "lucide-react";
 
 
 export default function MainPage() {
@@ -36,6 +35,7 @@ export default function MainPage() {
   const [selectedAlert, setSelectedAlert] = useState<Alert | null>(null);
   const { user, loading } = useAuth();
   const router = useRouter();
+  const [activeTab, setActiveTab] = useState("incidents");
 
   const handleAlertSelect = useCallback((alert: Alert) => {
     setSelectedAlert(alert);
@@ -141,6 +141,18 @@ export default function MainPage() {
       </Sidebar>
       <main className="flex-1 relative">
         <MapView alerts={MOCK_ALERTS} selectedAlert={selectedAlert} onMarkerClick={handleAlertSelect} />
+        
+        <TabsList className="absolute top-4 left-1/2 -translate-x-1/2 z-10 h-12 shadow-lg">
+            <TabsTrigger value="incidents" onClick={() => setActiveTab("incidents")}>
+                <Shield className="mr-1.5" />
+                Incidents ({MOCK_ALERTS.length})
+            </TabsTrigger>
+            <TabsTrigger value="users" onClick={() => setActiveTab("users")}>
+                <Users className="mr-1.5" />
+                Users (0)
+            </TabsTrigger>
+        </TabsList>
+
         {selectedAlert && (
             <Card className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 w-full max-w-md shadow-2xl">
                 <CardHeader>
