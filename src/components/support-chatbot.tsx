@@ -218,7 +218,7 @@ export function SupportChatbot() {
     <Sheet open={isOpen} onOpenChange={setIsOpen}>
       <SheetTrigger asChild>
         <Button
-          className="fixed bottom-4 right-4 h-16 w-16 rounded-full shadow-lg z-50"
+          className="fixed bottom-4 right-4 h-16 w-16 rounded-full shadow-lg z-50 bg-sidebar text-sidebar-foreground hover:bg-sidebar/90"
           size="icon"
         >
           <MessageCircle className="h-8 w-8" />
