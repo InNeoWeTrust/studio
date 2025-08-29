@@ -54,6 +54,7 @@ export default function MainPage() {
 
   return (
     <SidebarProvider>
+    <Tabs defaultValue="incidents" className="h-full w-full">
       <Sidebar collapsible="icon">
         <div className="flex items-center justify-between p-2">
           <div className="group-data-[collapsible=icon]:hidden">
@@ -112,34 +113,22 @@ export default function MainPage() {
             </SidebarMenu>
         </SidebarContent>
         <SidebarSeparator />
-         <Tabs defaultValue="incidents" className="h-full w-full flex flex-col flex-1">
-            <div className="p-2">
-                 <TabsList className="grid w-full grid-cols-2 shrink-0 h-12 shadow-lg">
-                    <TabsTrigger value="incidents" className="text-sm">
-                        <Shield className="mr-1.5" />
-                        Incidents ({MOCK_ALERTS.length})
-                    </TabsTrigger>
-                    <TabsTrigger value="users" className="text-sm">
-                        <Users className="mr-1.5" />
-                        Users (0)
-                    </TabsTrigger>
-                </TabsList>
+        
+        <TabsContent value="incidents" className="flex-1 overflow-hidden m-0">
+          <ScrollArea className="h-full">
+              <div className="space-y-1 p-2">
+              {MOCK_ALERTS.map((alert) => (
+                  <AlertCard key={alert.id} alert={alert} onSelect={handleAlertSelect} isSelected={selectedAlert?.id === alert.id} />
+              ))}
+              </div>
+          </ScrollArea>
+        </TabsContent>
+        <TabsContent value="users" className="flex-1 m-0">
+            <div className="p-4 text-center text-sm text-muted-foreground h-full flex items-center justify-center">
+                <p>Nearby user functionality is coming soon.</p>
             </div>
-             <TabsContent value="incidents" className="flex-1 overflow-hidden">
-                <ScrollArea className="h-full">
-                    <div className="space-y-1 p-2">
-                    {MOCK_ALERTS.map((alert) => (
-                        <AlertCard key={alert.id} alert={alert} onSelect={handleAlertSelect} isSelected={selectedAlert?.id === alert.id} />
-                    ))}
-                    </div>
-                </ScrollArea>
-            </TabsContent>
-            <TabsContent value="users" className="flex-1">
-                <div className="p-4 text-center text-sm text-muted-foreground h-full flex items-center justify-center">
-                    <p>Nearby user functionality is coming soon.</p>
-                </div>
-            </TabsContent>
-        </Tabs>
+        </TabsContent>
+
         <SidebarSeparator />
         <SidebarFooter className="p-2 space-y-1">
             <Button variant="ghost" asChild>
@@ -155,6 +144,16 @@ export default function MainPage() {
       </Sidebar>
       <SidebarInset>
         <div className="relative h-full w-full">
+             <TabsList className="absolute top-4 left-1/2 -translate-x-1/2 z-10 h-12 shadow-lg">
+                <TabsTrigger value="incidents" className="text-sm px-6">
+                    <Shield className="mr-1.5" />
+                    Incidents ({MOCK_ALERTS.length})
+                </TabsTrigger>
+                <TabsTrigger value="users" className="text-sm px-6">
+                    <Users className="mr-1.5" />
+                    Users (0)
+                </TabsTrigger>
+            </TabsList>
             <MapView alerts={MOCK_ALERTS} selectedAlert={selectedAlert} onMarkerClick={handleAlertSelect} />
             {selectedAlert && (
                 <div className="absolute bottom-4 left-1/2 -translate-x-1/2 w-full max-w-sm z-10">
@@ -173,6 +172,7 @@ export default function MainPage() {
             )}
         </div>
       </SidebarInset>
+    </Tabs>
     </SidebarProvider>
   );
 }

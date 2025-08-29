@@ -44,7 +44,7 @@ export const AlertCard: FC<AlertCardProps> = ({ alert, onSelect, isSelected }) =
     <Card
       className={cn(
         "cursor-pointer transition-all hover:shadow-md border",
-        isSelected ? "bg-muted ring-2 ring-primary border-primary" : "bg-card hover:bg-muted/50 border-transparent"
+        isSelected ? "bg-muted ring-2 ring-primary border-primary" : "bg-card hover:bg-muted/50"
         )}
       onClick={() => onSelect(alert)}
     >
