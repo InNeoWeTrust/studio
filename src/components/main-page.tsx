@@ -22,12 +22,13 @@ import MapView from "@/components/map-view";
 import { MOCK_ALERTS } from "@/lib/data";
 import type { Alert } from "@/lib/types";
 import { useToast } from "@/hooks/use-toast";
-import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from "./ui/card";
 import { Button } from "./ui/button";
 import { useAuth } from "@/hooks/use-auth";
 import { Logo } from "@/components/icons";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AlertCard } from "@/components/alert-card";
+import { X } from "lucide-react";
 
 
 export default function MainPage() {
@@ -39,6 +40,10 @@ export default function MainPage() {
   const handleAlertSelect = useCallback((alert: Alert) => {
     setSelectedAlert(alert);
   }, []);
+
+  const handleCloseCard = () => {
+    setSelectedAlert(null);
+  }
 
   if (loading) {
     return (
@@ -138,11 +143,27 @@ export default function MainPage() {
       </Sidebar>
       <main className="flex-1 relative">
         <MapView alerts={MOCK_ALERTS} selectedAlert={selectedAlert} onMarkerClick={handleAlertSelect} />
-        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10">
-            <Button size="lg" asChild>
+        {selectedAlert && (
+            <Card className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 w-full max-w-md shadow-2xl">
+                <CardHeader>
+                    <CardTitle className="flex items-start justify-between">
+                       <span>{selectedAlert.title}</span>
+                       <Button variant="ghost" size="icon" className="h-6 w-6" onClick={handleCloseCard}>
+                           <X className="h-4 w-4" />
+                       </Button>
+                    </CardTitle>
+                    <CardDescription>{selectedAlert.category} - {selectedAlert.source}</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <p>{selectedAlert.description}</p>
+                </CardContent>
+            </Card>
+        )}
+        <div className="absolute bottom-4 right-4 z-10">
+            <Button size="lg" asChild className="rounded-full h-16 w-16">
                 <Link href="/live">
-                    <Video className="mr-2" />
-                    Go Live
+                    <Video />
+                    <span className="sr-only">Go Live</span>
                 </Link>
             </Button>
         </div>
