@@ -21,17 +21,19 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { AppHeader } from "@/components/app-header";
 import MapView from "@/components/map-view";
 import { AlertCard } from "@/components/alert-card";
-import { MOCK_ALERTS } from "@/lib/data";
+import { MOCK_ALERTS, type AlertCategory } from "@/lib/data";
 import type { Alert } from "@/lib/types";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
 import { Button } from "./ui/button";
 import { useAuth } from "@/hooks/use-auth";
 import { Logo } from "@/components/icons";
+import { AlertFilters } from "./alert-filters";
 
 export default function MainPage() {
   const { toast } = useToast();
   const [selectedAlert, setSelectedAlert] = useState<Alert | null>(null);
+  const [selectedCategories, setSelectedCategories] = useState<Set<AlertCategory>>(new Set());
   const { user, loading } = useAuth();
   const router = useRouter();
 
@@ -42,6 +44,25 @@ export default function MainPage() {
       description: "The map has been centered on the selected alert.",
     });
   }, [toast]);
+  
+  const handleCategoryChange = useCallback((category: AlertCategory, isSelected: boolean) => {
+    setSelectedCategories(prev => {
+        const newSet = new Set(prev);
+        if (isSelected) {
+            newSet.add(category);
+        } else {
+            newSet.delete(category);
+        }
+        return newSet;
+    });
+  }, []);
+
+  const filteredAlerts = useMemo(() => {
+    if (selectedCategories.size === 0) {
+      return MOCK_ALERTS;
+    }
+    return MOCK_ALERTS.filter(alert => selectedCategories.has(alert.category));
+  }, [selectedCategories]);
   
   const clearSelectedAlert = () => setSelectedAlert(null);
 
@@ -92,9 +113,10 @@ export default function MainPage() {
                     </SidebarMenuButton>
                 </SidebarMenuItem>
             </SidebarMenu>
+            <AlertFilters selectedCategories={selectedCategories} onCategoryChange={handleCategoryChange} />
           <ScrollArea className="h-full">
             <div className="space-y-1 p-2">
-              {MOCK_ALERTS.map((alert) => (
+              {filteredAlerts.map((alert) => (
                 <AlertCard key={alert.id} alert={alert} onSelect={handleAlertSelect} />
               ))}
             </div>
@@ -115,7 +137,7 @@ export default function MainPage() {
       </Sidebar>
       <SidebarInset>
         <div className="relative h-full w-full">
-          <MapView alerts={MOCK_ALERTS} selectedAlert={selectedAlert} onMarkerClick={handleAlertSelect} />
+          <MapView alerts={filteredAlerts} selectedAlert={selectedAlert} onMarkerClick={handleAlertSelect} />
 
           <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10">
             <Button asChild size="lg" variant="destructive">

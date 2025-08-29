@@ -7,6 +7,8 @@ export const ALERT_CATEGORIES = [
   'ICE Raid',
   'Detainee Update',
   'Enforcement Action',
+  'Community Event',
+  'Local Business',
 ] as const;
 
 export type AlertCategory = (typeof ALERT_CATEGORIES)[number];
@@ -77,4 +79,14 @@ export const MOCK_ALERTS: Alert[] = [
     timestamp: new Date(Date.now() - 1000 * 60 * 60 * 24).toISOString(),
     source: 'ice.gov',
   },
+  {
+    id: '7',
+    type: 'community',
+    category: 'Community Event',
+    title: 'Neighborhood Block Party',
+    description: 'Join us for the annual block party this Saturday! Food, music, and fun for all ages.',
+    location: { lat: 34.0522, lng: -118.2437 },
+    timestamp: new Date(Date.now() + 1000 * 60 * 60 * 24 * 2).toISOString(),
+    source: 'Local Organizers'
+  }
 ];
