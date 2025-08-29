@@ -29,13 +29,13 @@
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
     --radius: 0.5rem;
-    --sidebar-background: 221 39% 49%; /* Royal Blue */
+    --sidebar-background: 208 100% 28%; /* Emerald Chrome #004E92 */
     --sidebar-foreground: 0 0% 98%; /* White text on blue */
     --sidebar-primary: 0 58% 91%;
     --sidebar-primary-foreground: 0 0% 20%;
-    --sidebar-accent: 221 39% 59%;
+    --sidebar-accent: 208 100% 38%;
     --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-border: 221 39% 59%;
+    --sidebar-border: 208 100% 38%;
     --sidebar-ring: 0 58% 85%;
   }
 
@@ -64,13 +64,13 @@
     --chart-3: 30 80% 55%;
     --chart-4: 280 65% 60%;
     --chart-5: 340 75% 55%;
-    --sidebar-background: 221 39% 49%; /* Royal Blue */
+    --sidebar-background: 208 100% 28%; /* Emerald Chrome #004E92 */
     --sidebar-foreground: 0 0% 98%; /* White text on blue */
     --sidebar-primary: 0 58% 91%;
     --sidebar-primary-foreground: 0 0% 20%;
-    --sidebar-accent: 221 39% 59%;
+    --sidebar-accent: 208 100% 38%;
     --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-border: 221 39% 59%;
+    --sidebar-border: 208 100% 38%;
     --sidebar-ring: 0 58% 85%;
   }
 }
