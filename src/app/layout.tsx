@@ -2,6 +2,7 @@ import type {Metadata} from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 import { AuthProvider } from '@/components/auth-provider';
+import { SupportChatbot } from '@/components/support-chatbot';
 
 export const metadata: Metadata = {
   title: 'Voz Alerts',
@@ -23,6 +24,7 @@ export default function RootLayout({
       <body className="font-body antialiased">
         <AuthProvider>
           {children}
+          <SupportChatbot />
         </AuthProvider>
         <Toaster />
       </body>
