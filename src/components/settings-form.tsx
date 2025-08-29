@@ -39,7 +39,10 @@ import {
   Palette,
   HelpCircle,
   LogOut,
-  UserPlus
+  UserPlus,
+  CalendarPlus,
+  HeartHandshake,
+  Megaphone,
 } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 
@@ -67,6 +70,16 @@ const SettingsSection = ({
     <CardContent className="p-6 text-sm">{children}</CardContent>
   </Card>
 );
+
+const BadgeItem = ({ icon, name }: { icon: React.ReactNode; name: string }) => (
+    <div className="flex flex-col items-center gap-2 text-center p-2 rounded-lg bg-muted/50">
+      <div className="flex items-center justify-center size-12 rounded-full bg-background border text-primary">
+        {icon}
+      </div>
+      <span className="text-xs font-medium">{name}</span>
+    </div>
+  );
+  
 
 export function SettingsForm() {
   const { user, signOut } = useAuth();
@@ -275,18 +288,29 @@ export function SettingsForm() {
                 title="Verification & Trust"
                 description="View your contribution history and community standing."
             >
-                <Tabs defaultValue="history">
+                <Tabs defaultValue="trust">
                     <TabsList className="grid w-full grid-cols-2">
                         <TabsTrigger value="history">Report History</TabsTrigger>
-                        <TabsTrigger value="trust">Trust Score</TabsTrigger>
+                        <TabsTrigger value="trust">Trust & Badges</TabsTrigger>
                     </TabsList>
                     <TabsContent value="history" className="mt-4">
                         <p className="text-muted-foreground">You haven&apos;t reported any incidents yet.</p>
                     </TabsContent>
-                    <TabsContent value="trust" className="mt-4 text-center">
-                        <p className="text-6xl font-bold">78</p>
-                        <p className="text-muted-foreground">Your community trust score.</p>
-                        <a href="#" className="text-xs text-primary hover:underline mt-2 inline-block">Learn how this is calculated</a>
+                    <TabsContent value="trust" className="mt-4 space-y-8">
+                        <div className="text-center">
+                            <p className="text-6xl font-bold">78</p>
+                            <p className="text-muted-foreground">Your community trust score.</p>
+                            <a href="#" className="text-xs text-primary hover:underline mt-2 inline-block">Learn how this is calculated</a>
+                        </div>
+                        <div>
+                             <h4 className="text-center font-semibold mb-4">Your Badges</h4>
+                             <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-5 gap-4">
+                                 <BadgeItem icon={<HeartHandshake />} name="Community Builder" />
+                                 <BadgeItem icon={<Megaphone />} name="First Report" />
+                                 <BadgeItem icon={<ShieldCheck />} name="Verified Reporter" />
+                                 <BadgeItem icon={<CalendarPlus />} name="Event Host" />
+                            </div>
+                        </div>
                     </TabsContent>
                 </Tabs>
             </SettingsSection>
