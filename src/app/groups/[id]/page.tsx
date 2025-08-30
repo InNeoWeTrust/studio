@@ -73,7 +73,7 @@ export default function GroupDetailPage() {
   }
 
   return (
-    <div className="flex flex-col h-screen bg-muted/40">
+    <div className="flex flex-col h-screen bg-background">
       <header className="flex items-center justify-between p-4 border-b bg-background shrink-0">
         <div className="flex items-center gap-4">
           <Button variant="ghost" size="icon" asChild>
