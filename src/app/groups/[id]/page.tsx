@@ -2,7 +2,6 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import { useParams } from 'next/navigation';
 import Link from 'next/link';
 import Image from 'next/image';
 import { getGroupById, type Group } from '@/lib/groups-service';
@@ -18,8 +17,7 @@ import { useAuth } from '@/hooks/use-auth';
 import { joinGroup } from '@/lib/groups-service';
 import { useToast } from '@/hooks/use-toast';
 
-export default function GroupDetailPage() {
-  const params = useParams();
+export default function GroupDetailPage({ params }: { params: { id: string } }) {
   const groupId = params.id as string;
   const [group, setGroup] = useState<Group | null>(null);
   const [loading, setLoading] = useState(true);
@@ -224,5 +222,3 @@ const GroupDetailSkeleton = () => {
       </div>
     );
   };
-
-    
