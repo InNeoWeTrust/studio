@@ -133,7 +133,13 @@ export default function MainPage() {
         </SidebarContent>
         <SidebarSeparator />
         <SidebarFooter className="p-2 flex flex-col gap-2">
-            <div className="flex items-center justify-end group-data-[collapsible=icon]:justify-center">
+            <div className="flex items-center justify-between group-data-[collapsible=icon]:justify-center">
+                 <Button asChild className="group-data-[collapsible=icon]:size-8">
+                    <Link href="/live" className="flex items-center justify-start gap-2">
+                        <Video className="size-5" />
+                        <span className="group-data-[collapsible=icon]:hidden">Go Live</span>
+                    </Link>
+                </Button>
                  <Button variant="ghost" asChild className="group-data-[collapsible=icon]:size-8">
                     <Link href="/settings" className="flex items-center justify-start gap-2">
                         <Settings className="size-5" />
@@ -177,14 +183,6 @@ export default function MainPage() {
                 </CardContent>
             </Card>
         )}
-        <div className="absolute bottom-4 right-4 z-10">
-            <Button size="lg" asChild className="rounded-full h-16 w-16 bg-sidebar text-sidebar-foreground hover:bg-sidebar/90">
-                <Link href="/live">
-                    <Video />
-                    <span className="sr-only">Go Live</span>
-                </Link>
-            </Button>
-        </div>
       </main>
     </div>
     </SidebarProvider>
