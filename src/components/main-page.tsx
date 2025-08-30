@@ -115,23 +115,6 @@ export default function MainPage() {
                         Users
                     </TabsTrigger>
                 </TabsList>
-
-                <div className="relative h-64 w-full my-2 rounded-md overflow-hidden border">
-                    <MapView alerts={MOCK_ALERTS} selectedAlert={selectedAlert} onMarkerClick={handleAlertSelect} />
-                    {selectedAlert && (
-                        <Card className="absolute bottom-2 left-1/2 -translate-x-1/2 z-10 w-[95%] shadow-2xl">
-                            <CardHeader className="p-2">
-                                <CardTitle className="flex items-start justify-between text-xs">
-                                <span>{selectedAlert.title}</span>
-                                <Button variant="ghost" size="icon" className="h-5 w-5" onClick={handleCloseCard}>
-                                    <X className="h-3 w-3" />
-                                </Button>
-                                </CardTitle>
-                            </CardHeader>
-                        </Card>
-                    )}
-                </div>
-
                  <TabsContent value="incidents" className="m-0 flex-1">
                     <ScrollArea className="h-full">
                         <div className="space-y-1 py-2">
