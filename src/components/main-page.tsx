@@ -93,7 +93,7 @@ export default function MainPage() {
                     </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                    <SidebarMenuButton href="/weather" tooltip="Weather Alerts">
+                     <SidebarMenuButton href="/weather" tooltip="Weather Alerts">
                         <div className="flex justify-between w-full items-center">
                             <div className="flex items-center gap-2">
                                 <CloudSun />
@@ -115,6 +115,23 @@ export default function MainPage() {
                         Users
                     </TabsTrigger>
                 </TabsList>
+
+                <div className="relative h-64 w-full my-2 rounded-md overflow-hidden border">
+                    <MapView alerts={MOCK_ALERTS} selectedAlert={selectedAlert} onMarkerClick={handleAlertSelect} />
+                    {selectedAlert && (
+                        <Card className="absolute bottom-2 left-1/2 -translate-x-1/2 z-10 w-[95%] shadow-2xl">
+                            <CardHeader className="p-2">
+                                <CardTitle className="flex items-start justify-between text-xs">
+                                <span>{selectedAlert.title}</span>
+                                <Button variant="ghost" size="icon" className="h-5 w-5" onClick={handleCloseCard}>
+                                    <X className="h-3 w-3" />
+                                </Button>
+                                </CardTitle>
+                            </CardHeader>
+                        </Card>
+                    )}
+                </div>
+
                  <TabsContent value="incidents" className="m-0 flex-1">
                     <ScrollArea className="h-full">
                         <div className="space-y-1 py-2">
@@ -152,19 +169,7 @@ export default function MainPage() {
             </div>
         </SidebarFooter>
       </Sidebar>
-      <main className="flex-1 relative">
-         <Tabs defaultValue="incidents" className="w-full h-full">
-            <TabsList className="absolute top-4 left-1/2 -translate-x-1/2 z-10 h-12 shadow-lg">
-                <TabsTrigger value="incidents">
-                    <Shield className="mr-1.5" />
-                    Incidents ({MOCK_ALERTS.length})
-                </TabsTrigger>
-                <TabsTrigger value="users">
-                    <Users className="mr-1.5" />
-                    Users (0)
-                </TabsTrigger>
-            </TabsList>
-        </Tabs>
+      <main className="flex-1 relative hidden md:block">
         <MapView alerts={MOCK_ALERTS} selectedAlert={selectedAlert} onMarkerClick={handleAlertSelect} />
         
         {selectedAlert && (
