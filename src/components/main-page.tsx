@@ -56,7 +56,7 @@ export default function MainPage() {
   return (
     <SidebarProvider>
     <div className="flex h-screen">
-      <Sidebar collapsible="icon">
+      <Sidebar>
         <div className="flex items-center justify-between p-2">
           <div className="group-data-[collapsible=icon]:hidden">
             <AppHeader />
