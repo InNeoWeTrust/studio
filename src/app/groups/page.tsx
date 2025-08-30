@@ -1,24 +1,37 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from 'next/link';
 import { ArrowLeft, Users, Search, PlusCircle } from "lucide-react";
-import { AppHeader } from "@/components/app-header";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { MOCK_GROUPS, GROUP_CATEGORIES, type GroupCategory } from "@/lib/groups-data";
+import { getAllGroups, type Group } from "@/lib/groups-service";
+import { GROUP_CATEGORIES } from "@/lib/groups-data";
 import { GroupCard } from "@/components/group-card";
+import { Skeleton } from "@/components/ui/skeleton";
 
 export default function GroupsPage() {
     const [searchQuery, setSearchQuery] = useState("");
+    const [allGroups, setAllGroups] = useState<Group[]>([]);
+    const [loading, setLoading] = useState(true);
 
-    const filteredGroups = (category: GroupCategory) => {
-        return MOCK_GROUPS.filter(
+    useEffect(() => {
+        const fetchGroups = async () => {
+            setLoading(true);
+            const groups = await getAllGroups();
+            setAllGroups(groups);
+            setLoading(false);
+        };
+        fetchGroups();
+    }, []);
+
+    const filteredGroups = (category: string) => {
+        return allGroups.filter(
             (group) =>
-                group.category === category &&
+                group.category.toLowerCase() === category.toLowerCase() &&
                 (group.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                  group.description.toLowerCase().includes(searchQuery.toLowerCase()))
         );
@@ -67,25 +80,50 @@ export default function GroupsPage() {
                             ))}
                         </TabsList>
                     </div>
-                    {GROUP_CATEGORIES.map((category) => (
-                         <TabsContent key={category} value={category} className="flex-1 overflow-y-auto">
-                            <ScrollArea className="h-full">
-                                <div className="p-4 md:p-8 grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                                    {filteredGroups(category).length > 0 ? (
-                                        filteredGroups(category).map((group) => (
-                                            <GroupCard key={group.id} group={group} />
-                                        ))
-                                    ) : (
-                                        <div className="text-center text-muted-foreground py-16 col-span-full">
-                                            <p>No groups found for this category.</p>
-                                        </div>
-                                    )}
-                                </div>
-                            </ScrollArea>
-                        </TabsContent>
-                    ))}
+                    {loading ? (
+                        <div className="p-4 md:p-8 grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                           {Array.from({ length: 8 }).map((_, i) => <GroupCardSkeleton key={i} />)}
+                        </div>
+                    ) : (
+                        GROUP_CATEGORIES.map((category) => (
+                             <TabsContent key={category} value={category} className="flex-1 overflow-y-auto">
+                                <ScrollArea className="h-full">
+                                    <div className="p-4 md:p-8 grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                                        {filteredGroups(category).length > 0 ? (
+                                            filteredGroups(category).map((group) => (
+                                                <GroupCard key={group.id} group={group} />
+                                            ))
+                                        ) : (
+                                            <div className="text-center text-muted-foreground py-16 col-span-full">
+                                                <p>No groups found for this category.</p>
+                                            </div>
+                                        )}
+                                    </div>
+                                </ScrollArea>
+                            </TabsContent>
+                        ))
+                    )}
                 </Tabs>
             </main>
         </div>
     );
 }
+
+
+const GroupCardSkeleton = () => {
+    return (
+      <div className="flex flex-col h-full space-y-4">
+        <Skeleton className="aspect-[16/10] w-full rounded-lg" />
+        <div className="space-y-2 px-1">
+            <Skeleton className="h-4 w-2/3" />
+            <Skeleton className="h-4 w-1/3" />
+        </div>
+        <div className="flex justify-between items-center px-1">
+            <Skeleton className="h-6 w-1/2" />
+            <Skeleton className="h-8 w-1/4" />
+        </div>
+      </div>
+    );
+  };
+
+    

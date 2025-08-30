@@ -1,4 +1,5 @@
 
+
 export const GROUP_CATEGORIES = [
     'Activism',
     'Neighborhood Watch',
@@ -9,6 +10,7 @@ export const GROUP_CATEGORIES = [
   
 export type GroupCategory = (typeof GROUP_CATEGORIES)[number];
   
+// This mock data is now for reference and will not be used in the main app flow.
 export type CommunityGroup = {
     id: string;
     name: string;
@@ -103,3 +105,5 @@ export const MOCK_GROUPS: CommunityGroup[] = [
         privacy: 'Public',
     }
 ];
+
+    

@@ -15,18 +15,18 @@ import {
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Users, MapPin, ShieldCheck } from "lucide-react";
-import type { CommunityGroup } from "@/lib/groups-data";
+import type { Group } from "@/lib/groups-service";
 import { ShareButton } from "./share-button";
 
 interface GroupCardProps {
-  group: CommunityGroup;
+  group: Group;
 }
 
 export const GroupCard: FC<GroupCardProps> = ({ group }) => {
-  const isVerified = group.isVerified;
+  const isVerified = group.trustBadges.includes("verified");
 
   const shareUrl = typeof window !== 'undefined' ? `${window.location.origin}/groups/${group.id}` : '';
-  const shareText = `Join the "${group.name}" group on Voz Alerts to stay connected with the ${group.location} community.`;
+  const shareText = `Join the "${group.name}" group on Voz Alerts to stay connected with the ${group.location.city} community.`;
 
 
   return (
@@ -35,7 +35,7 @@ export const GroupCard: FC<GroupCardProps> = ({ group }) => {
           <CardHeader className="p-0">
             <div className="relative aspect-[16/10]">
               <Image
-                src={group.imageUrl}
+                src={group.imageUrl || 'https://picsum.photos/600/400'}
                 alt={group.name}
                 fill
                 className="object-cover"
@@ -57,10 +57,10 @@ export const GroupCard: FC<GroupCardProps> = ({ group }) => {
           <CardFooter className="flex items-center justify-between p-4 bg-muted/50 mt-auto">
             <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
                 <Users className="size-4" />
-                <span>{group.memberCount.toLocaleString()}</span>
+                <span>{group.members.length.toLocaleString()}</span>
                 <span className="text-muted-foreground/50 mx-1">|</span>
                 <MapPin className="size-4" />
-                <span>{group.location}</span>
+                <span>{group.location.city}</span>
             </div>
             <div className="flex items-center gap-1">
                 <ShareButton title={group.name} text={shareText} url={shareUrl} size="sm" variant="ghost" />
@@ -71,3 +71,5 @@ export const GroupCard: FC<GroupCardProps> = ({ group }) => {
     </Link>
   );
 };
+
+    
