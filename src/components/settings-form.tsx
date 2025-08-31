@@ -5,6 +5,7 @@ import { useState, useEffect } from "react";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import {
   Card,
   CardContent,
@@ -46,7 +47,8 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 
-const LOCAL_STORAGE_KEY = "voz-alerts-categories";
+const LOCAL_STORAGE_KEY_CATEGORIES = "voz-alerts-categories";
+const LOCAL_STORAGE_KEY_PROFILE = "voz-user-profile";
 
 const SettingsSection = ({
   icon,
@@ -80,6 +82,9 @@ const BadgeItem = ({ icon, name }: { icon: React.ReactNode; name: string }) => (
     </div>
   );
   
+const EDUCATION_LEVELS = ["High School", "Undergraduate", "Graduate", "Postgraduate", "Other"];
+const FIELDS_OF_STUDY = ["Computer Science", "Arts & Humanities", "Healthcare", "Business", "Social Sciences", "STEM", "Law", "Other"];
+
 
 export function SettingsForm() {
   const { user, signOut } = useAuth();
@@ -87,19 +92,36 @@ export function SettingsForm() {
     new Set(ALERT_CATEGORIES)
   );
   const [radius, setRadius] = useState([5]);
+  const [profile, setProfile] = useState({
+    educationLevel: "",
+    fieldOfStudy: "",
+    location: ""
+  });
   const { toast } = useToast();
 
   useEffect(() => {
-    const stored = localStorage.getItem(LOCAL_STORAGE_KEY);
-    if (stored) {
+    // Load alert categories from local storage
+    const storedCategories = localStorage.getItem(LOCAL_STORAGE_KEY_CATEGORIES);
+    if (storedCategories) {
       try {
-        const parsed = JSON.parse(stored);
+        const parsed = JSON.parse(storedCategories);
         if (Array.isArray(parsed)) {
           setSelectedCategories(new Set(parsed));
         }
       } catch (error) {
         console.error("Failed to parse categories from local storage", error);
       }
+    }
+
+    // Load user profile from local storage
+    const storedProfile = localStorage.getItem(LOCAL_STORAGE_KEY_PROFILE);
+    if (storedProfile) {
+        try {
+            const parsed = JSON.parse(storedProfile);
+            setProfile(parsed);
+        } catch (error) {
+            console.error("Failed to parse profile from local storage", error);
+        }
     }
   }, []);
 
@@ -118,14 +140,19 @@ export function SettingsForm() {
     });
   };
 
+  const handleProfileChange = (field: keyof typeof profile, value: string) => {
+    setProfile(prev => ({ ...prev, [field]: value }));
+  }
+
   const handleSaveChanges = () => {
     localStorage.setItem(
-      LOCAL_STORAGE_KEY,
+      LOCAL_STORAGE_KEY_CATEGORIES,
       JSON.stringify(Array.from(selectedCategories))
     );
+    localStorage.setItem(LOCAL_STORAGE_KEY_PROFILE, JSON.stringify(profile));
     toast({
       title: "Settings Saved",
-      description: "Your alert filter preferences have been updated.",
+      description: "Your preferences and profile information have been updated.",
     });
   };
   
@@ -178,6 +205,34 @@ export function SettingsForm() {
                       Edit Profile
                     </Button>
                 )}
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div className="space-y-2">
+                  <Label htmlFor="education-level">Education Level</Label>
+                  <Select value={profile.educationLevel} onValueChange={(v) => handleProfileChange('educationLevel', v)}>
+                    <SelectTrigger id="education-level">
+                      <SelectValue placeholder="Select your education level" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {EDUCATION_LEVELS.map(level => <SelectItem key={level} value={level}>{level}</SelectItem>)}
+                    </SelectContent>
+                  </Select>
+                </div>
+                 <div className="space-y-2">
+                  <Label htmlFor="field-of-study">Field of Study</Label>
+                  <Select value={profile.fieldOfStudy} onValueChange={(v) => handleProfileChange('fieldOfStudy', v)}>
+                    <SelectTrigger id="field-of-study">
+                      <SelectValue placeholder="Select your field of study" />
+                    </SelectTrigger>
+                    <SelectContent>
+                       {FIELDS_OF_STUDY.map(field => <SelectItem key={field} value={field}>{field}</SelectItem>)}
+                    </SelectContent>
+                  </Select>
+                </div>
+                 <div className="space-y-2">
+                  <Label htmlFor="location">Location (City, State)</Label>
+                  <Input id="location" placeholder="e.g., Los Angeles, CA" value={profile.location} onChange={(e) => handleProfileChange('location', e.target.value)} />
+                </div>
               </div>
               <div className="flex items-center justify-between">
                 <Label>{user?.isAnonymous ? "Anonymous Session" : "Login Method"}</Label>

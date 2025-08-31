@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useCallback } from "react";
 import Link from 'next/link';
 import { ArrowLeft, GraduationCap, Search, SlidersHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -25,56 +25,71 @@ import { findOpportunities } from "@/ai/flows/find-opportunities-flow";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAuth } from "@/hooks/use-auth";
 
+const LOCAL_STORAGE_KEY_PROFILE = "voz-user-profile";
 
 export default function EducationPage() {
     const [searchQuery, setSearchQuery] = useState("");
     const [selectedTags, setSelectedTags] = useState<Set<string>>(new Set());
-    const [sortBy, setSortBy] = useState("deadline");
+    const [sortBy, setSortBy] = useState("relevance");
     const [allOpportunities, setAllOpportunities] = useState<Scholarship[]>([]);
     const [allTags, setAllTags] = useState<string[]>([]);
     const [loading, setLoading] = useState(true);
     const { user } = useAuth();
+    const [userProfile, setUserProfile] = useState({
+        educationLevel: "",
+        fieldOfStudy: "",
+        location: ""
+    });
+
+    const loadOpportunities = useCallback(async () => {
+        setLoading(true);
+        try {
+            // Fetch opportunities from our API endpoint
+            const response = await fetch('/api/opportunities');
+            if (!response.ok) {
+                throw new Error('Failed to fetch opportunities');
+            }
+            const allFetchedOpportunities: Scholarship[] = await response.json();
+            
+            // Dynamically create the list of all available tags from the data
+            const uniqueTags = [...new Set(allFetchedOpportunities.flatMap(s => s.tags))];
+            setAllTags(uniqueTags);
+
+            // The AI flow is used to rank the opportunities based on the user's profile.
+            const result = await findOpportunities({
+                userProfile,
+                allOpportunities: allFetchedOpportunities
+            });
+            
+            // Set the state with the AI-ranked list.
+            setAllOpportunities(result.recommended);
+
+        } catch (error) {
+            console.error("Error fetching opportunities:", error);
+            // Fallback to an empty list if API fails.
+            setAllOpportunities([]); 
+        } finally {
+            setLoading(false);
+        }
+    }, [userProfile]);
 
 
     useEffect(() => {
-        const loadOpportunities = async () => {
-            setLoading(true);
+        // Load user profile from local storage
+        const storedProfile = localStorage.getItem(LOCAL_STORAGE_KEY_PROFILE);
+        if (storedProfile) {
             try {
-                // Fetch opportunities from our new API endpoint
-                const response = await fetch('/api/opportunities');
-                if (!response.ok) {
-                    throw new Error('Failed to fetch opportunities');
-                }
-                const allFetchedOpportunities: Scholarship[] = await response.json();
-                
-                // Dynamically create the list of all available tags from the data
-                const uniqueTags = [...new Set(allFetchedOpportunities.flatMap(s => s.tags))];
-                setAllTags(uniqueTags);
-
-                // The AI flow is used to rank the opportunities based on the user's profile.
-                const userProfile = {
-                    educationLevel: "Undergraduate",
-                    fieldOfStudy: "Computer Science",
-                    location: "California"
-                };
-                const result = await findOpportunities({
-                    userProfile,
-                    allOpportunities: allFetchedOpportunities
-                });
-                
-                // Set the state with the AI-ranked list.
-                setAllOpportunities(result.recommended);
-
+                const parsed = JSON.parse(storedProfile);
+                setUserProfile(parsed);
             } catch (error) {
-                console.error("Error fetching opportunities:", error);
-                // Fallback to an empty list if API fails.
-                setAllOpportunities([]); 
-            } finally {
-                setLoading(false);
+                console.error("Failed to parse profile from local storage", error);
             }
-        };
-        loadOpportunities();
+        }
     }, []);
+
+    useEffect(() => {
+        loadOpportunities();
+    }, [loadOpportunities]);
 
 
     const handleTagToggle = (tag: string) => {
@@ -93,7 +108,7 @@ export default function EducationPage() {
         return addMonths(new Date(), item.deadlineMonths).getTime();
     }
 
-    const filteredScholarships = (category: ScholarshipCategory): Scholarship[] => {
+    const filteredAndSortedScholarships = (category: ScholarshipCategory): Scholarship[] => {
         let items: Scholarship[] = allOpportunities.filter(item => item.category === category);
 
         // Filter by search query
@@ -112,17 +127,19 @@ export default function EducationPage() {
             );
         }
 
-        // Sort
-        items.sort((a, b) => {
-            if (sortBy === 'amount') {
-                return b.amount - a.amount;
-            }
-            if (sortBy === 'location') {
-                return a.location.localeCompare(b.location);
-            }
-            // Default to deadline
-            return getDeadline(a) - getDeadline(b);
-        });
+        // Sort (relevance is the default from the AI)
+        if (sortBy !== 'relevance') {
+            items.sort((a, b) => {
+                if (sortBy === 'amount') {
+                    return b.amount - a.amount;
+                }
+                if (sortBy === 'location') {
+                    return a.location.localeCompare(b.location);
+                }
+                // Default to deadline
+                return getDeadline(a) - getDeadline(b);
+            });
+        }
 
         return items;
     };
@@ -135,7 +152,7 @@ export default function EducationPage() {
                 </div>
             )
         }
-        const scholarships = filteredScholarships(category);
+        const scholarships = filteredAndSortedScholarships(category);
         if (scholarships.length === 0) {
              return (
                 <div className="text-center text-muted-foreground py-16 col-span-full">
@@ -201,6 +218,7 @@ export default function EducationPage() {
                             <SelectValue placeholder="Sort by..." />
                         </SelectTrigger>
                         <SelectContent>
+                            <SelectItem value="relevance">Sort by Relevance</SelectItem>
                             <SelectItem value="deadline">Sort by Deadline</SelectItem>
                             <SelectItem value="amount">Sort by Amount</SelectItem>
                             <SelectItem value="location">Sort by Location</SelectItem>
