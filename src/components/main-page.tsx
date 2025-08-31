@@ -86,24 +86,8 @@ export default function MainPage() {
         </div>
         <SidebarSeparator />
         <SidebarContent className="p-0">
-          {activeView === 'map' ? (
-             <ScrollArea className="h-full p-2">
-                <SidebarGroup>
-                    <SidebarGroupLabel>Community Alerts</SidebarGroupLabel>
-                    <div className="flex flex-col gap-2">
-                        {MOCK_ALERTS.map((alert) => (
-                           <AlertCard 
-                             key={alert.id}
-                             alert={alert} 
-                             onSelect={handleAlertSelect} 
-                             isSelected={selectedAlert?.id === alert.id} 
-                           />
-                        ))}
-                    </div>
-                </SidebarGroup>
-            </ScrollArea>
-          ) : (
-             <SidebarMenu className="p-2">
+          <ScrollArea className="h-full p-2">
+            <SidebarMenu>
                 <SidebarMenuItem>
                     <SidebarMenuButton onClick={() => setActiveView("map")} isActive={activeView === "map"} tooltip="Map View">
                         <MapPin />
@@ -129,7 +113,26 @@ export default function MainPage() {
                   </SidebarMenuButton>
                 </SidebarMenuItem>
             </SidebarMenu>
-          )}
+
+            {activeView === 'map' && (
+              <>
+                <SidebarSeparator className="my-4" />
+                <SidebarGroup>
+                    <SidebarGroupLabel>Community Alerts</SidebarGroupLabel>
+                    <div className="flex flex-col gap-2">
+                        {MOCK_ALERTS.map((alert) => (
+                           <AlertCard 
+                             key={alert.id}
+                             alert={alert} 
+                             onSelect={handleAlertSelect} 
+                             isSelected={selectedAlert?.id === alert.id} 
+                           />
+                        ))}
+                    </div>
+                </SidebarGroup>
+              </>
+            )}
+          </ScrollArea>
         </SidebarContent>
         <SidebarSeparator />
         <SidebarFooter className="p-2 flex flex-col gap-2">
