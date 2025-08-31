@@ -16,6 +16,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Eye, MapPin, Award } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import { ShareButton } from "./share-button";
+import { cn } from "@/lib/utils";
 
 interface LiveVideoCardProps {
   video: LiveVideo;
@@ -47,9 +48,15 @@ export const LiveVideoCard: FC<LiveVideoCardProps> = ({ video }) => {
             data-ai-hint="protest march"
           />
           <div className="absolute top-2 left-2 flex items-center gap-2">
-             <Badge variant="destructive" className="animate-pulse">
-                LIVE
-            </Badge>
+            {video.status === 'live' ? (
+                 <Badge variant="destructive" className="animate-pulse">
+                    LIVE
+                </Badge>
+            ) : (
+                <Badge variant="secondary">
+                    RECENT
+                </Badge>
+            )}
              <Badge variant="secondary" className="bg-black/50 text-white backdrop-blur-sm">
                 <Eye className="mr-1.5 size-3" />
                 {video.viewerCount.toLocaleString()}
