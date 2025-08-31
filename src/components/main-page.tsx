@@ -77,7 +77,7 @@ export default function MainPage() {
           </div>
         </div>
         <SidebarSeparator />
-        <SidebarContent className="p-2 overflow-y-auto">
+        <SidebarContent className="p-2 overflow-auto">
             <SidebarMenu>
                  <SidebarMenuItem>
                   <SidebarMenuButton href="/groups" tooltip="Community Groups">
@@ -92,9 +92,9 @@ export default function MainPage() {
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuButton href="/education" tooltip="Education Hub">
+                  <SidebarMenuButton href="/education" tooltip="Higher ED">
                       <GraduationCap />
-                      <span>Education</span>
+                      <span>Higher ED</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                  <SidebarMenuItem>
