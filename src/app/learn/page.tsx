@@ -93,7 +93,7 @@ export default function LearnPage() {
                 <div className="flex items-center gap-3">
                     <BookOpen className="size-8 text-primary" />
                     <div>
-                        <h1 className="text-xl font-bold">Learn with Voz</h1>
+                        <h1 className="text-xl font-bold">Learn A.I. with Voz</h1>
                         <p className="text-xs text-muted-foreground">Your hub for mastering AI and code.</p>
                     </div>
                 </div>
@@ -109,7 +109,7 @@ export default function LearnPage() {
         <div className="max-w-4xl mx-auto space-y-8">
             <Card className="bg-muted/50 border-primary/20">
                 <CardHeader>
-                    <CardTitle>Welcome to Learn by Voz!</CardTitle>
+                    <CardTitle>Welcome to Learn A.I. by Voz!</CardTitle>
                 </CardHeader>
                 <CardContent>
                     <p className="text-muted-foreground">

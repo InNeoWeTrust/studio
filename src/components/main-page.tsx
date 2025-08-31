@@ -122,9 +122,9 @@ export default function MainPage() {
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuButton href="/learn" tooltip="Learn">
+                  <SidebarMenuButton href="/learn" tooltip="Learn A.I.">
                       <BookOpen />
-                      <span>Learn</span>
+                      <span>Learn A.I.</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
             </SidebarMenu>
