@@ -1,14 +1,14 @@
 
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { getGroupById, type Group } from '@/lib/groups-service';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { ArrowLeft, Users, MapPin, ShieldCheck, PlusCircle, MessageSquare, Mic, Radio, Newspaper, GraduationCap, CloudSun } from 'lucide-react';
+import { ArrowLeft, Users, MapPin, ShieldCheck, PlusCircle, MessageSquare, Mic, Radio, Newspaper, GraduationCap, CloudSun, SlidersHorizontal, Search } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -22,7 +22,19 @@ import { ScholarshipCard } from '@/components/scholarship-card';
 import { WeatherAlertCard } from '@/components/weather-alert-card';
 import { MOCK_NEWS_ARTICLES } from '@/lib/news-data';
 import { MOCK_SCHOLARSHIPS } from '@/lib/education-data';
+import type { Scholarship } from '@/lib/education-data';
 import type { NWSAlert } from "@/lib/weather-types";
+import { Input } from '@/components/ui/input';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuCheckboxItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger
+} from "@/components/ui/dropdown-menu";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 
 export default function GroupDetailPage({ params }: { params: { id: string } }) {
@@ -33,6 +45,11 @@ export default function GroupDetailPage({ params }: { params: { id: string } }) 
   const { toast } = useToast();
   const [weatherAlerts, setWeatherAlerts] = useState<NWSAlert[]>([]);
   const [loadingWeather, setLoadingWeather] = useState(true);
+
+  // State for Education Hub filtering
+  const [educationSearchQuery, setEducationSearchQuery] = useState("");
+  const [selectedTags, setSelectedTags] = useState<Set<string>>(new Set());
+  const [educationSortBy, setEducationSortBy] = useState("deadline");
 
   useEffect(() => {
     const fetchGroup = async () => {
@@ -51,7 +68,6 @@ export default function GroupDetailPage({ params }: { params: { id: string } }) 
     const fetchWeatherAlerts = async () => {
         setLoadingWeather(true);
         try {
-            // Limiting to 5 for display purposes, but in a real scenario you might fetch more or filter by region
             const response = await fetch('https://api.weather.gov/alerts/active?limit=5'); 
             if (!response.ok) {
                 throw new Error(`Failed to fetch alerts`);
@@ -60,18 +76,60 @@ export default function GroupDetailPage({ params }: { params: { id: string } }) 
             setWeatherAlerts(data.features);
         } catch (err: any) {
             console.error("Error fetching NWS alerts:", err);
-            // Optionally, set an error state to show in the UI
         } finally {
             setLoadingWeather(false);
         }
     };
 
-    // Only fetch weather for the official group page for now
     if (groupId === 'voz_official') {
         fetchWeatherAlerts();
     }
   }, [groupId]);
 
+  const allEducationTags = useMemo(() => [...new Set(MOCK_SCHOLARSHIPS.flatMap(s => s.tags))], []);
+
+  const handleTagToggle = (tag: string) => {
+    setSelectedTags(prev => {
+        const newSet = new Set(prev);
+        if (newSet.has(tag)) {
+            newSet.delete(tag);
+        } else {
+            newSet.add(tag);
+        }
+        return newSet;
+    });
+  };
+
+  const filteredScholarships = useMemo(() => {
+    let scholarships: Scholarship[] = [...MOCK_SCHOLARSHIPS];
+
+    // Filter by search query
+    if (educationSearchQuery) {
+        scholarships = scholarships.filter(
+            item =>
+                item.title.toLowerCase().includes(educationSearchQuery.toLowerCase()) ||
+                item.description.toLowerCase().includes(educationSearchQuery.toLowerCase())
+        );
+    }
+    
+    // Filter by tags
+    if (selectedTags.size > 0) {
+        scholarships = scholarships.filter(item =>
+            item.tags.some(tag => selectedTags.has(tag))
+        );
+    }
+
+    // Sort
+    scholarships.sort((a, b) => {
+        if (educationSortBy === 'amount') {
+            return b.amount - a.amount;
+        }
+        // Default to deadline
+        return new Date(a.deadline).getTime() - new Date(b.deadline).getTime();
+    });
+
+    return scholarships;
+  }, [educationSearchQuery, selectedTags, educationSortBy]);
 
   const handleJoinGroup = async () => {
     if (!user || !group) return;
@@ -200,10 +258,57 @@ export default function GroupDetailPage({ params }: { params: { id: string } }) 
                                </div>
                             </TabsContent>
                             <TabsContent value="education" className="mt-4">
-                                <div className="grid gap-6 md:grid-cols-2">
-                                     {MOCK_SCHOLARSHIPS.slice(0, 4).map(item => (
-                                        <ScholarshipCard key={item.id} item={item} />
-                                    ))}
+                                <div className="space-y-4">
+                                    <div className="flex flex-col md:flex-row gap-4">
+                                        <div className="relative w-full">
+                                            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
+                                            <Input
+                                                placeholder="Search opportunities..."
+                                                className="pl-10"
+                                                value={educationSearchQuery}
+                                                onChange={(e) => setEducationSearchQuery(e.target.value)}
+                                            />
+                                        </div>
+                                        <div className="flex gap-2">
+                                            <DropdownMenu>
+                                                <DropdownMenuTrigger asChild>
+                                                <Button variant="outline" className='w-full'>
+                                                        <SlidersHorizontal className="mr-2"/>
+                                                        Filter by Tag
+                                                    </Button>
+                                                </DropdownMenuTrigger>
+                                                <DropdownMenuContent align="end">
+                                                    <DropdownMenuLabel>Filter by Tag</DropdownMenuLabel>
+                                                    <DropdownMenuSeparator />
+                                                    {allEducationTags.map(tag => (
+                                                        <DropdownMenuCheckboxItem key={tag} checked={selectedTags.has(tag)} onCheckedChange={() => handleTagToggle(tag)}>
+                                                            {tag}
+                                                        </DropdownMenuCheckboxItem>
+                                                    ))}
+                                                </DropdownMenuContent>
+                                            </DropdownMenu>
+                                            <Select value={educationSortBy} onValueChange={setEducationSortBy}>
+                                                <SelectTrigger className="w-full md:w-[180px]">
+                                                    <SelectValue placeholder="Sort by..." />
+                                                </SelectTrigger>
+                                                <SelectContent>
+                                                    <SelectItem value="deadline">Sort by Deadline</SelectItem>
+                                                    <SelectItem value="amount">Sort by Amount</SelectItem>
+                                                </SelectContent>
+                                            </Select>
+                                        </div>
+                                    </div>
+                                    {filteredScholarships.length > 0 ? (
+                                        <div className="grid gap-6 md:grid-cols-2">
+                                            {filteredScholarships.map(item => (
+                                                <ScholarshipCard key={item.id} item={item} />
+                                            ))}
+                                        </div>
+                                    ) : (
+                                        <div className="text-center text-muted-foreground py-16 col-span-full">
+                                            <p>No opportunities found matching your criteria.</p>
+                                        </div>
+                                    )}
                                 </div>
                             </TabsContent>
                              <TabsContent value="environment" className="mt-4">
@@ -285,5 +390,3 @@ const GroupDetailSkeleton = () => {
       </div>
     );
   };
-
-    
