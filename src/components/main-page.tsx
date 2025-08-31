@@ -29,11 +29,9 @@ import { Logo } from "@/components/icons";
 import { AlertCard } from "@/components/alert-card";
 import { WeatherDisplay } from "./weather-display";
 import Link from 'next/link';
-import NewsPage from "@/app/news/page";
 import EducationPage from "@/app/education/page";
-import ReportIncidentView from "./report-incident-view";
 
-type DashboardView = "map" | "news" | "education" | "reports";
+type DashboardView = "map" | "education";
 
 export default function MainPage() {
   const { toast } = useToast();
@@ -53,12 +51,8 @@ export default function MainPage() {
     switch (activeView) {
       case "map":
         return <MapView alerts={MOCK_ALERTS} selectedAlert={selectedAlert} onMarkerClick={handleAlertSelect} />;
-      case "news":
-        return <NewsPage />;
       case "education":
         return <EducationPage />;
-      case "reports":
-        return <ReportIncidentView />;
       default:
         return <MapView alerts={MOCK_ALERTS} selectedAlert={selectedAlert} onMarkerClick={handleAlertSelect} />;
     }
@@ -115,7 +109,7 @@ export default function MainPage() {
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                  <SidebarMenuItem>
-                    <SidebarMenuButton onClick={() => setActiveView("news")} isActive={activeView === "news"} tooltip="News">
+                    <SidebarMenuButton href="/news" tooltip="News">
                         <Newspaper />
                         <span>News</span>
                     </SidebarMenuButton>
