@@ -1,5 +1,6 @@
-import HomeDashboard from '@/components/home-dashboard';
+
+import MainPage from '@/components/main-page';
 
 export default function Home() {
-  return <HomeDashboard />;
+  return <MainPage />;
 }
