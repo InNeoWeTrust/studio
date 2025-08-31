@@ -48,6 +48,42 @@ export const MOCK_NEWS_ARTICLES: NewsArticle[] = [
     url: '#',
     content: 'AUSTIN — A broad coalition of community and immigrant rights organizations will hold a peaceful demonstration at the Texas State Capitol this Saturday. Organizers say the goal is to raise awareness about recent state-level immigration policies and to advocate for a more humane approach. The event is scheduled to begin at 2 p.m. and will feature speakers from various advocacy groups, as well as live music. "We want our voices to be heard," said organizer Maria Sanchez. "This is about families, about our neighbors, and about the economic and cultural contributions of immigrants to our state." Local police have stated they are aware of the event and will be present to ensure public safety. Some traffic delays are expected in the downtown area during the rally.',
   },
+    {
+    id: 'news-sudan-darfur',
+    headline: 'Genocidal Campaign Escalates in Darfur, Sudan',
+    description: 'The civil war in Sudan has devolved into a genocidal campaign in the Darfur region, with non-Arab communities being systematically targeted for extermination by the RSF and allied militias.',
+    source: 'Human Rights Watch',
+    type: 'community',
+    category: 'World',
+    location: 'Darfur, Sudan',
+    timestamp: new Date(Date.now() - 3600000 * 8).toISOString(), // 8 hours ago
+    url: '#',
+    content: 'The ongoing civil war between the Sudanese Armed Forces (SAF) and the Rapid Support Forces (RSF) has escalated into a genocidal campaign, particularly in the Darfur region. Non-Arab communities like the Masalit, Zaghawa, and Fur are being targeted for extermination. The conflict has led to widespread ethnic massacres, the discovery of mass graves, and systematic sexual and gender-based violence. The RSF and their allied forces are reportedly responsible for intensified ethnically motivated killings, prompting international condemnation and sanctions against RSF leadership.',
+  },
+  {
+    id: 'news-gaza-palestine',
+    headline: 'Amnesty International Reports Genocidal Acts by Israel in Gaza',
+    description: 'Amnesty International has concluded that Israel is committing genocide against Palestinians in Gaza, citing mass killings and the deliberate infliction of conditions of life calculated to bring about physical destruction.',
+    source: 'Amnesty International',
+    type: 'community',
+    category: 'World',
+    location: 'Gaza',
+    timestamp: new Date(Date.now() - 3600000 * 12).toISOString(), // 12 hours ago
+    url: '#',
+    content: 'Following the Hamas-led attacks on October 7, 2023, Israel\'s military offensive in Gaza has led to what Amnesty International and other human rights organizations are calling genocidal acts. Reports detail mass civilian killings, the causing of serious bodily and mental harm, and the deliberate infliction of conditions of life calculated to bring about the physical destruction of the Palestinian population. Numerous UN experts have also cited evidence of genocidal intent, pointing to statements made by senior Israeli officials.',
+  },
+  {
+    id: 'news-myanmar-rohingya',
+    headline: 'Persecution and Genocide of Rohingya Continues in Myanmar',
+    description: 'The Rohingya people in Myanmar continue to face a campaign of ethnic cleansing and genocide, including mass killings, rape, and the destruction of villages, forcing over a million to flee.',
+    source: 'UN Special Rapporteur',
+    type: 'official',
+    category: 'World',
+    location: 'Rakhine State, Myanmar',
+    timestamp: new Date(Date.now() - 3600000 * 18).toISOString(), // 18 hours ago
+    url: '#',
+    content: 'The military in Myanmar has been conducting a campaign of ethnic cleansing and genocide against the Rohingya people since 2016. This has included mass killings, rape, and the razing of villages, leading over a million Rohingya to flee to neighboring Bangladesh. Those who remain in Rakhine State face severe human rights violations, such as forced labor, denial of citizenship, and restricted access to essential services, in what is described as an apartheid-like system.',
+  },
   {
     id: 'news-3',
     headline: 'FBI releases annual report on national crime statistics',
@@ -61,6 +97,18 @@ export const MOCK_NEWS_ARTICLES: NewsArticle[] = [
     content: 'WASHINGTON — The Federal Bureau of Investigation today released its annual compilation of crime statistics, known as the Uniform Crime Reporting (UCR) Program. The data, collected from law enforcement agencies across the United States, provides a comprehensive overview of crime in the nation. The 2023 report indicates a 3.1% decrease in violent crime compared to the previous year, while property crime saw a slight increase of 1.5%. The report also breaks down data by state and metropolitan area, offering insights into regional crime trends. Criminologists caution that the data represents reported crimes and does not capture all criminal activity. The full report and interactive data tools are available on the FBI\'s website.',
   },
   {
+    id: 'news-china-uyghur',
+    headline: 'Uyghur Persecution in Xinjiang Characterized as Genocide',
+    description: 'Human rights organizations have characterized China\'s persecution of Uyghurs and other Muslim minorities in Xinjiang as genocide, citing mass arbitrary arrests, forced labor, and violations of reproductive rights.',
+    source: 'Uyghur Tribunal',
+    type: 'community',
+    category: 'World',
+    location: 'Xinjiang, China',
+    timestamp: new Date(Date.now() - 3600000 * 36).toISOString(), // 1.5 days ago
+    url: '#',
+    content: 'In the Xinjiang region of China, the Uyghur people and other Muslim minorities are facing a campaign of persecution that many experts and organizations have labeled as genocide. The reported abuses include mass arbitrary detention in "re-education" camps, extensive forced labor, mass surveillance, and severe restrictions on cultural and religious practices. Furthermore, reports from the independent Uyghur Tribunal have concluded that violations of reproductive rights, such as forced sterilization, may constitute genocidal intent by the state.',
+  },
+  {
     id: 'news-4',
     headline: 'Local NGO offers free legal aid clinics for asylum seekers',
     description: 'The "Immigrant Hope" organization is hosting a series of free legal clinics throughout the month to assist individuals navigating the asylum process.',
@@ -71,6 +119,18 @@ export const MOCK_NEWS_ARTICLES: NewsArticle[] = [
     timestamp: new Date(Date.now() - 3600000 * 48).toISOString(), // 2 days ago
     url: '#',
     content: 'LOS ANGELES — The nonprofit organization Immigrant Hope has announced it will be holding free legal aid clinics every Friday this month. The clinics are aimed at providing legal assistance to individuals and families seeking asylum in the United States. Volunteer attorneys will be available to answer questions, help with paperwork, and provide information about the complex legal process. "Access to legal representation is a major barrier for many asylum seekers," said a spokesperson for the organization. "We hope these clinics can provide a much-needed resource for our community." The clinics will be held at their downtown office, and appointments are recommended, though walk-ins will be accepted if space is available.',
+  },
+   {
+    id: 'news-ethiopia-amhara',
+    headline: 'Active Genocide Alert Issued for Amhara Region in Ethiopia',
+    description: 'The Lemkin Institute has issued an Active Genocide Alert for the Amhara region of Ethiopia, citing ongoing killings of ethnic Amharas by various armed groups using military drones and other heavy weaponry.',
+    source: 'Lemkin Institute for Genocide Prevention',
+    type: 'community',
+    category: 'World',
+    location: 'Amhara, Ethiopia',
+    timestamp: new Date(Date.now() - 3600000 * 60).toISOString(), // 2.5 days ago
+    url: '#',
+    content: 'The conflict in the Amhara region of Ethiopia has prompted an Active Genocide Alert from the Lemkin Institute. There are widespread reports of killings targeting ethnic Amharas by various armed factions, including the federal government. The violence involves the use of military drones and has included accusations of chemical weapons deployment. The situation in the neighboring Tigray region also remains dire, with continued reports of atrocities committed by Eritrean and Amhara forces, highlighting a complex and devastating regional conflict.',
   },
   {
     id: 'news-5',
@@ -97,3 +157,5 @@ export const MOCK_NEWS_ARTICLES: NewsArticle[] = [
     content: 'CHICAGO — An estimated 5,000 people marched through downtown Chicago on Monday, calling for increased wages and improved safety protections for essential workers. The march, organized by a coalition of labor unions, included healthcare workers, grocery store employees, and delivery drivers. Protesters carried signs with messages like "Heroes Pay" and "Safety First." The march began at Millennium Park and proceeded to City Hall, where union leaders delivered speeches. The event was peaceful, and while there were some traffic disruptions, no arrests were made. Organizers said they hope the march will put pressure on employers and lawmakers to address their concerns.',
   },
 ];
+
+    
