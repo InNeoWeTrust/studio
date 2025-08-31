@@ -1,8 +1,8 @@
+
 const functions = require("firebase-functions");
 const admin = require("firebase-admin");
 
 admin.initializeApp();
-const db = admin.firestore();
 
 exports.notifyNewLiveStream = functions.firestore
   .document("live_streams/{streamId}")
@@ -20,7 +20,12 @@ exports.notifyNewLiveStream = functions.firestore
       },
     };
 
-    // Send to all users for demo, in production filter by geo-location
-    await admin.messaging().sendToTopic("live_alerts", payload);
-    console.log("Push notifications sent for new live stream.");
+    // For a real app, you would target specific user segments or topics.
+    // Sending to a general "live_alerts" topic for demonstration.
+    try {
+      await admin.messaging().sendToTopic("live_alerts", payload);
+      console.log("Push notification sent for new live stream:", context.params.streamId);
+    } catch (error) {
+      console.error("Error sending push notification:", error);
+    }
   });
