@@ -1,8 +1,9 @@
 
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import Link from 'next/link';
+import { useRouter } from "next/navigation";
 import { ArrowLeft, Map, List, SlidersHorizontal, Eye, AlertTriangle } from "lucide-react";
 import { AppHeader } from "@/components/app-header";
 import { Button } from "@/components/ui/button";
@@ -31,12 +32,32 @@ import {
 import { ALERT_CATEGORIES, type AlertCategory } from "@/lib/data";
 import type { Alert as AlertType } from "@/lib/types";
 import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 
 export default function VideosPage() {
     const [selectedVideo, setSelectedVideo] = useState<LiveVideo | null>(null);
     const [selectedCategories, setSelectedCategories] = useState<Set<AlertCategory>>(new Set());
     const [sortBy, setSortBy] = useState("recent");
+    const [isAgeVerified, setIsAgeVerified] = useState(false);
+    const router = useRouter();
+
+    useEffect(() => {
+        // Check session storage to see if the user has already verified their age
+        const ageVerified = sessionStorage.getItem('voz-age-verified');
+        if (ageVerified === 'true') {
+            setIsAgeVerified(true);
+        }
+    }, []);
+
+    const handleAgeVerification = () => {
+        sessionStorage.setItem('voz-age-verified', 'true');
+        setIsAgeVerified(true);
+    };
+
+    const handleExit = () => {
+        router.push('/');
+    };
 
     const handleCategoryChange = (category: AlertCategory) => {
         setSelectedCategories(prev => {
@@ -78,6 +99,32 @@ export default function VideosPage() {
             source: video.streamer.name
         }));
     }, [filteredVideos]);
+
+
+     if (!isAgeVerified) {
+        return (
+            <div className="flex h-screen w-full items-center justify-center bg-background p-4">
+                <Card className="max-w-md w-full text-center">
+                    <CardHeader>
+                        <div className="flex justify-center mb-4">
+                            <AlertTriangle className="size-12 text-destructive" />
+                        </div>
+                        <CardTitle className="text-2xl font-bold">Viewer Discretion Advised</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                        <p className="text-muted-foreground">
+                            This page contains live video streams. Some footage may include sensitive content intended only for mature audiences (18+). Viewer discretion is strongly advised before proceeding.
+                        </p>
+                        <p className="font-bold">Are you 18 years of age or older?</p>
+                        <div className="flex justify-center gap-4 pt-4">
+                            <Button size="lg" onClick={handleAgeVerification}>Yes, I am 18+</Button>
+                            <Button size="lg" variant="outline" onClick={handleExit}>No, Go Back</Button>
+                        </div>
+                    </CardContent>
+                </Card>
+            </div>
+        );
+    }
 
 
     return (
@@ -122,16 +169,6 @@ export default function VideosPage() {
                  </div>
             </header>
 
-            <div className="p-4 border-b border-destructive/50">
-                 <Alert variant="destructive" className="bg-destructive/10">
-                    <AlertTriangle className="h-4 w-4" />
-                    <AlertTitle className="font-bold">Viewer Discretion Advised</AlertTitle>
-                    <AlertDescription>
-                        This page contains live video streams. Some footage may include sensitive content intended only for mature audiences (18+). Viewer discretion is strongly advised before proceeding.
-                    </AlertDescription>
-                </Alert>
-            </div>
-
             <main className="flex-1 overflow-y-auto">
                  <Tabs defaultValue="feed" className="h-full flex flex-col">
                     <div className="p-4 border-b">
@@ -166,3 +203,4 @@ export default function VideosPage() {
         </div>
     );
 }
+
