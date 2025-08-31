@@ -90,11 +90,17 @@ export default function MainPage() {
         <SidebarContent className="p-0">
           <ScrollArea className="h-full p-2">
             <SidebarMenu>
-                 <SidebarMenuItem>
-                    <SidebarMenuButton onClick={() => setActiveView("news")} isActive={activeView === "news"} tooltip="News">
-                        <Newspaper />
-                        <span>News</span>
-                    </SidebarMenuButton>
+                <SidebarMenuItem>
+                  <SidebarMenuButton href="/groups" tooltip="Community Groups">
+                      <Users />
+                      <span>Groups</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                  <SidebarMenuButton href="/detainee-finder" tooltip="Detainee Finder">
+                      <Shield />
+                      <span>Detainee Finder</span>
+                  </SidebarMenuButton>
                 </SidebarMenuItem>
                  <SidebarMenuItem>
                   <SidebarMenuButton onClick={() => setActiveView("education")} isActive={activeView === "education"} tooltip="Education Hub">
@@ -103,29 +109,23 @@ export default function MainPage() {
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
+                  <SidebarMenuButton href="/videos" tooltip="Live Videos">
+                      <Video />
+                      <span>Live Videos</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+                 <SidebarMenuItem>
+                    <SidebarMenuButton onClick={() => setActiveView("news")} isActive={activeView === "news"} tooltip="News">
+                        <Newspaper />
+                        <span>News</span>
+                    </SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
                   <SidebarMenuButton onClick={() => setActiveView("reports")} isActive={activeView === "reports"} tooltip="Report Incident">
                       <AlertTriangle />
                       <span>Report Incident</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <SidebarMenuButton href="/videos" tooltip="Live Videos">
-                      <Video />
-                      <span>Live Videos</span>
-                  </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                  <SidebarMenuButton href="/groups" tooltip="Community Groups">
-                      <Users />
-                      <span>Groups</span>
-                  </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton href="/detainee-finder" tooltip="Detainee Finder">
-                    <Shield />
-                    <span>Detainee Finder</span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
             </SidebarMenu>
 
             {activeView === 'map' && (
