@@ -15,6 +15,7 @@ import { Separator } from '@/components/ui/separator';
 import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
 import { Input } from '@/components/ui/input';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 
 export default function OurEarthPage() {
     const [userPledges, setUserPledges] = useState([
@@ -234,6 +235,85 @@ export default function OurEarthPage() {
             </Tabs>
 
             <Separator />
+
+             <Card>
+                <CardHeader>
+                    <CardTitle>Guides & Articles</CardTitle>
+                    <CardDescription>Learn more about sustainable practices and how you can make an impact.</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <Accordion type="single" collapsible className="w-full">
+                        <AccordionItem value="item-1">
+                            <AccordionTrigger>Creating a Sustainable Home</AccordionTrigger>
+                            <AccordionContent className="prose prose-sm max-w-none dark:prose-invert">
+                                <p>Creating a sustainable home involves a combination of energy efficiency, water conservation, waste reduction, and mindful consumption.</p>
+                                <h4>Energy Efficiency</h4>
+                                <ul>
+                                    <li>Replace old appliances with ENERGY STAR-rated models.</li>
+                                    <li>Switch to LED or CFL light bulbs, which are more efficient and have longer lifespans.</li>
+                                    <li>Install a smart thermostat to regulate heating and cooling based on your routine.</li>
+                                    <li>Consider sourcing renewable energy by installing solar panels or choosing a provider that offers renewable options.</li>
+                                </ul>
+                                <h4>Water Conservation</h4>
+                                <ul>
+                                    <li>Install low-flow toilets, faucets, and showerheads.</li>
+                                    <li>Harvest rainwater in barrels for non-potable uses like watering gardens.</li>
+                                    <li>Turn off the tap while brushing teeth, take shorter showers, and fix leaks promptly.</li>
+                                    <li>Run full laundry loads and use cold water to save water and energy.</li>
+                                </ul>
+                                 <h4>Waste Reduction</h4>
+                                <ul>
+                                    <li>Embrace the "Reduce, Reuse, Recycle" principle by minimizing single-use items.</li>
+                                    <li>Compost organic waste to turn food scraps into nutrient-rich soil.</li>
+                                    <li>When shopping, buy in bulk with minimal packaging and support local and organic food sources.</li>
+                                </ul>
+                                 <h4>Sustainable Design</h4>
+                                <ul>
+                                    <li>Smaller homes reduce material use and energy needs.</li>
+                                    <li>Orient the home to maximize southern exposure for passive solar heating in winter.</li>
+                                    <li>Use durable, low-maintenance, and locally sourced materials.</li>
+                                    <li>Landscape with native, drought-resistant plants and use drip irrigation.</li>
+                                </ul>
+                            </AccordionContent>
+                        </AccordionItem>
+                        <AccordionItem value="item-2">
+                            <AccordionTrigger>Best Practices for Sustainability</AccordionTrigger>
+                            <AccordionContent className="prose prose-sm max-w-none dark:prose-invert">
+                                <p>Best sustainable practices span multiple sectors and involve a combination of technological innovation, behavioral change, and strategic planning.</p>
+                                <h4>For Businesses:</h4>
+                                <ul>
+                                    <li>Make sustainability a core mission and integrate eco-friendly design into products.</li>
+                                    <li>Implement energy efficiency measures like LED lighting and improved insulation.</li>
+                                    <li>Conduct sustainability audits and set formal, time-bound goals.</li>
+                                    <li>Prioritize sustainable supply chains, reduce waste, and support remote work.</li>
+                                </ul>
+                                <h4>Systemic Innovations:</h4>
+                                <ul>
+                                    <li><strong>Waste Management:</strong> Cities can implement waste-to-energy plants (like in Sweden) or Zero Waste initiatives (like in South Korea).</li>
+                                    <li><strong>Circular Economy:</strong> Models like in the Netherlands emphasize resource reuse and recycling.</li>
+                                    <li><strong>Sustainable Construction:</strong> Buildings can integrate solar panels, rainwater harvesting, and vertical gardens.</li>
+                                    <li><strong>Sustainable Agriculture:</strong> Practices like rotational grazing, minimum tillage, and precision farming improve soil health and reduce inputs.</li>
+                                </ul>
+                            </AccordionContent>
+                        </AccordionItem>
+                        <AccordionItem value="item-3">
+                            <AccordionTrigger>Personal Actions for a Greener Lifestyle</AccordionTrigger>
+                            <AccordionContent className="prose prose-sm max-w-none dark:prose-invert">
+                                <ul>
+                                    <li>Shop second-hand and use reusable containers and bags.</li>
+                                    <li>Reduce meat consumption, particularly beef, to lower your carbon footprint.</li>
+                                    <li>Meal plan, buy in bulk, and use a dishwasher (when full) to save water and energy.</li>
+                                    <li>Compost food scraps and make homemade broths from bones.</li>
+                                    <li>Choose energy-efficient appliances and fix home drafts with sealant.</li>
+                                    <li>Support local farmers through CSAs and buy seasonal, organic produce.</li>
+                                    <li>For transportation, prioritize biking, carpooling, and using public transit.</li>
+                                    <li>Make your own cleaning products using natural ingredients like vinegar and baking soda to reduce chemical pollution.</li>
+                                </ul>
+                            </AccordionContent>
+                        </AccordionItem>
+                    </Accordion>
+                </CardContent>
+             </Card>
             
             <Card>
                 <CardHeader>
