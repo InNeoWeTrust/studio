@@ -131,10 +131,8 @@ export const NewsCard: FC<NewsCardProps> = ({ article }) => {
                 <Button variant="ghost" size="icon" className="h-8 w-8" aria-label="Bookmark Article" onClick={(e) => { e.preventDefault(); e.stopPropagation(); /* TODO: Implement bookmark */ }}>
                     <Bookmark className="size-4" />
                 </Button>
-                <Button variant="ghost" size="icon" asChild className="h-8 w-8" aria-label="Read More" onClick={handleExternalLink}>
-                    <a href={article.url} target="_blank" rel="noopener noreferrer">
-                        <ExternalLink className="size-4" />
-                    </a>
+                <Button variant="ghost" size="icon" className="h-8 w-8" aria-label="Read More" onClick={handleExternalLink}>
+                    <ExternalLink className="size-4" />
                 </Button>
             </div>
         </CardFooter>
