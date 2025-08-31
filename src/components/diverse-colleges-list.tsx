@@ -15,7 +15,7 @@ import {
     TableHeader,
     TableRow,
 } from "@/components/ui/table";
-import { ExternalLink, Info } from "lucide-react";
+import { ExternalLink, Info, Star } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "./ui/alert";
 
 
@@ -97,6 +97,41 @@ export function DiverseCollegesList() {
                 </CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
+                 <div>
+                    <h3 className="font-semibold text-lg">Spotlight on Top-Ranked HBCUs</h3>
+                    <p className="text-sm text-muted-foreground mb-4">Historically Black Colleges and Universities (HBCUs) are institutions of higher education in the United States that were founded before the Civil Rights Act of 1964 with the intention of primarily serving the African-American community.</p>
+                    <ul className="list-none space-y-4">
+                        <li className="flex items-start gap-4">
+                            <Star className="size-5 text-amber-500 mt-1 shrink-0"/>
+                            <div>
+                                <h4 className="font-semibold">Spelman College</h4>
+                                <p className="text-sm text-muted-foreground">Consistently ranked as the top HBCU, known for its rigorous liberal arts curriculum and strong emphasis on STEM fields.</p>
+                            </div>
+                        </li>
+                        <li className="flex items-start gap-4">
+                             <Star className="size-5 text-amber-500 mt-1 shrink-0"/>
+                             <div>
+                                <h4 className="font-semibold">Howard University</h4>
+                                <p className="text-sm text-muted-foreground">Recognized as the top producer of African-American Ph.D. recipients and has a renowned law school.</p>
+                            </div>
+                        </li>
+                         <li className="flex items-start gap-4">
+                             <Star className="size-5 text-amber-500 mt-1 shrink-0"/>
+                             <div>
+                                <h4 className="font-semibold">North Carolina A&T State University</h4>
+                                <p className="text-sm text-muted-foreground">The largest HBCU by enrollment, boasting one of the highest median starting salaries for its graduates.</p>
+                            </div>
+                        </li>
+                         <li className="flex items-start gap-4">
+                             <Star className="size-5 text-amber-500 mt-1 shrink-0"/>
+                             <div>
+                                <h4 className="font-semibold">Florida A&M University</h4>
+                                <p className="text-sm text-muted-foreground">Recognized as the #1 ranked public HBCU, known for its top-rated programs in architecture, journalism, and health sciences.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <Separator />
                 <div>
                     <h3 className="font-semibold text-lg">Niche - "Most Diverse Colleges in America" (Top 25)</h3>
                     <p className="text-sm text-muted-foreground mb-4">Niche's rankings are based on socio-economic, geographic, and ethnic diversity. <a href="https://www.niche.com/colleges/search/most-diverse-colleges/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Source <ExternalLink className="inline size-3 ml-1"/></a></p>
