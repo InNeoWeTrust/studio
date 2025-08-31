@@ -93,7 +93,7 @@ export default function MainPage() {
                 <SidebarMenuItem>
                   <SidebarMenuButton href="/groups" tooltip="Community Groups">
                       <Users />
-                      <span>Groups</span>
+                      <span>Community Groups</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
@@ -119,12 +119,6 @@ export default function MainPage() {
                         <Newspaper />
                         <span>News</span>
                     </SidebarMenuButton>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <SidebarMenuButton onClick={() => setActiveView("reports")} isActive={activeView === "reports"} tooltip="Report Incident">
-                      <AlertTriangle />
-                      <span>Report Incident</span>
-                  </SidebarMenuButton>
                 </SidebarMenuItem>
             </SidebarMenu>
 
