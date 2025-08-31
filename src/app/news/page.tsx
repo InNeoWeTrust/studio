@@ -3,26 +3,37 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, Newspaper, Search } from "lucide-react";
+import { ArrowLeft, Newspaper, Search, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { NewsCard } from "@/components/news-card";
 import { MOCK_NEWS_ARTICLES, NEWS_CATEGORIES, type NewsCategory } from "@/lib/news-data";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 export default function NewsPage() {
     const [searchQuery, setSearchQuery] = useState("");
+    const [selectedCategory, setSelectedCategory] = useState<NewsCategory>(NEWS_CATEGORIES[0]);
 
-    const filteredArticles = (category: NewsCategory) => {
+    const filteredArticles = () => {
         return MOCK_NEWS_ARTICLES.filter(
             (article) =>
-                article.category === category &&
+                article.category === selectedCategory &&
                 (article.headline.toLowerCase().includes(searchQuery.toLowerCase()) ||
                  article.description.toLowerCase().includes(searchQuery.toLowerCase()) ||
                  article.content.toLowerCase().includes(searchQuery.toLowerCase()))
         );
     };
+
+    const currentArticles = filteredArticles();
 
     return (
         <div className="flex flex-col h-screen bg-background">
@@ -41,43 +52,52 @@ export default function NewsPage() {
                         </div>
                     </div>
                 </div>
-                 <div className="relative w-full max-w-sm">
-                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
-                    <Input 
-                        placeholder="Search by keyword, topic, or source..."
-                        className="pl-10"
-                        value={searchQuery}
-                        onChange={(e) => setSearchQuery(e.target.value)}
-                    />
-                </div>
+                 <div className="flex items-center gap-2">
+                    <div className="relative w-full max-w-sm">
+                        <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
+                        <Input 
+                            placeholder="Search by keyword, topic, or source..."
+                            className="pl-10"
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                        />
+                    </div>
+                    <DropdownMenu>
+                      <DropdownMenuTrigger asChild>
+                        <Button variant="outline">
+                          {selectedCategory}
+                          <ChevronDown className="ml-2 size-4" />
+                        </Button>
+                      </DropdownMenuTrigger>
+                      <DropdownMenuContent>
+                        <DropdownMenuLabel>Filter by Category</DropdownMenuLabel>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuRadioGroup value={selectedCategory} onValueChange={(value) => setSelectedCategory(value as NewsCategory)}>
+                          {NEWS_CATEGORIES.map((category) => (
+                            <DropdownMenuRadioItem key={category} value={category}>{category}</DropdownMenuRadioItem>
+                          ))}
+                        </DropdownMenuRadioGroup>
+                      </DropdownMenuContent>
+                    </DropdownMenu>
+                 </div>
             </header>
             <main className="flex-1 overflow-y-auto">
-                 <Tabs defaultValue={NEWS_CATEGORIES[0]} className="h-full flex flex-col">
-                    <div className="p-4 border-b">
-                        <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 lg:grid-cols-8">
-                            {NEWS_CATEGORIES.map((category) => (
-                                <TabsTrigger key={category} value={category}>{category}</TabsTrigger>
-                            ))}
-                        </TabsList>
-                    </div>
-                    {NEWS_CATEGORIES.map((category) => (
-                         <TabsContent key={category} value={category} className="flex-1 overflow-y-auto">
-                            <ScrollArea className="h-full">
-                                <div className="p-4 md:p-8 grid gap-6 md:grid-cols-2">
-                                    {filteredArticles(category).length > 0 ? (
-                                        filteredArticles(category).map((article) => (
-                                            <NewsCard key={article.id} article={article} />
-                                        ))
-                                    ) : (
-                                        <div className="text-center text-muted-foreground py-16 col-span-full">
-                                            <p>No articles found for this category or search term.</p>
-                                        </div>
-                                    )}
+                 <ScrollArea className="h-full">
+                    <div className="p-4 md:p-8">
+                        <h2 className="text-2xl font-bold mb-6">{selectedCategory} News</h2>
+                        <div className="grid gap-6 md:grid-cols-2">
+                            {currentArticles.length > 0 ? (
+                                currentArticles.map((article) => (
+                                    <NewsCard key={article.id} article={article} />
+                                ))
+                            ) : (
+                                <div className="text-center text-muted-foreground py-16 col-span-full">
+                                    <p>No articles found for this category or search term.</p>
                                 </div>
-                            </ScrollArea>
-                        </TabsContent>
-                    ))}
-                </Tabs>
+                            )}
+                        </div>
+                    </div>
+                </ScrollArea>
             </main>
         </div>
     );
