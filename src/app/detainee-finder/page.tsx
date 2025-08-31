@@ -75,11 +75,11 @@ export default function DetaineeFinderPage() {
 
       <main className="flex-1 overflow-y-auto p-4 md:p-8">
         <div className="max-w-4xl mx-auto space-y-8">
-          <Alert variant="default" className="bg-muted/50">
+          <Alert variant="default" className="bg-muted/50 border-primary/50">
             <Shield className="h-4 w-4" />
             <AlertTitle>Important Disclaimer</AlertTitle>
             <AlertDescription>
-              The information on this page is sourced directly from official U.S. government databases, including ICE and Federal Bureau of Prisons public records. Voz does not modify, add, or verify this data. Users are responsible for confirming all information with official legal or government representatives before taking any action. Use this tool responsibly and in compliance with all applicable laws.
+              This tool provides access to public information from U.S. government databases, including ICE and the Federal Bureau of Prisons. Voz does not store, modify, or verify this data. All information is handled securely. We strongly advise confirming all details with official legal representatives before taking any action.
             </AlertDescription>
           </Alert>
 
@@ -155,7 +155,7 @@ export default function DetaineeFinderPage() {
                 <div className="space-y-4">
                   {searchResults.map((result) => (
                     <Card key={result.id}>
-                      <CardContent className="p-6 grid grid-cols-3 items-center">
+                      <CardContent className="p-6 grid grid-cols-1 md:grid-cols-3 items-center gap-4">
                         <div>
                           <p className="font-semibold">{result.name}</p>
                           <p className="text-sm text-muted-foreground">Detainee Name</p>
