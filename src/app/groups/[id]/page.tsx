@@ -51,7 +51,8 @@ export default function GroupDetailPage({ params }: { params: { id: string } }) 
     const fetchWeatherAlerts = async () => {
         setLoadingWeather(true);
         try {
-            const response = await fetch('https://api.weather.gov/alerts/active?limit=5'); // Limit for display
+            // Limiting to 5 for display purposes, but in a real scenario you might fetch more or filter by region
+            const response = await fetch('https://api.weather.gov/alerts/active?limit=5'); 
             if (!response.ok) {
                 throw new Error(`Failed to fetch alerts`);
             }
@@ -59,6 +60,7 @@ export default function GroupDetailPage({ params }: { params: { id: string } }) 
             setWeatherAlerts(data.features);
         } catch (err: any) {
             console.error("Error fetching NWS alerts:", err);
+            // Optionally, set an error state to show in the UI
         } finally {
             setLoadingWeather(false);
         }
