@@ -10,6 +10,10 @@ import {
 } from "@vis.gl/react-google-maps";
 import type { Alert } from "@/lib/types";
 import { CommunityIcon, OfficialIcon } from "./icons";
+import { ALERT_CATEGORIES, type AlertCategory } from "@/lib/data";
+import { Button } from "./ui/button";
+import { Checkbox } from "./ui/checkbox";
+import { Label } from "./ui/label";
 
 const MAP_ID = "c1e13635b71fe112";
 const PLACEHOLDER_API_KEY = "YOUR_API_KEY_HERE";
@@ -22,6 +26,32 @@ interface MapViewProps {
 
 const MapView: FC<MapViewProps> = ({ alerts, selectedAlert, onMarkerClick }) => {
   const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
+  const [filteredAlerts, setFilteredAlerts] = useState(alerts);
+  const [selectedCategories, setSelectedCategories] = useState<Set<AlertCategory>>(
+    new Set(ALERT_CATEGORIES)
+  );
+
+  const handleCategoryChange = (
+    category: AlertCategory,
+    isSelected: boolean
+  ) => {
+    setSelectedCategories((prev) => {
+      const newSet = new Set(prev);
+      if (isSelected) {
+        newSet.add(category);
+      } else {
+        newSet.delete(category);
+      }
+      return newSet;
+    });
+  };
+
+  useEffect(() => {
+    const newFilteredAlerts = alerts.filter((alert) =>
+      selectedCategories.has(alert.category)
+    );
+    setFilteredAlerts(newFilteredAlerts);
+  }, [selectedCategories, alerts]);
 
   if (!apiKey || apiKey === PLACEHOLDER_API_KEY) {
     return (
@@ -46,7 +76,43 @@ const MapView: FC<MapViewProps> = ({ alerts, selectedAlert, onMarkerClick }) => 
         mapId={MAP_ID}
         className="h-full w-full border-none"
       >
-        <MapContent alerts={alerts} selectedAlert={selectedAlert} onMarkerClick={onMarkerClick} />
+        <MapContent alerts={filteredAlerts} selectedAlert={selectedAlert} onMarkerClick={onMarkerClick} />
+         <div className="absolute top-4 left-4 bg-background p-4 rounded-lg shadow-lg max-w-xs w-full max-h-[calc(100vh-4rem)] overflow-y-auto">
+            <h3 className="font-bold mb-4">Filter Alerts</h3>
+            <div className="space-y-2">
+                {ALERT_CATEGORIES.map((category) => (
+                    <div key={category} className="flex items-center space-x-2">
+                    <Checkbox
+                        id={category}
+                        checked={selectedCategories.has(category)}
+                        onCheckedChange={(checked) =>
+                        handleCategoryChange(category, !!checked)
+                        }
+                    />
+                    <Label htmlFor={category} className="font-normal text-sm">
+                        {category}
+                    </Label>
+                    </div>
+                ))}
+            </div>
+        </div>
+        <div className="absolute bottom-4 right-4 bg-background p-3 rounded-lg shadow-lg">
+            <h4 className="font-bold text-sm mb-2">Legend</h4>
+            <div className="flex flex-col gap-2">
+                <div className="flex items-center gap-2">
+                    <div className="flex items-center justify-center rounded-full size-6 bg-primary">
+                        <OfficialIcon className="size-3 text-primary-foreground" />
+                    </div>
+                    <span className="text-xs">Official</span>
+                </div>
+                <div className="flex items-center gap-2">
+                     <div className="flex items-center justify-center rounded-full size-6 bg-accent">
+                        <CommunityIcon className="size-3 text-accent-foreground" />
+                    </div>
+                    <span className="text-xs">Community</span>
+                </div>
+            </div>
+        </div>
       </Map>
     </APIProvider>
   );
@@ -61,6 +127,8 @@ const MapContent: FC<MapContentProps> = ({ alerts, selectedAlert, onMarkerClick 
         if (!map) return;
         
         const dataLayer = new google.maps.Data({ map });
+        
+        // Ensure the path is correct - it should be in the `public` folder
         dataLayer.loadGeoJson('/us-states.json');
         
         dataLayer.setStyle({
@@ -71,11 +139,17 @@ const MapContent: FC<MapContentProps> = ({ alerts, selectedAlert, onMarkerClick 
             strokeOpacity: 0.5,
         });
 
+        // Cleanup function to remove layer when component unmounts
         return () => {
-            if (map && map.data) {
-                map.data.forEach((feature) => {
-                    map.data.remove(feature);
-                });
+            // This check is tricky because map.data is not always available on cleanup
+            try {
+                 if (map && map.data) {
+                    map.data.forEach((feature) => {
+                        map.data.remove(feature);
+                    });
+                }
+            } catch (e) {
+                console.error("Error cleaning up map data layer:", e);
             }
         };
 
