@@ -86,7 +86,7 @@ export default function MainPage() {
         <SidebarContent className="p-2 flex flex-col gap-2">
             <SidebarMenu>
                 <SidebarMenuItem>
-                    <SidebarMenuButton onClick={() => setActiveView("map")} isActive={activeView === "map"} tooltip="Map View">
+                    <SidebarMenuButton href="/" onClick={() => setActiveView("map")} isActive={activeView === "map"} tooltip="Map View">
                         <MapPin />
                         <span>Map View</span>
                     </SidebarMenuButton>
