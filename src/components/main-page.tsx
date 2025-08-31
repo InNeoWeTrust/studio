@@ -115,6 +115,12 @@ export default function MainPage() {
                       <span>UR Village</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
+                <SidebarMenuItem>
+                  <SidebarMenuButton href="/our-earth" tooltip="Our Earth">
+                      <CloudSun />
+                      <span>Our Earth</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
             </SidebarMenu>
 
             {activeView === 'map' && (
