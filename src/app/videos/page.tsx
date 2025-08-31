@@ -103,7 +103,7 @@ export default function VideosPage() {
 
      if (!isAgeVerified) {
         return (
-            <div className="flex h-screen w-full items-center justify-center bg-background p-4">
+            <div className="flex h-screen w-full items-center justify-center bg-sidebar p-4">
                 <Card className="max-w-md w-full text-center">
                     <CardHeader>
                         <div className="flex justify-center mb-4">
@@ -128,8 +128,8 @@ export default function VideosPage() {
 
 
     return (
-        <div className="flex flex-col h-screen bg-background">
-             <header className="flex items-center justify-between p-4 border-b shrink-0 gap-4">
+        <div className="flex flex-col h-screen bg-sidebar">
+             <header className="flex items-center justify-between p-4 border-b shrink-0 gap-4 bg-background">
                 <div className="flex items-center gap-4">
                     <Button variant="ghost" size="icon" asChild>
                         <Link href="/">
@@ -169,7 +169,7 @@ export default function VideosPage() {
                  </div>
             </header>
 
-            <main className="flex-1 overflow-y-auto">
+            <main className="flex-1 overflow-y-auto bg-background">
                  <Tabs defaultValue="feed" className="h-full flex flex-col">
                     <div className="p-4 border-b">
                         <TabsList className="grid w-full grid-cols-2">
@@ -203,4 +203,3 @@ export default function VideosPage() {
         </div>
     );
 }
-
