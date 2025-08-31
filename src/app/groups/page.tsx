@@ -13,6 +13,24 @@ import { GROUP_CATEGORIES } from "@/lib/groups-data";
 import { GroupCard } from "@/components/group-card";
 import { Skeleton } from "@/components/ui/skeleton";
 
+// Define the official Voz group
+const vozOfficialGroup: Group = {
+    id: "voz_official",
+    name: "Voz Official Community",
+    category: "Official",
+    description: "The official Voz community group where members receive updates, safety alerts, feature announcements, and opportunities to connect directly with the Voz team.",
+    location: { city: "Global" },
+    privacy: "public",
+    imageUrl: "https://picsum.photos/seed/voz/600/400", // Placeholder image
+    createdBy: "voz_admin_001",
+    createdAt: new Date() as any, // This won't be displayed, so it's safe for client-side
+    members: ['voz_admin_001'], // Start with admin
+    admins: ["voz_admin_001"],
+    trustBadges: ["verified"],
+    chatEnabled: true,
+};
+
+
 export default function GroupsPage() {
     const [searchQuery, setSearchQuery] = useState("");
     const [allGroups, setAllGroups] = useState<Group[]>([]);
@@ -29,13 +47,27 @@ export default function GroupsPage() {
     }, []);
 
     const filteredGroups = (category: string) => {
-        return allGroups.filter(
+        let groupsToFilter = allGroups;
+
+        // Add the official group to the "Activism" and a new "Official" tab
+        if (category === "Official") {
+            groupsToFilter = [vozOfficialGroup];
+        } else if (category === "Activism") {
+            // Let's prepend it to Activism as a featured group for visibility
+            // but prevent duplicates if it's ever added to the DB.
+            const filtered = allGroups.filter(g => g.id !== 'voz_official');
+            groupsToFilter = [vozOfficialGroup, ...filtered];
+        }
+
+        return groupsToFilter.filter(
             (group) =>
-                group.category.toLowerCase() === category.toLowerCase() &&
+                (category === "Official" ? group.category === "Official" : group.category.toLowerCase() === category.toLowerCase()) &&
                 (group.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
                  group.description.toLowerCase().includes(searchQuery.toLowerCase()))
         );
     };
+
+    const categories: readonly string[] = ["Official", ...GROUP_CATEGORIES];
 
     return (
         <div className="flex flex-col h-screen bg-background">
@@ -64,18 +96,20 @@ export default function GroupsPage() {
                             onChange={(e) => setSearchQuery(e.target.value)}
                         />
                     </div>
-                    <Button>
-                        <PlusCircle className="mr-2"/>
-                        Create Group
+                    <Button asChild>
+                       <Link href="/groups/create">
+                            <PlusCircle className="mr-2"/>
+                            Create Group
+                        </Link>
                     </Button>
                  </div>
             </header>
 
             <main className="flex-1 overflow-y-auto">
-                 <Tabs defaultValue={GROUP_CATEGORIES[0]} className="h-full flex flex-col">
+                 <Tabs defaultValue={"Official"} className="h-full flex flex-col">
                     <div className="p-4 border-b">
-                        <TabsList className="grid w-full grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
-                            {GROUP_CATEGORIES.map((category) => (
+                        <TabsList className="grid w-full grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
+                            {categories.map((category) => (
                                 <TabsTrigger key={category} value={category}>{category}</TabsTrigger>
                             ))}
                         </TabsList>
@@ -85,7 +119,7 @@ export default function GroupsPage() {
                            {Array.from({ length: 8 }).map((_, i) => <GroupCardSkeleton key={i} />)}
                         </div>
                     ) : (
-                        GROUP_CATEGORIES.map((category) => (
+                        categories.map((category) => (
                              <TabsContent key={category} value={category} className="flex-1 overflow-y-auto">
                                 <ScrollArea className="h-full">
                                     <div className="p-4 md:p-8 grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
@@ -125,5 +159,3 @@ const GroupCardSkeleton = () => {
       </div>
     );
   };
-
-    
