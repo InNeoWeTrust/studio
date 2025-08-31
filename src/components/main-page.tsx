@@ -31,7 +31,7 @@ import NewsPage from "@/app/news/page";
 import EducationPage from "@/app/education/page";
 import ReportIncidentView from "./report-incident-view";
 
-type DashboardView = "map" | "news" | "education" | "reports" | "groups" | "videos" | "finder";
+type DashboardView = "map" | "news" | "education" | "reports";
 
 export default function MainPage() {
   const { toast } = useToast();
