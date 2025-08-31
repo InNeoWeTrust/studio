@@ -26,7 +26,6 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "./ui/
 import { Button } from "./ui/button";
 import { useAuth } from "@/hooks/use-auth";
 import { Logo } from "@/components/icons";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { AlertCard } from "@/components/alert-card";
 import { WeatherDisplay } from "./weather-display";
 
@@ -78,6 +77,12 @@ export default function MainPage() {
                     <SidebarMenuButton href="/groups" tooltip="Community Groups">
                         <Users />
                         <span>Groups</span>
+                    </SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                    <SidebarMenuButton href="/detainee-finder" tooltip="Detainee Finder">
+                        <Shield />
+                        <span>Detainee Finder</span>
                     </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
