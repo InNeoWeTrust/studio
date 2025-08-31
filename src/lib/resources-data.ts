@@ -1,0 +1,166 @@
+
+export const RESOURCE_CATEGORIES = [
+    'Food',
+    'Housing',
+    'Healthcare',
+    'Utilities',
+    'Childcare',
+    'Education',
+    'Financial Aid',
+    'Legal',
+] as const;
+
+export type ResourceCategory = (typeof RESOURCE_CATEGORIES)[number];
+
+export type Resource = {
+    id: string;
+    name: string;
+    category: ResourceCategory;
+    description: string;
+    location: {
+        lat: number;
+        lng: number;
+        address: string;
+        city: string;
+        zip: string;
+    };
+    contact: {
+        phone?: string;
+        website: string;
+    };
+    eligibility: string[];
+    ageGroup: ('child' | 'teen' | 'adult' | 'senior' | 'all')[];
+};
+
+export const MOCK_RESOURCES: Resource[] = [
+    // Food
+    {
+        id: 'res-1',
+        name: 'SNAP - Food Stamps',
+        category: 'Food',
+        description: 'Supplemental Nutrition Assistance Program provides financial assistance for groceries to low-income individuals and families.',
+        location: { lat: 34.0522, lng: -118.2437, address: 'Statewide', city: 'Los Angeles', zip: '90012' },
+        contact: { website: 'https://www.fns.usda.gov/snap/supplemental-nutrition-assistance-program' },
+        eligibility: ['Low-income', 'US Citizen/Legal Resident'],
+        ageGroup: ['all'],
+    },
+    {
+        id: 'res-2',
+        name: 'LA Regional Food Bank',
+        category: 'Food',
+        description: 'Provides free food and groceries through a network of local pantries and meal programs.',
+        location: { lat: 34.0322, lng: -118.2137, address: '1734 E 41st St', city: 'Los Angeles', zip: '90058' },
+        contact: { phone: '(323) 234-3030', website: 'https://www.lafoodbank.org/' },
+        eligibility: ['All Welcome'],
+        ageGroup: ['all'],
+    },
+     {
+        id: 'res-wic',
+        name: 'WIC - Women, Infants, Children',
+        category: 'Food',
+        description: 'Supplemental food program for pregnant women, new mothers, and young children.',
+        location: { lat: 34.0522, lng: -118.2437, address: 'Multiple Locations', city: 'Los Angeles', zip: '90012' },
+        contact: { website: 'https://www.fns.usda.gov/wic' },
+        eligibility: ['Low-income', 'Pregnant/Postpartum', 'Infant/Child < 5'],
+        ageGroup: ['child'],
+    },
+
+    // Housing
+    {
+        id: 'res-3',
+        name: 'Section 8 Housing Choice Voucher',
+        category: 'Housing',
+        description: 'Federal program assisting very low-income families, the elderly, and the disabled to afford decent, safe, and sanitary housing.',
+        location: { lat: 34.0522, lng: -118.2437, address: 'County-wide', city: 'Los Angeles', zip: '90012' },
+        contact: { website: 'https://www.hud.gov/topics/housing_choice_voucher_program_section_8' },
+        eligibility: ['Very Low-income'],
+        ageGroup: ['all'],
+    },
+    {
+        id: 'res-4',
+        name: 'Emergency Rental Assistance (ERA)',
+        category: 'Housing',
+        description: 'Provides assistance for rent and utility payments for households struggling due to the pandemic.',
+        location: { lat: 34.0522, lng: -118.2437, address: 'City Hall', city: 'Los Angeles', zip: '90012' },
+        contact: { website: 'https://www.consumerfinance.gov/coronavirus/mortgage-and-housing-assistance/renter-protections/find-help-with-rent-and-utilities/' },
+        eligibility: ['Low-income', 'COVID-19 Hardship'],
+        ageGroup: ['all'],
+    },
+
+    // Healthcare
+    {
+        id: 'res-5',
+        name: 'Medi-Cal',
+        category: 'Healthcare',
+        description: 'California\'s Medicaid program providing comprehensive healthcare services to low-income individuals and families.',
+        location: { lat: 34.0522, lng: -118.2437, address: 'Statewide', city: 'Los Angeles', zip: '90012' },
+        contact: { website: 'https://www.dhcs.ca.gov/services/medi-cal' },
+        eligibility: ['Low-income', 'California Resident'],
+        ageGroup: ['all'],
+    },
+    {
+        id: 'res-6',
+        name: 'Venice Family Clinic',
+        category: 'Healthcare',
+        description: 'Provides free and low-cost quality health care to people in need, regardless of their ability to pay.',
+        location: { lat: 33.9876, lng: -118.4680, address: '604 Rose Ave', city: 'Venice', zip: '90291' },
+        contact: { phone: '(310) 392-8636', website: 'https://venicefamilyclinic.org/' },
+        eligibility: ['All Welcome', 'Low-income', 'Uninsured'],
+        ageGroup: ['all'],
+    },
+    // Utilities
+    {
+        id: 'res-liheap',
+        name: 'LIHEAP',
+        category: 'Utilities',
+        description: 'Low Income Home Energy Assistance Program helps families with energy costs.',
+        location: { lat: 34.0522, lng: -118.2437, address: 'Statewide', city: 'Los Angeles', zip: '90012' },
+        contact: { website: 'https://www.acf.hhs.gov/ocs/low-income-home-energy-assistance-program-liheap' },
+        eligibility: ['Low-income'],
+        ageGroup: ['all'],
+    },
+    // Childcare
+    {
+        id: 'res-headstart',
+        name: 'Head Start / Early Head Start',
+        category: 'Childcare',
+        description: 'Promotes school readiness of infants, toddlers, and preschool-aged children from low-income families.',
+        location: { lat: 34.0522, lng: -118.2437, address: 'Multiple Locations', city: 'Los Angeles', zip: '90012' },
+        contact: { website: 'https://eclkc.ohs.acf.hhs.gov/programs/article/head-start-programs' },
+        eligibility: ['Low-income', 'Child 0-5'],
+        ageGroup: ['child'],
+    },
+     // Financial Aid
+    {
+        id: 'res-tanf',
+        name: 'TANF (CalWORKs)',
+        category: 'Financial Aid',
+        description: 'Temporary Assistance for Needy Families provides cash aid and services to eligible needy California families.',
+        location: { lat: 34.0522, lng: -118.2437, address: 'Statewide', city: 'Los Angeles', zip: '90012' },
+        contact: { website: 'https://www.cdss.ca.gov/calworks' },
+        eligibility: ['Low-income', 'Has a Child'],
+        ageGroup: ['child', 'adult'],
+    },
+     // Education
+    {
+        id: 'res-pell',
+        name: 'Federal Pell Grant',
+        category: 'Education',
+        description: 'Federal grant for undergraduate students with exceptional financial need. Does not have to be repaid.',
+        location: { lat: 34.0522, lng: -118.2437, address: 'Nationwide', city: 'USA', zip: '' },
+        contact: { website: 'https://studentaid.gov/understand-aid/types/grants/pell' },
+        eligibility: ['Undergraduate Student', 'Financial Need'],
+        ageGroup: ['teen', 'adult'],
+    },
+     // Legal
+    {
+        id: 'res-legal-aid',
+        name: 'Legal Aid Foundation of Los Angeles',
+        category: 'Legal',
+        description: 'Provides free legal assistance to low-income people in civil matters like housing, immigration, and family law.',
+        location: { lat: 34.0435, lng: -118.2520, address: '1102 S. Grand Ave.', city: 'Los Angeles', zip: '90015' },
+        contact: { phone: '(800) 399-4529', website: 'https://lafla.org/' },
+        eligibility: ['Low-income', 'LA County Resident'],
+        ageGroup: ['all'],
+    }
+];

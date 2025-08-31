@@ -2,7 +2,7 @@
 "use client";
 
 import { useState, useCallback, useMemo } from "react";
-import { Settings, Newspaper, Video, Users, CloudSun, GraduationCap, Shield, Megaphone, MapPin, X, AlertTriangle } from 'lucide-react';
+import { Settings, Newspaper, Video, Users, CloudSun, GraduationCap, Shield, Megaphone, MapPin, X, AlertTriangle, HeartHandshake } from 'lucide-react';
 import {
   SidebarProvider,
   Sidebar,
@@ -30,6 +30,7 @@ import { AlertCard } from "@/components/alert-card";
 import { WeatherDisplay } from "./weather-display";
 import Link from 'next/link';
 import EducationPage from "@/app/education/page";
+import NewsPage from "@/app/news/page";
 
 type DashboardView = "map" | "education";
 
@@ -90,19 +91,19 @@ export default function MainPage() {
                       <span>Community Groups</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
-                <SidebarMenuItem>
+                 <SidebarMenuItem>
                   <SidebarMenuButton href="/detainee-finder" tooltip="Detainee Finder">
                       <Shield />
                       <span>Detainee Finder</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
-                 <SidebarMenuItem>
+                <SidebarMenuItem>
                   <SidebarMenuButton onClick={() => setActiveView("education")} isActive={activeView === "education"} tooltip="Education Hub">
                       <GraduationCap />
                       <span>Education</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
-                <SidebarMenuItem>
+                 <SidebarMenuItem>
                   <SidebarMenuButton href="/videos" tooltip="Live Videos">
                       <Video />
                       <span>Live Videos</span>
@@ -113,6 +114,12 @@ export default function MainPage() {
                         <Newspaper />
                         <span>News</span>
                     </SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                  <SidebarMenuButton href="/ur-village" tooltip="UR Village">
+                      <HeartHandshake />
+                      <span>UR Village</span>
+                  </SidebarMenuButton>
                 </SidebarMenuItem>
             </SidebarMenu>
 
