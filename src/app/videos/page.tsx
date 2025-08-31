@@ -179,6 +179,13 @@ export default function VideosPage() {
                     </div>
                      <TabsContent value="feed" className="flex-1 overflow-y-auto">
                         <ScrollArea className="h-full">
+                            <Alert variant="destructive" className="m-4">
+                                <AlertTriangle className="h-4 w-4" />
+                                <AlertTitle>Viewer Discretion Advised</AlertTitle>
+                                <AlertDescription>
+                                    This page contains live video streams. Some footage may include sensitive content intended only for mature audiences (18+). Viewer discretion is strongly advised before proceeding.
+                                </AlertDescription>
+                            </Alert>
                             <div className="p-4 md:p-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                                 {filteredVideos.map(video => (
                                     <LiveVideoCard key={video.id} video={video} />
