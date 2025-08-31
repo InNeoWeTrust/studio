@@ -99,7 +99,7 @@ export function DiverseCollegesList() {
             <CardContent className="space-y-6">
                  <div>
                     <h3 className="font-semibold text-lg">Spotlight on Top-Ranked HBCUs</h3>
-                    <p className="text-sm text-muted-foreground mb-4">Historically Black Colleges and Universities (HBCUs) are institutions of higher education in the United States that were founded before the Civil Rights Act of 1964 with the intention of primarily serving the African-American community.</p>
+                    <p className="text-sm text-muted-foreground mb-4">Historically Black Colleges and Universities (HBCUs) are institutions of higher education in the United States that were founded before the Civil Rights Act of 1964 with the intention of primarily serving the African-American community. The schools highlighted below consistently appear at the top of national rankings from sources like U.S. News & World Report and others.</p>
                     <ul className="list-none space-y-4">
                         <li className="flex items-start gap-4">
                             <Star className="size-5 text-amber-500 mt-1 shrink-0"/>
@@ -130,6 +130,7 @@ export function DiverseCollegesList() {
                             </div>
                         </li>
                     </ul>
+                    <p className="text-sm text-muted-foreground mt-4">There are over 100 HBCUs across the United States, each with unique programs and vibrant campus cultures. We encourage you to explore the full range of institutions to find the perfect fit.</p>
                 </div>
                 <Separator />
                 <div>
