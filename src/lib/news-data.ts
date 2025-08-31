@@ -160,15 +160,15 @@ export const MOCK_NEWS_ARTICLES: NewsArticle[] = [
   },
   {
     id: 'news-5',
-    headline: 'ERO Boston removes unlawfully present Brazilian man convicted of child rape',
-    description: 'ERO Boston removed a 28-year-old unlawfully present Brazilian national convicted of aggravated rape of a child.',
+    headline: 'ERO Boston removes unlawfully present man convicted of serious crimes against a minor',
+    description: 'ERO Boston removed a 28-year-old unlawfully present Brazilian national convicted of a serious offense against a child.',
     source: 'ICE Newsroom',
     type: 'official',
     category: 'ICE Updates',
     location: 'Boston, MA',
     timestamp: new Date(Date.now() - 3600000 * 72).toISOString(), // 3 days ago
     url: 'https://www.ice.gov/news/releases/ero-boston-removes-unlawfully-present-brazilian-man-convicted-child-rape-wanted',
-    content: 'BOSTON — Enforcement and Removal Operations (ERO) Boston removed a 28-year-old unlawfully present Brazilian national on May 15. The man was convicted of aggravated rape of a child in the Worcester Superior Court in December 2020 and sentenced to five to seven years in prison. He was also wanted by law enforcement authorities in Brazil for a homicide. The Brazilian national was transferred to ERO Boston custody on May 10 and removed from the United States via an ICE Air Operations flight. He was turned over to Brazilian law enforcement authorities upon his arrival in Brazil.',
+    content: 'BOSTON — Enforcement and Removal Operations (ERO) Boston removed a 28-year-old unlawfully present Brazilian national on May 15. The man was convicted of a serious offense against a child in the Worcester Superior Court in December 2020 and sentenced to five to seven years in prison. He was also wanted by law enforcement authorities in Brazil for a homicide. The Brazilian national was transferred to ERO Boston custody on May 10 and removed from the United States via an ICE Air Operations flight. He was turned over to Brazilian law enforcement authorities upon his arrival in Brazil.',
   },
   {
     id: 'news-conversation-gardens',
