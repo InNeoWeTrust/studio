@@ -36,7 +36,7 @@ export default function UrVillagePage() {
     const [loading, setLoading] = useState(true);
     const [searchQuery, setSearchQuery] = useState('');
     const [selectedCategory, setSelectedCategory] = useState<ResourceCategory | 'all'>('all');
-    const [selectedResource, setSelectedResource] = useState<Resource | null>(null);
+    const [selectedResource, setSelectedResource] = useState<Alert | null>(null);
 
     useEffect(() => {
         const fetchResources = async () => {
@@ -48,7 +48,7 @@ export default function UrVillagePage() {
         fetchResources();
     }, []);
 
-    const handleResourceSelect = useCallback((resource: Resource) => {
+    const handleResourceSelect = useCallback((resource: Alert) => {
         setSelectedResource(prev => (prev?.id === resource.id ? null : resource));
       }, []);
 
@@ -129,7 +129,7 @@ export default function UrVillagePage() {
                 <div className="flex flex-col h-full border-r">
                     <div className="p-4 border-b">
                         <h2 className="font-bold text-lg">
-                            {filteredResources.length} Resources Found
+                            {resourceAlerts.length} Resources Found
                         </h2>
                     </div>
                      <ScrollArea className="flex-1">
@@ -139,12 +139,12 @@ export default function UrVillagePage() {
                             </div>
                         ) : (
                              <div className="p-4 space-y-4">
-                                {filteredResources.length > 0 ? (
-                                    filteredResources.map(res => (
+                                {resourceAlerts.length > 0 ? (
+                                    resourceAlerts.map(res => (
                                         <ResourceCard 
                                             key={res.id} 
-                                            resource={res} 
-                                            icon={categoryIcons[res.category]}
+                                            resource={allResources.find(r => r.id === res.id)!} 
+                                            icon={categoryIcons[res.category as ResourceCategory]}
                                             onSelect={() => handleResourceSelect(res)}
                                             isSelected={selectedResource?.id === res.id}
                                         />
@@ -163,13 +163,8 @@ export default function UrVillagePage() {
                 <div className="h-full bg-muted overflow-hidden">
                      <MapView 
                         alerts={resourceAlerts}
-                        selectedAlert={selectedResource ? resourceAlerts.find(a => a.id === selectedResource.id) || null : null}
-                        onMarkerClick={(alert) => {
-                            const resource = allResources.find(r => r.id === alert.id);
-                            if (resource) {
-                                handleResourceSelect(resource);
-                            }
-                        }}
+                        selectedAlert={selectedResource}
+                        onMarkerClick={handleResourceSelect}
                         showFilters={false}
                     />
                 </div>
