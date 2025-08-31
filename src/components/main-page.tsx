@@ -2,7 +2,7 @@
 "use client";
 
 import { useState, useCallback, useMemo } from "react";
-import { Settings, Newspaper, Video, Users, CloudSun, GraduationCap, Shield, Megaphone, MapPin, X, AlertTriangle, HeartHandshake } from 'lucide-react';
+import { Settings, Newspaper, Video, Users, CloudSun, GraduationCap, Shield, Megaphone, MapPin, X, AlertTriangle, HeartHandshake, BookOpen } from 'lucide-react';
 import {
   SidebarProvider,
   Sidebar,
@@ -119,6 +119,12 @@ export default function MainPage() {
                   <SidebarMenuButton href="/our-earth" tooltip="Our Earth">
                       <CloudSun />
                       <span>Our Earth</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                  <SidebarMenuButton href="/learn" tooltip="Learn">
+                      <BookOpen />
+                      <span>Learn</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
             </SidebarMenu>
