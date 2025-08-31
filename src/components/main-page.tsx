@@ -80,44 +80,44 @@ export default function MainPage() {
         <SidebarContent className="p-2 overflow-auto">
             <SidebarMenu>
                  <SidebarMenuItem>
-                  <SidebarMenuButton href="/detainee-finder" tooltip="Detainee Finder">
+                  <SidebarMenuButton href="/detainee-finder" tooltip="Detainee Finder" size="lg">
                       <Shield />
                       <span>Detainee Finder</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuButton href="/education" tooltip="Education Hub">
+                  <SidebarMenuButton href="/education" tooltip="Education Hub" size="lg">
                       <GraduationCap />
                       <span>Education Hub</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuButton href="/groups" tooltip="Community Groups">
+                  <SidebarMenuButton href="/groups" tooltip="Community Groups" size="lg">
                       <Users />
                       <span>Community Groups</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuButton href="/learn" tooltip="Learn A.I.">
+                  <SidebarMenuButton href="/learn" tooltip="Learn A.I." size="lg">
                       <BookOpen />
                       <span>Learn A.I.</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                  <SidebarMenuItem>
-                  <SidebarMenuButton href="/videos" tooltip="Live Videos">
+                  <SidebarMenuButton href="/videos" tooltip="Live Videos" size="lg">
                       <Video />
                       <span>Live Videos</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                  <SidebarMenuItem>
-                    <SidebarMenuButton href="/news" tooltip="News">
+                    <SidebarMenuButton href="/news" tooltip="News" size="lg">
                         <Newspaper />
                         <span>News</span>
                     </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                     <div className="flex items-center justify-between w-full">
-                        <SidebarMenuButton href="/our-earth" tooltip="Our Earth" className="flex-grow">
+                        <SidebarMenuButton href="/our-earth" tooltip="Our Earth" className="flex-grow" size="lg">
                             <CloudSun />
                             <span>Our Earth</span>
                         </SidebarMenuButton>
@@ -125,7 +125,7 @@ export default function MainPage() {
                     </div>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuButton href="/ur-village" tooltip="UR Village">
+                  <SidebarMenuButton href="/ur-village" tooltip="UR Village" size="lg">
                       <HeartHandshake />
                       <span>UR Village</span>
                   </SidebarMenuButton>
