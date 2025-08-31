@@ -62,7 +62,7 @@ export const MOCK_RESOURCES: Resource[] = [
         location: { lat: 34.0522, lng: -118.2437, address: 'Multiple Locations', city: 'Los Angeles', zip: '90012' },
         contact: { website: 'https://www.fns.usda.gov/wic' },
         eligibility: ['Low-income', 'Pregnant/Postpartum', 'Infant/Child < 5'],
-        ageGroup: ['child'],
+        ageGroup: ['child', 'adult'],
     },
     {
         id: 'res-nslp',
