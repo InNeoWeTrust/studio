@@ -134,6 +134,35 @@ export function DiverseCollegesList() {
                 </div>
                 <Separator />
                 <div>
+                    <h3 className="font-semibold text-lg">Spotlight on Hispanic-Serving Institutions (HSIs)</h3>
+                    <p className="text-sm text-muted-foreground mb-4">HSIs are colleges or universities where at least 25% of the undergraduate student population is Hispanic. These institutions often receive federal funding to support and expand opportunities for Hispanic students.</p>
+                    <ul className="list-none space-y-4">
+                        <li className="flex items-start gap-4">
+                            <Star className="size-5 text-amber-500 mt-1 shrink-0"/>
+                            <div>
+                                <h4 className="font-semibold">University of California, Irvine</h4>
+                                <p className="text-sm text-muted-foreground">A top-ranked public research university that is both an HSI and an Asian American and Native American Pacific Islander-Serving Institution (AANAPISI).</p>
+                            </div>
+                        </li>
+                        <li className="flex items-start gap-4">
+                             <Star className="size-5 text-amber-500 mt-1 shrink-0"/>
+                             <div>
+                                <h4 className="font-semibold">Florida International University</h4>
+                                <p className="text-sm text-muted-foreground">One of the largest universities in the U.S. and a leading research institution, with a majority-Hispanic student body.</p>
+                            </div>
+                        </li>
+                         <li className="flex items-start gap-4">
+                             <Star className="size-5 text-amber-500 mt-1 shrink-0"/>
+                             <div>
+                                <h4 className="font-semibold">The University of Texas at El Paso (UTEP)</h4>
+                                <p className="text-sm text-muted-foreground">Renowned for its focus on social mobility and providing access to higher education for students in the Paso del Norte region.</p>
+                            </div>
+                        </li>
+                    </ul>
+                    <p className="text-sm text-muted-foreground mt-4">Many excellent colleges, especially in states like California, Texas, and Florida, have earned the HSI designation. Searching for this status can help students find supportive and culturally rich academic environments.</p>
+                </div>
+                <Separator />
+                <div>
                     <h3 className="font-semibold text-lg">Niche - "Most Diverse Colleges in America" (Top 25)</h3>
                     <p className="text-sm text-muted-foreground mb-4">Niche's rankings are based on socio-economic, geographic, and ethnic diversity. <a href="https://www.niche.com/colleges/search/most-diverse-colleges/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Source <ExternalLink className="inline size-3 ml-1"/></a></p>
                     <ol className="list-decimal list-inside columns-1 md:columns-2 space-y-1">
