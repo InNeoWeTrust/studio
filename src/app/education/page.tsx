@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { MOCK_SCHOLARSHIPS, SCHOLARSHIP_CATEGORIES, type ScholarshipCategory } from "@/lib/education-data";
+import { SCHOLARSHIP_CATEGORIES, type ScholarshipCategory } from "@/lib/education-data";
 import type { Scholarship } from "@/lib/education-data";
 import { ScholarshipCard } from "@/components/scholarship-card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -31,6 +31,7 @@ export default function EducationPage() {
     const [selectedTags, setSelectedTags] = useState<Set<string>>(new Set());
     const [sortBy, setSortBy] = useState("deadline");
     const [allOpportunities, setAllOpportunities] = useState<Scholarship[]>([]);
+    const [allTags, setAllTags] = useState<string[]>([]);
     const [loading, setLoading] = useState(true);
     const { user } = useAuth();
 
@@ -39,9 +40,16 @@ export default function EducationPage() {
         const loadOpportunities = async () => {
             setLoading(true);
             try {
-                // In a real app, this is where you would fetch from your live data pipeline API.
-                // We are simulating that by using the mock data.
-                const allFetchedOpportunities = MOCK_SCHOLARSHIPS;
+                // Fetch opportunities from our new API endpoint
+                const response = await fetch('/api/opportunities');
+                if (!response.ok) {
+                    throw new Error('Failed to fetch opportunities');
+                }
+                const allFetchedOpportunities: Scholarship[] = await response.json();
+                
+                // Dynamically create the list of all available tags from the data
+                const uniqueTags = [...new Set(allFetchedOpportunities.flatMap(s => s.tags))];
+                setAllTags(uniqueTags);
 
                 // The AI flow is used to rank the opportunities based on the user's profile.
                 const userProfile = {
@@ -59,8 +67,8 @@ export default function EducationPage() {
 
             } catch (error) {
                 console.error("Error fetching opportunities:", error);
-                // Fallback to the unranked mock data if AI fails.
-                setAllOpportunities(MOCK_SCHOLARSHIPS); 
+                // Fallback to an empty list if API fails.
+                setAllOpportunities([]); 
             } finally {
                 setLoading(false);
             }
@@ -68,8 +76,6 @@ export default function EducationPage() {
         loadOpportunities();
     }, []);
 
-
-    const allTags = useMemo(() => [...new Set(MOCK_SCHOLARSHIPS.flatMap(s => s.tags))], []);
 
     const handleTagToggle = (tag: string) => {
         setSelectedTags(prev => {
