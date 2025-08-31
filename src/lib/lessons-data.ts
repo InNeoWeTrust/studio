@@ -1,5 +1,5 @@
 
-import { BrainCircuit, Bot, Code } from 'lucide-react';
+import { BrainCircuit, Bot, Code } from '@/components/icons';
 
 export type LessonTopic = {
     id: string;
