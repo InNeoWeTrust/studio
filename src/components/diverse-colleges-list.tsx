@@ -15,7 +15,8 @@ import {
     TableHeader,
     TableRow,
 } from "@/components/ui/table";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, Info } from "lucide-react";
+import { Alert, AlertDescription, AlertTitle } from "./ui/alert";
 
 
 const nicheTop25 = [
@@ -141,6 +142,14 @@ export function DiverseCollegesList() {
                     </ul>
                     <p className="text-sm text-muted-foreground mt-4">Because each source uses a different methodology, we recommend consulting several rankings to get a well-rounded view of a college's diversity.</p>
                  </div>
+                 <Separator />
+                 <Alert>
+                    <Info className="h-4 w-4" />
+                    <AlertTitle>For Detailed Demographics</AlertTitle>
+                    <AlertDescription>
+                        To find specific racial and ethnic percentage breakdowns, please consult the official college websites or use the <a href="https://nces.ed.gov/collegenavigator/" target="_blank" rel="noopener noreferrer" className="font-semibold text-primary hover:underline">U.S. Department of Education's College Navigator <ExternalLink className="inline size-3 ml-1"/></a>. This data is detailed and updated regularly by the institutions themselves.
+                    </AlertDescription>
+                </Alert>
             </CardContent>
         </Card>
     )
