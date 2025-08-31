@@ -14,7 +14,7 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Bookmark, ExternalLink, Calendar, Target, DollarSign } from "lucide-react";
+import { Bookmark, ExternalLink, Calendar, Target, DollarSign, MapPin } from "lucide-react";
 import { ShareButton } from "./share-button";
 import { addMonths, format } from "date-fns";
 
@@ -48,14 +48,18 @@ export const ScholarshipCard: FC<ScholarshipCardProps> = ({ item }) => {
         <CardDescription className="text-sm line-clamp-3 pt-1">{item.description}</CardDescription>
       </CardHeader>
       <CardContent className="py-0 flex-1">
-        <div className="flex items-center gap-4 text-sm font-semibold">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm font-semibold">
              <div className="flex items-center gap-1.5 text-primary">
                 <DollarSign className="size-4"/>
-                <span>{item.amount.toLocaleString('en-US', { style: 'currency', currency: 'USD' })}</span>
+                <span>{item.amount > 0 ? item.amount.toLocaleString('en-US', { style: 'currency', currency: 'USD' }) : 'Varies'}</span>
             </div>
             <div className="flex items-center gap-1.5 text-muted-foreground">
                 <Calendar className="size-4"/>
                 <span>{deadline || "Loading..."}</span>
+            </div>
+             <div className="flex items-center gap-1.5 text-muted-foreground">
+                <MapPin className="size-4"/>
+                <span>{item.location}</span>
             </div>
         </div>
         <div className="mt-4">

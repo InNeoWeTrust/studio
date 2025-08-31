@@ -20,6 +20,7 @@ export type Scholarship = {
     deadlineMonths: number;
     tags: string[];
     url: string;
+    location: string;
 };
 
 export const MOCK_SCHOLARSHIPS: Scholarship[] = [
@@ -33,6 +34,7 @@ export const MOCK_SCHOLARSHIPS: Scholarship[] = [
         deadlineMonths: 2,
         tags: ['Undergraduate', 'STEM', 'Latino', 'Black', 'First-Gen'],
         url: '#',
+        location: 'USA',
     },
     {
         id: 'scholarship-9',
@@ -44,6 +46,7 @@ export const MOCK_SCHOLARSHIPS: Scholarship[] = [
         deadlineMonths: 3,
         tags: ['Undergraduate', 'African American', 'All Majors'],
         url: '#',
+        location: 'USA',
     },
     {
         id: 'scholarship-10',
@@ -55,6 +58,7 @@ export const MOCK_SCHOLARSHIPS: Scholarship[] = [
         deadlineMonths: 4,
         tags: ['Graduate', 'Law', 'Civil Rights', 'Black'],
         url: '#',
+        location: 'USA',
     },
     {
         id: 'scholarship-2',
@@ -66,6 +70,7 @@ export const MOCK_SCHOLARSHIPS: Scholarship[] = [
         deadlineMonths: 1,
         tags: ['All Levels', 'Arts', 'Community Project'],
         url: '#',
+        location: 'USA',
     },
     {
         id: 'scholarship-11',
@@ -77,6 +82,7 @@ export const MOCK_SCHOLARSHIPS: Scholarship[] = [
         deadlineMonths: 2,
         tags: ['Undergraduate', 'STEM', 'Technology', 'African American'],
         url: '#',
+        location: 'USA',
     },
     {
         id: 'scholarship-3',
@@ -88,6 +94,7 @@ export const MOCK_SCHOLARSHIPS: Scholarship[] = [
         deadlineMonths: 3,
         tags: ['Graduate', 'Environmental Science', 'Policy', 'Advocacy'],
         url: '#',
+        location: 'USA',
     },
     {
         id: 'scholarship-4',
@@ -99,6 +106,7 @@ export const MOCK_SCHOLARSHIPS: Scholarship[] = [
         deadlineMonths: 4,
         tags: ['Undergraduate', 'First-Gen', 'Low-Income'],
         url: '#',
+        location: 'USA',
     },
     {
         id: 'scholarship-13',
@@ -110,6 +118,7 @@ export const MOCK_SCHOLARSHIPS: Scholarship[] = [
         deadlineMonths: 2,
         tags: ['Undergraduate', 'Graduate', 'Latino', 'Hispanic', 'All Majors'],
         url: '#',
+        location: 'USA',
     },
     {
         id: 'scholarship-5',
@@ -121,6 +130,7 @@ export const MOCK_SCHOLARSHIPS: Scholarship[] = [
         deadlineMonths: 0,
         tags: ['All Levels', 'Business', 'Workshop', 'Community'],
         url: '#',
+        location: 'USA',
     },
     {
         id: 'scholarship-14',
@@ -132,6 +142,7 @@ export const MOCK_SCHOLARSHIPS: Scholarship[] = [
         deadlineMonths: 3,
         tags: ['Undergraduate', 'Leadership', 'AAPI', 'Business', 'STEM'],
         url: '#',
+        location: 'USA',
     },
     {
         id: 'scholarship-6',
@@ -143,6 +154,7 @@ export const MOCK_SCHOLARSHIPS: Scholarship[] = [
         deadlineMonths: 2,
         tags: ['Graduate', 'Healthcare', 'Native American'],
         url: '#',
+        location: 'USA',
     },
     {
         id: 'scholarship-15',
@@ -154,6 +166,7 @@ export const MOCK_SCHOLARSHIPS: Scholarship[] = [
         deadlineMonths: 5,
         tags: ['Graduate', 'Healthcare', 'Public Health', 'Minority', 'Community'],
         url: '#',
+        location: 'USA',
     },
     {
         id: 'scholarship-12',
@@ -165,6 +178,7 @@ export const MOCK_SCHOLARSHIPS: Scholarship[] = [
         deadlineMonths: 5,
         tags: ['Undergraduate', 'Graduate', 'Native American', 'Tribal College'],
         url: '#',
+        location: 'USA',
     },
     {
         id: 'scholarship-7',
@@ -176,6 +190,7 @@ export const MOCK_SCHOLARSHIPS: Scholarship[] = [
         deadlineMonths: 3,
         tags: ['Graduate', 'STEM', 'Women', 'Leadership'],
         url: '#',
+        location: 'USA',
     },
     {
         id: 'scholarship-8',
@@ -187,6 +202,7 @@ export const MOCK_SCHOLARSHIPS: Scholarship[] = [
         deadlineMonths: 1,
         tags: ['All Levels', 'LGBTQ+', 'Leadership', 'Community'],
         url: '#',
+        location: 'USA',
     },
     {
         id: 'scholarship-16',
@@ -198,6 +214,7 @@ export const MOCK_SCHOLARSHIPS: Scholarship[] = [
         deadlineMonths: 2,
         tags: ['Undergraduate', 'Immigrant', 'DACA', 'Undocumented'],
         url: '#',
+        location: 'USA',
     },
     {
         id: 'scholarship-17',
@@ -209,6 +226,7 @@ export const MOCK_SCHOLARSHIPS: Scholarship[] = [
         deadlineMonths: 4,
         tags: ['Graduate', 'Immigrant', 'Refugee', 'New American'],
         url: '#',
+        location: 'USA',
     },
     {
         id: 'scholarship-18',
@@ -220,6 +238,7 @@ export const MOCK_SCHOLARSHIPS: Scholarship[] = [
         deadlineMonths: 3,
         tags: ['All Levels', 'Disability', 'Advocacy', 'Civil Rights'],
         url: '#',
+        location: 'USA',
     },
     {
         id: 'scholarship-19',
@@ -231,6 +250,7 @@ export const MOCK_SCHOLARSHIPS: Scholarship[] = [
         deadlineMonths: 1,
         tags: ['Undergraduate', 'Graduate', 'LGBTQ+'],
         url: '#',
+        location: 'USA',
     },
     {
         id: 'scholarship-20',
@@ -242,5 +262,6 @@ export const MOCK_SCHOLARSHIPS: Scholarship[] = [
         deadlineMonths: 4,
         tags: ['Undergraduate', 'Low-Income', 'Adversity'],
         url: '#',
+        location: 'USA',
     },
 ];
