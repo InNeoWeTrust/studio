@@ -1,0 +1,142 @@
+
+import {
+    Card,
+    CardContent,
+    CardDescription,
+    CardHeader,
+    CardTitle,
+  } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
+import {
+    Table,
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+    TableRow,
+} from "@/components/ui/table";
+import { ExternalLink } from "lucide-react";
+
+
+const nicheTop25 = [
+    { rank: 1, name: "Andrews University (MI)" },
+    { rank: 2, name: "Pomona College (CA)" },
+    { rank: 3, name: "New York University (NY)" },
+    { rank: 4, name: "Vanderbilt University (TN)" },
+    { rank: 5, name: "Columbia University (NY)" },
+    { rank: 6, name: "Swarthmore College (PA)" },
+    { rank: 7, name: "Menlo College (CA)" },
+    { rank: 8, name: "Yale University (CT)" },
+    { rank: 9, name: "Stanford University (CA)" },
+    { rank: 10, name: "Johns Hopkins University (MD)" },
+    { rank: 11, name: "University of Chicago (IL)" },
+    { rank: 12, name: "Amherst College (MA)" },
+    { rank: 13, name: "Emory University (GA)" },
+    { rank: 14, name: "Boston University (MA)" },
+    { rank: 15, name: "Rice University (TX)" },
+    { rank: 16, name: "University of Southern California (CA)" },
+    { rank: 17, name: "Brown University (RI)" },
+    { rank: 18, name: "Roosevelt University (IL)" },
+    { rank: 19, name: "Massachusetts Institute of Technology (MA)" },
+    { rank: 20, name: "Life University (GA)" },
+    { rank: 21, name: "University of Massachusetts Boston (MA)" },
+    { rank: 22, name: "Harvey Mudd College (CA)" },
+    { rank: 23, name: "University of San Francisco (CA)" },
+    { rank: 24, name: "University of Washington (WA)" },
+    { rank: 25, name: "Harvard University (MA)" },
+];
+
+const consolidatedList = [
+    { institution: "Pomona College", sources: "Niche, Prepscholar, GlobalTree" },
+    { institution: "Amherst College", sources: "Niche, Prepscholar, GlobalTree" },
+    { institution: "MIT", sources: "Niche, Prepscholar, GlobalTree" },
+    { institution: "Stanford University", sources: "Niche, Prepscholar, GlobalTree" },
+    { institution: "Yale University", sources: "Niche, Prepscholar, GlobalTree" },
+    { institution: "Brown University", sources: "Niche, Prepscholar, GlobalTree" },
+    { institution: "Swarthmore College", sources: "Niche, Prepscholar, GlobalTree" },
+    { institution: "Harvard University", sources: "Niche, GlobalTree" },
+    { institution: "Hawaii Pacific University", sources: "HHI ranking, Prepscholar" },
+    { institution: "University of Southern California", sources: "Niche" },
+    { institution: "Emory University", sources: "Niche" },
+    { institution: "Vanderbilt University", sources: "Niche" },
+    { institution: "Columbia University", sources: "Niche" },
+    { institution: "NYU", sources: "Niche" },
+    { institution: "Johns Hopkins University", sources: "Niche" },
+    { institution: "Rice University", sources: "Niche" },
+    { institution: "Boston University", sources: "Niche" },
+    { institution: "University of Chicago", sources: "Niche" },
+    { institution: "Andrews University", sources: "Niche" },
+    { institution: "Menlo College", sources: "Niche" },
+    { institution: "Roosevelt University", sources: "Niche" },
+    { institution: "Life University", sources: "Niche" },
+    { institution: "UMass Boston", sources: "Niche" },
+    { institution: "Highline College", sources: "HHI ranking" },
+    { institution: "New York Institute of Technology", sources: "HHI ranking" },
+    { institution: "CUNY – Lehman College", sources: "GlobalTree" },
+    { institution: "CUNY – Hunter College", sources: "GlobalTree" },
+    { institution: "Wellesley College", sources: "GlobalTree" },
+    { institution: "University of Hawaiʻi at Hilo", sources: "GlobalTree" },
+    { institution: "San Francisco State University", sources: "GlobalTree" },
+    { institution: "Rutgers–Newark", sources: "GlobalTree" },
+    { institution: "Cal State East Bay", sources: "GlobalTree" },
+    { institution: "University of Central Florida", sources: "GlobalTree" },
+    { institution: "University of South Florida", sources: "GlobalTree" },
+    { institution: "Florida State University", sources: "GlobalTree" },
+    { institution: "George Mason University", sources: "GlobalTree" },
+];
+
+
+export function DiverseCollegesList() {
+    return (
+        <Card>
+            <CardHeader>
+                <CardTitle>Researching Diverse Colleges & Universities</CardTitle>
+                <CardDescription>
+                    Here is a list of colleges and universities recognized for their diversity, aggregated from multiple sources. A comprehensive ranking of 100 institutions is not available from a single public source, but these lists provide excellent starting points for your research.
+                </CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-6">
+                <div>
+                    <h3 className="font-semibold text-lg">Niche - "Most Diverse Colleges in America" (Top 25)</h3>
+                    <p className="text-sm text-muted-foreground mb-4">Niche's rankings are based on socio-economic, geographic, and ethnic diversity. <a href="https://www.niche.com/colleges/search/most-diverse-colleges/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Source <ExternalLink className="inline size-3 ml-1"/></a></p>
+                    <ol className="list-decimal list-inside columns-1 md:columns-2 space-y-1">
+                        {nicheTop25.map(college => <li key={college.rank}>{college.name}</li>)}
+                    </ol>
+                </div>
+                <Separator />
+                <div>
+                    <h3 className="font-semibold text-lg">Summary: Schools Appearing Across Multiple Lists</h3>
+                     <p className="text-sm text-muted-foreground mb-4">This list consolidates institutions that appear across at least two of the researched rankings (Niche, Universities.com HHI, Prepscholar, GlobalTree).</p>
+                    <Table>
+                        <TableHeader>
+                            <TableRow>
+                                <TableHead>Institution</TableHead>
+                                <TableHead>Sources Appearing In</TableHead>
+                            </TableRow>
+                        </TableHeader>
+                        <TableBody>
+                            {consolidatedList.map(item => (
+                                <TableRow key={item.institution}>
+                                    <TableCell className="font-medium">{item.institution}</TableCell>
+                                    <TableCell>{item.sources}</TableCell>
+                                </TableRow>
+                            ))}
+                        </TableBody>
+                    </Table>
+                </div>
+                 <Separator />
+                 <div>
+                    <h3 className="font-semibold text-lg">Additional Noteworthy Institutions</h3>
+                    <ul className="list-disc list-inside space-y-2 mt-2">
+                        <li>
+                            <strong>Universities.com (HHI Diversity Ranking)</strong>: This method uses the Herfindahl–Hirschman Index (HHI) to measure demographic balance. Top institutions by this metric include <span className="font-medium">Hawaii Pacific University, Highline College,</span> and <span className="font-medium">New York Institute of Technology</span>.
+                        </li>
+                         <li>
+                            <strong>Prepscholar & GlobalTree</strong>: These lists also highlight institutions like <span className="font-medium">Soka University of America (CA), California College of the Arts (CA), CUNY Lehman College, Rutgers University–Newark,</span> and the <span className="font-medium">University of Hawaiʻi at Hilo</span>, among others.
+                        </li>
+                    </ul>
+                 </div>
+            </CardContent>
+        </Card>
+    )
+}

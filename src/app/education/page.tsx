@@ -24,6 +24,7 @@ import { addMonths } from "date-fns";
 import { findOpportunities } from "@/ai/flows/find-opportunities-flow";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useAuth } from "@/hooks/use-auth";
+import { DiverseCollegesList } from "@/components/diverse-colleges-list";
 
 const LOCAL_STORAGE_KEY_PROFILE = "voz-user-profile";
 
@@ -152,19 +153,24 @@ export default function EducationPage() {
                 </div>
             )
         }
+        
         const scholarships = filteredAndSortedScholarships(category);
-        if (scholarships.length === 0) {
-             return (
-                <div className="text-center text-muted-foreground py-16 col-span-full">
-                    <p>No opportunities found for this category or matching your filters.</p>
-                </div>
-            )
-        }
+        
         return (
-             <div className="p-4 md:p-8 grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-                {scholarships.map((item) => (
-                    <ScholarshipCard key={item.id} item={item} />
-                ))}
+            <div className="space-y-8 p-4 md:p-8">
+                {category === 'Higher EDU' && <DiverseCollegesList />}
+                
+                {scholarships.length > 0 ? (
+                    <div className="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+                        {scholarships.map((item) => (
+                            <ScholarshipCard key={item.id} item={item} />
+                        ))}
+                    </div>
+                ) : (
+                    <div className="text-center text-muted-foreground py-16 col-span-full">
+                        <p>No opportunities found for this category or matching your filters.</p>
+                    </div>
+                )}
             </div>
         )
     }
