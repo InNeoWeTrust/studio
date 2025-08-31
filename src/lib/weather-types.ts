@@ -19,9 +19,9 @@ export interface NWSAlertProperties {
     references: any[];
     sent: string; // ISO 8601
     effective: string; // ISO 8601
-    onset: string; // ISO 8601
+    onset: string | null; // ISO 8601
     expires: string; // ISO 8601
-    ends: string; // ISO 8601
+    ends: string | null; // ISO 8601
     status: "Actual" | "Exercise" | "System" | "Test" | "Draft";
     messageType: "Alert" | "Update" | "Cancel";
     category: "Met" | "Geo" | "Safety" | "Security" | "Rescue" | "Fire" | "Health" | "Env" | "Transport" | "Infra" | "CBRNE" | "Other";

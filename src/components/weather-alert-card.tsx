@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ShareButton } from "./share-button";
-import { AlertTriangle, Info, Wind } from "lucide-react";
+import { AlertTriangle, Info, Wind, Waves } from "lucide-react";
 import { format } from "date-fns";
 import type { NWSAlertProperties } from "@/lib/weather-types";
 
@@ -20,27 +20,29 @@ interface WeatherAlertCardProps {
   alert: NWSAlertProperties;
 }
 
-const severityStyles = {
-    "Severe": "border-red-500/50 bg-red-500/10 text-red-700 dark:text-red-300",
+const severityStyles: Record<string, string> = {
+    "Extreme": "border-red-500/50 bg-red-500/10 text-red-700 dark:text-red-300",
+    "Severe": "border-orange-500/50 bg-orange-500/10 text-orange-700 dark:text-orange-300",
     "Moderate": "border-yellow-500/50 bg-yellow-500/10 text-yellow-700 dark:text-yellow-300",
     "Minor": "border-blue-500/50 bg-blue-500/10 text-blue-700 dark:text-blue-300",
     "Unknown": "border-muted-foreground/50 bg-muted/50",
 };
 
-const severityIcons = {
-    "Severe": <AlertTriangle className="size-5 text-red-500" />,
-    "Moderate": <Wind className="size-5 text-yellow-500" />,
+const severityIcons: Record<string, React.ReactNode> = {
+    "Extreme": <AlertTriangle className="size-5 text-red-500" />,
+    "Severe": <Wind className="size-5 text-orange-500" />,
+    "Moderate": <Waves className="size-5 text-yellow-500" />,
     "Minor": <Info className="size-5 text-blue-500" />,
     "Unknown": <Info className="size-5" />,
-}
+};
 
 
 export const WeatherAlertCard: FC<WeatherAlertCardProps> = ({ alert }) => {
   const severity = alert.severity || "Unknown";
-  const cardClass = severityStyles[severity as keyof typeof severityStyles] || severityStyles.Unknown;
-  const severityIcon = severityIcons[severity as keyof typeof severityIcons] || severityIcons.Unknown;
+  const cardClass = severityStyles[severity] || severityStyles.Unknown;
+  const severityIcon = severityIcons[severity] || severityIcons.Unknown;
   
-  const shareUrl = alert.id; // NWS provides a permalink URL
+  const shareUrl = alert['@id']; // NWS provides a permalink URL
   const shareText = `Weather Alert: ${alert.event} for ${alert.areaDesc}. #VozAlerts`;
 
   return (
@@ -56,7 +58,7 @@ export const WeatherAlertCard: FC<WeatherAlertCardProps> = ({ alert }) => {
               </CardDescription>
             </div>
           </div>
-           <Badge variant={severity === "Severe" ? "destructive" : "secondary"}>
+           <Badge variant={severity === "Extreme" || severity === "Severe" ? "destructive" : "secondary"}>
                 {alert.severity}
             </Badge>
         </div>
@@ -72,8 +74,8 @@ export const WeatherAlertCard: FC<WeatherAlertCardProps> = ({ alert }) => {
       </CardContent>
       <CardFooter className="flex justify-between items-center bg-transparent py-3 px-6">
         <div className="text-xs text-muted-foreground font-semibold">
-           <p>Effective: {format(new Date(alert.effective), "PPp")}</p>
-           <p>Expires: {format(new Date(alert.expires), "PPp")}</p>
+           {alert.effective && <p>Effective: {format(new Date(alert.effective), "PPp")}</p>}
+           {alert.expires && <p>Expires: {format(new Date(alert.expires), "PPp")}</p>}
         </div>
         <ShareButton
             title={alert.headline || alert.event}

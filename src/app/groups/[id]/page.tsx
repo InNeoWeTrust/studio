@@ -35,6 +35,7 @@ import {
   DropdownMenuTrigger
 } from "@/components/ui/dropdown-menu";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { addMonths } from 'date-fns';
 
 
 export default function GroupDetailPage({ params }: { params: { id: string } }) {
@@ -68,7 +69,8 @@ export default function GroupDetailPage({ params }: { params: { id: string } }) 
     const fetchWeatherAlerts = async () => {
         setLoadingWeather(true);
         try {
-            const response = await fetch('https://api.weather.gov/alerts/active?limit=5'); 
+            // We'll fetch alerts for a specific area, e.g., California, for demonstration
+            const response = await fetch('https://api.weather.gov/alerts/active?area=CA&limit=5'); 
             if (!response.ok) {
                 throw new Error(`Failed to fetch alerts`);
             }
@@ -87,6 +89,10 @@ export default function GroupDetailPage({ params }: { params: { id: string } }) 
   }, [groupId]);
 
   const allEducationTags = useMemo(() => [...new Set(MOCK_SCHOLARSHIPS.flatMap(s => s.tags))], []);
+
+  const getDeadline = (item: Scholarship) => {
+        return addMonths(new Date(), item.deadlineMonths).getTime();
+  }
 
   const handleTagToggle = (tag: string) => {
     setSelectedTags(prev => {
@@ -125,7 +131,7 @@ export default function GroupDetailPage({ params }: { params: { id: string } }) 
             return b.amount - a.amount;
         }
         // Default to deadline
-        return new Date(a.deadline).getTime() - new Date(b.deadline).getTime();
+        return getDeadline(a) - getDeadline(b);
     });
 
     return scholarships;
@@ -294,6 +300,7 @@ export default function GroupDetailPage({ params }: { params: { id: string } }) 
                                                 <SelectContent>
                                                     <SelectItem value="deadline">Sort by Deadline</SelectItem>
                                                     <SelectItem value="amount">Sort by Amount</SelectItem>
+                                                    <SelectItem value="location">Sort by Location</SelectItem>
                                                 </SelectContent>
                                             </Select>
                                         </div>
@@ -317,7 +324,11 @@ export default function GroupDetailPage({ params }: { params: { id: string } }) 
                                      {!loadingWeather && weatherAlerts.map(alert => (
                                         <WeatherAlertCard key={alert.id} alert={alert.properties} />
                                      ))}
-                                     {!loadingWeather && weatherAlerts.length === 0 && <p>No active weather alerts.</p>}
+                                     {!loadingWeather && weatherAlerts.length === 0 && (
+                                         <div className="text-center py-16 text-muted-foreground">
+                                            <p>No active weather alerts for this area.</p>
+                                        </div>
+                                     )}
                                 </div>
                             </TabsContent>
                         </Tabs>
