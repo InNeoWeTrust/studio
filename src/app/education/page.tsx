@@ -170,14 +170,9 @@ export default function EducationPage() {
     }
 
     return (
-        <div className="flex flex-col h-screen bg-background">
+        <div className="flex flex-col h-full bg-background">
              <header className="flex items-center justify-between p-4 border-b shrink-0 gap-4">
                 <div className="flex items-center gap-4">
-                    <Button variant="ghost" size="icon" asChild>
-                        <Link href="/">
-                            <ArrowLeft />
-                        </Link>
-                    </Button>
                     <div className="flex items-center gap-3">
                         <GraduationCap className="size-8 text-primary" />
                         <div>

@@ -2,8 +2,7 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import { useRouter } from "next/navigation";
-import { Settings, Newspaper, Video, Users, CloudSun, GraduationCap, Shield, Megaphone, MapPin, X } from 'lucide-react';
+import { Settings, Newspaper, Video, Users, CloudSun, GraduationCap, Shield, Megaphone, MapPin, X, AlertTriangle } from 'lucide-react';
 import {
   SidebarProvider,
   Sidebar,
@@ -28,13 +27,17 @@ import { Logo } from "@/components/icons";
 import { AlertCard } from "@/components/alert-card";
 import { WeatherDisplay } from "./weather-display";
 import Link from 'next/link';
+import NewsPage from "@/app/news/page";
+import EducationPage from "@/app/education/page";
+import ReportIncidentView from "./report-incident-view";
 
+type DashboardView = "map" | "news" | "education" | "reports" | "groups" | "videos" | "finder";
 
 export default function MainPage() {
   const { toast } = useToast();
   const [selectedAlert, setSelectedAlert] = useState<Alert | null>(null);
+  const [activeView, setActiveView] = useState<DashboardView>("map");
   const { user, loading } = useAuth();
-  const router = useRouter();
 
   const handleAlertSelect = useCallback((alert: Alert) => {
     setSelectedAlert((prev) => (prev?.id === alert.id ? null : alert));
@@ -42,6 +45,21 @@ export default function MainPage() {
 
   const handleCloseCard = () => {
     setSelectedAlert(null);
+  }
+
+  const renderActiveView = () => {
+    switch (activeView) {
+      case "map":
+        return <MapView alerts={MOCK_ALERTS} selectedAlert={selectedAlert} onMarkerClick={handleAlertSelect} />;
+      case "news":
+        return <NewsPage />;
+      case "education":
+        return <EducationPage />;
+      case "reports":
+        return <ReportIncidentView />;
+      default:
+        return <MapView alerts={MOCK_ALERTS} selectedAlert={selectedAlert} onMarkerClick={handleAlertSelect} />;
+    }
   }
 
   if (loading) {
@@ -54,7 +72,7 @@ export default function MainPage() {
 
   return (
     <SidebarProvider>
-    <div className="flex h-screen">
+    <div className="flex h-screen bg-background">
       <Sidebar>
         <div className="flex items-center justify-between p-2">
           <div className="group-data-[collapsible=icon]:hidden">
@@ -68,10 +86,16 @@ export default function MainPage() {
         <SidebarContent className="p-2 flex flex-col gap-2">
             <SidebarMenu>
                 <SidebarMenuItem>
-                  <SidebarMenuButton href="/videos" tooltip="Live Videos">
-                      <Video />
-                      <span>Live Videos</span>
-                  </SidebarMenuButton>
+                    <SidebarMenuButton onClick={() => setActiveView("map")} isActive={activeView === "map"} tooltip="Map View">
+                        <MapPin />
+                        <span>Map View</span>
+                    </SidebarMenuButton>
+                </SidebarMenuItem>
+                <SidebarMenuItem>
+                    <SidebarMenuButton href="/videos" tooltip="Live Videos">
+                        <Video />
+                        <span>Live Videos</span>
+                    </SidebarMenuButton>
                 </SidebarMenuItem>
                  <SidebarMenuItem>
                     <SidebarMenuButton href="/groups" tooltip="Community Groups">
@@ -85,14 +109,20 @@ export default function MainPage() {
                       <span>Detainee Finder</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
+                 <SidebarMenuItem>
+                  <SidebarMenuButton onClick={() => setActiveView("reports")} isActive={activeView === "reports"} tooltip="Report Incident">
+                      <AlertTriangle />
+                      <span>Report Incident</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuButton href="/news" tooltip="News">
+                  <SidebarMenuButton onClick={() => setActiveView("news")} isActive={activeView === "news"} tooltip="News">
                       <Newspaper />
                       <span>News</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                  <SidebarMenuItem>
-                  <SidebarMenuButton href="/education" tooltip="Education Hub">
+                  <SidebarMenuButton onClick={() => setActiveView("education")} isActive={activeView === "education"} tooltip="Education Hub">
                       <GraduationCap />
                       <span>Education</span>
                   </SidebarMenuButton>
@@ -109,14 +139,6 @@ export default function MainPage() {
                     </SidebarMenuButton>
                 </SidebarMenuItem>
             </SidebarMenu>
-            <div className="px-2 font-medium text-sm text-sidebar-foreground/70">Alerts</div>
-            <ScrollArea className="flex-1">
-                <div className="space-y-1 p-2">
-                {MOCK_ALERTS.map((alert) => (
-                    <AlertCard key={alert.id} alert={alert} onSelect={handleAlertSelect} isSelected={selectedAlert?.id === alert.id} />
-                ))}
-                </div>
-            </ScrollArea>
         </SidebarContent>
         <SidebarSeparator />
         <SidebarFooter className="p-2 flex flex-col gap-2">
@@ -139,10 +161,10 @@ export default function MainPage() {
             </div>
         </SidebarFooter>
       </Sidebar>
-      <main className="flex-1 relative hidden md:block overflow-hidden">
-        <MapView alerts={MOCK_ALERTS} selectedAlert={selectedAlert} onMarkerClick={handleAlertSelect} />
+      <main className="flex-1 relative overflow-hidden">
+        {renderActiveView()}
         
-        {selectedAlert && (
+        {selectedAlert && activeView === 'map' && (
             <Card className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 w-full max-w-md shadow-2xl">
                 <CardHeader>
                     <CardTitle className="flex items-start justify-between">
