@@ -3,7 +3,7 @@
 
 import { useState, useMemo } from "react";
 import Link from 'next/link';
-import { ArrowLeft, Map, List, SlidersHorizontal, Eye } from "lucide-react";
+import { ArrowLeft, Map, List, SlidersHorizontal, Eye, AlertTriangle } from "lucide-react";
 import { AppHeader } from "@/components/app-header";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -29,7 +29,9 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { ALERT_CATEGORIES, type AlertCategory } from "@/lib/data";
-import type { Alert } from "@/lib/types";
+import type { Alert as AlertType } from "@/lib/types";
+import { Alert, AlertTitle, AlertDescription } from "@/components/ui/alert";
+
 
 export default function VideosPage() {
     const [selectedVideo, setSelectedVideo] = useState<LiveVideo | null>(null);
@@ -64,7 +66,7 @@ export default function VideosPage() {
         return videos;
     }, [selectedCategories, sortBy]);
 
-    const videoAlerts: Alert[] = useMemo(() => {
+    const videoAlerts: AlertType[] = useMemo(() => {
         return filteredVideos.map(video => ({
             id: video.id,
             type: video.streamer.trustScore && video.streamer.trustScore > 80 ? 'official' : 'community',
@@ -119,6 +121,16 @@ export default function VideosPage() {
                     </Select>
                  </div>
             </header>
+
+            <div className="p-4 border-b border-destructive/50">
+                 <Alert variant="destructive" className="bg-destructive/10">
+                    <AlertTriangle className="h-4 w-4" />
+                    <AlertTitle className="font-bold">Viewer Discretion Advised</AlertTitle>
+                    <AlertDescription>
+                        This page contains live video streams. Some footage may include sensitive content intended only for mature audiences (18+). Viewer discretion is strongly advised before proceeding.
+                    </AlertDescription>
+                </Alert>
+            </div>
 
             <main className="flex-1 overflow-y-auto">
                  <Tabs defaultValue="feed" className="h-full flex flex-col">
