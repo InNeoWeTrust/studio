@@ -92,9 +92,9 @@ export default function MainPage() {
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuButton href="/education" tooltip="Education Hub">
+                  <SidebarMenuButton href="/education" tooltip="Higher EDU">
                       <GraduationCap />
-                      <span>Education Hub</span>
+                      <span>Higher EDU</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                  <SidebarMenuItem>
