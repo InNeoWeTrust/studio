@@ -14,6 +14,8 @@ import { ALERT_CATEGORIES, type AlertCategory } from "@/lib/data";
 import { Button } from "./ui/button";
 import { Checkbox } from "./ui/checkbox";
 import { Label } from "./ui/label";
+import { ChevronDown, ChevronUp } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 const MAP_ID = "c1e13635b71fe112";
 const PLACEHOLDER_API_KEY = "YOUR_API_KEY_HERE";
@@ -30,6 +32,7 @@ const MapView: FC<MapViewProps> = ({ alerts, selectedAlert, onMarkerClick }) => 
   const [selectedCategories, setSelectedCategories] = useState<Set<AlertCategory>>(
     new Set(ALERT_CATEGORIES)
   );
+  const [isFilterVisible, setIsFilterVisible] = useState(true);
 
   const handleCategoryChange = (
     category: AlertCategory,
@@ -77,24 +80,31 @@ const MapView: FC<MapViewProps> = ({ alerts, selectedAlert, onMarkerClick }) => 
         className="h-full w-full border-none"
       >
         <MapContent alerts={filteredAlerts} selectedAlert={selectedAlert} onMarkerClick={onMarkerClick} />
-         <div className="absolute top-4 left-4 bg-background p-4 rounded-lg shadow-lg max-w-xs w-full max-h-[calc(100vh-4rem)] overflow-y-auto">
-            <h3 className="font-bold mb-4">Filter Alerts</h3>
-            <div className="space-y-2">
-                {ALERT_CATEGORIES.map((category) => (
-                    <div key={category} className="flex items-center space-x-2">
-                    <Checkbox
-                        id={category}
-                        checked={selectedCategories.has(category)}
-                        onCheckedChange={(checked) =>
-                        handleCategoryChange(category, !!checked)
-                        }
-                    />
-                    <Label htmlFor={category} className="font-normal text-sm">
-                        {category}
-                    </Label>
-                    </div>
-                ))}
+         <div className="absolute top-4 left-4 bg-background p-4 rounded-lg shadow-lg max-w-xs w-full">
+            <div className="flex justify-between items-center mb-4">
+                <h3 className="font-bold">Filter Alerts</h3>
+                <Button variant="ghost" size="icon" onClick={() => setIsFilterVisible(!isFilterVisible)} className="h-6 w-6">
+                    {isFilterVisible ? <ChevronUp /> : <ChevronDown />}
+                </Button>
             </div>
+            {isFilterVisible && (
+                <div className="space-y-2 max-h-[calc(100vh-12rem)] overflow-y-auto">
+                    {ALERT_CATEGORIES.map((category) => (
+                        <div key={category} className="flex items-center space-x-2">
+                        <Checkbox
+                            id={category}
+                            checked={selectedCategories.has(category)}
+                            onCheckedChange={(checked) =>
+                            handleCategoryChange(category, !!checked)
+                            }
+                        />
+                        <Label htmlFor={category} className="font-normal text-sm">
+                            {category}
+                        </Label>
+                        </div>
+                    ))}
+                </div>
+            )}
         </div>
         <div className="absolute bottom-4 right-4 bg-background p-3 rounded-lg shadow-lg">
             <h4 className="font-bold text-sm mb-2">Legend</h4>
