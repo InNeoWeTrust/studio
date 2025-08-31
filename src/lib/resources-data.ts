@@ -8,6 +8,7 @@ export const RESOURCE_CATEGORIES = [
     'Education',
     'Financial Aid',
     'Legal',
+    'Disaster Relief',
 ] as const;
 
 export type ResourceCategory = (typeof RESOURCE_CATEGORIES)[number];
@@ -262,6 +263,47 @@ export const MOCK_RESOURCES: Resource[] = [
         location: { lat: 34.0435, lng: -118.2520, address: '1102 S. Grand Ave.', city: 'Los Angeles', zip: '90015' },
         contact: { phone: '(800) 399-4529', website: 'https://lafla.org/' },
         eligibility: ['Low-income', 'LA County Resident'],
+        ageGroup: ['all'],
+    },
+    // Disaster Relief
+    {
+        id: 'res-disaster-fema',
+        name: 'DisasterAssistance.gov',
+        category: 'Disaster Relief',
+        description: 'The official federal government website to find and apply for disaster assistance from federal agencies.',
+        location: { lat: 38.8951, lng: -77.0364, address: 'Nationwide', city: 'USA', zip: '' },
+        contact: { website: 'https://www.disasterassistance.gov/' },
+        eligibility: ['Affected by federal disaster declaration'],
+        ageGroup: ['all'],
+    },
+    {
+        id: 'res-disaster-ca-cdss',
+        name: 'CA Dept. of Social Services Disaster Help',
+        category: 'Disaster Relief',
+        description: 'Provides information and resources for Californians affected by disasters, including food, housing, and financial assistance.',
+        location: { lat: 38.5816, lng: -121.4944, address: 'Statewide', city: 'California', zip: '' },
+        contact: { website: 'https://www.cdss.ca.gov/disaster-help-center' },
+        eligibility: ['California resident', 'Disaster-affected'],
+        ageGroup: ['all'],
+    },
+    {
+        id: 'res-disaster-la-county',
+        name: 'LA County Disaster Recovery',
+        category: 'Disaster Relief',
+        description: 'Official resource hub for Los Angeles County residents to find help and information during and after a disaster.',
+        location: { lat: 34.0522, lng: -118.2437, address: 'County-wide', city: 'Los Angeles', zip: '90012' },
+        contact: { website: 'https://recovery.lacounty.gov/resources/' },
+        eligibility: ['LA County resident'],
+        ageGroup: ['all'],
+    },
+    {
+        id: 'res-disaster-cafire-save',
+        name: 'CA Fire Foundation - SAVE Program',
+        category: 'Disaster Relief',
+        description: 'Supplying Aid to Victims of Emergency (SAVE) program provides frontline firefighters with gift cards to distribute to eligible victims of fire and other natural disasters.',
+        location: { lat: 38.5816, lng: -121.4944, address: 'Statewide', city: 'California', zip: '' },
+        contact: { website: 'https://www.cafirefoundation.org/what-we-do/for-communities/save' },
+        eligibility: ['Victim of fire/natural disaster', 'Referred by firefighter'],
         ageGroup: ['all'],
     }
 ];

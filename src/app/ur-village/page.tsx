@@ -3,7 +3,7 @@
 
 import { useState, useMemo, useEffect, useCallback } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Search, SlidersHorizontal, List, Map, HeartHandshake, Home, Utensils, Stethoscope, Lightbulb, Baby, BookOpen, Banknote, Scale } from 'lucide-react';
+import { ArrowLeft, Search, SlidersHorizontal, List, Map, HeartHandshake, Home, Utensils, Stethoscope, Lightbulb, Baby, BookOpen, Banknote, Scale, LifeBuoy } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -27,6 +27,7 @@ const categoryIcons: Record<ResourceCategory, React.ReactNode> = {
     'Education': <BookOpen className="size-5" />,
     'Financial Aid': <Banknote className="size-5" />,
     'Legal': <Scale className="size-5" />,
+    'Disaster Relief': <LifeBuoy className="size-5" />,
 };
 
 
@@ -176,4 +177,3 @@ export default function UrVillagePage() {
         </div>
     );
 }
-
