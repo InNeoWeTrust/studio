@@ -41,6 +41,24 @@ export interface Group {
     }[];
 }
 
+// Define the official Voz group as a constant
+export const VOZ_OFFICIAL_GROUP: Group = {
+    id: "voz_official",
+    name: "Voz Official Community",
+    category: "Official",
+    description: "The official Voz community group where members receive updates, safety alerts, feature announcements, and opportunities to connect directly with the Voz team.",
+    location: { city: "Global" },
+    privacy: "public",
+    imageUrl: "https://picsum.photos/seed/voz/600/400",
+    createdBy: "voz_admin_001",
+    createdAt: new Date() as any, // Safe for client-side as it's not displayed directly
+    members: ['voz_admin_001'],
+    admins: ["voz_admin_001"],
+    trustBadges: ["verified"],
+    chatEnabled: true,
+};
+
+
 /**
  * Fetches all groups from the 'groups' collection.
  * @returns An array of group objects.
@@ -52,10 +70,13 @@ export async function getAllGroups(): Promise<Group[]> {
     
     try {
         const querySnapshot = await getDocs(q);
-        return querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Group));
+        const groups = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() } as Group));
+        // Prepend the official group to the list
+        return [VOZ_OFFICIAL_GROUP, ...groups.filter(g => g.id !== VOZ_OFFICIAL_GROUP.id)];
     } catch (error) {
         console.error("Error fetching groups: ", error);
-        return [];
+        // Fallback to only the official group on error
+        return [VOZ_OFFICIAL_GROUP];
     }
 }
 
@@ -65,6 +86,11 @@ export async function getAllGroups(): Promise<Group[]> {
  * @returns The group object or null if not found.
  */
 export async function getGroupById(groupId: string): Promise<Group | null> {
+    // Handle the official group as a special case
+    if (groupId === VOZ_OFFICIAL_GROUP.id) {
+        return VOZ_OFFICIAL_GROUP;
+    }
+
     const db = getFirestore();
     const groupRef = doc(db, "groups", groupId);
     
@@ -126,5 +152,3 @@ export async function joinGroup(userId: string, groupId: string): Promise<boolea
         return false;
     }
 }
-
-    

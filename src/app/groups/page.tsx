@@ -12,23 +12,7 @@ import { getAllGroups, type Group } from "@/lib/groups-service";
 import { GROUP_CATEGORIES } from "@/lib/groups-data";
 import { GroupCard } from "@/components/group-card";
 import { Skeleton } from "@/components/ui/skeleton";
-
-// Define the official Voz group
-const vozOfficialGroup: Group = {
-    id: "voz_official",
-    name: "Voz Official Community",
-    category: "Official",
-    description: "The official Voz community group where members receive updates, safety alerts, feature announcements, and opportunities to connect directly with the Voz team.",
-    location: { city: "Global" },
-    privacy: "public",
-    imageUrl: "https://picsum.photos/seed/voz/600/400", // Placeholder image
-    createdBy: "voz_admin_001",
-    createdAt: new Date() as any, // This won't be displayed, so it's safe for client-side
-    members: ['voz_admin_001'], // Start with admin
-    admins: ["voz_admin_001"],
-    trustBadges: ["verified"],
-    chatEnabled: true,
-};
+import { VOZ_OFFICIAL_GROUP } from "@/lib/groups-service";
 
 
 export default function GroupsPage() {
@@ -49,21 +33,16 @@ export default function GroupsPage() {
     const filteredGroups = (category: string) => {
         let groupsToFilter = allGroups;
 
-        // Add the official group to the "Activism" and a new "Official" tab
         if (category === "Official") {
-            groupsToFilter = [vozOfficialGroup];
-        } else if (category === "Activism") {
-            // Let's prepend it to Activism as a featured group for visibility
-            // but prevent duplicates if it's ever added to the DB.
-            const filtered = allGroups.filter(g => g.id !== 'voz_official');
-            groupsToFilter = [vozOfficialGroup, ...filtered];
+            groupsToFilter = allGroups.filter(g => g.id === VOZ_OFFICIAL_GROUP.id);
+        } else {
+             groupsToFilter = allGroups.filter(g => g.category === category);
         }
 
         return groupsToFilter.filter(
             (group) =>
-                (category === "Official" ? group.category === "Official" : group.category.toLowerCase() === category.toLowerCase()) &&
-                (group.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                 group.description.toLowerCase().includes(searchQuery.toLowerCase()))
+                group.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                group.description.toLowerCase().includes(searchQuery.toLowerCase())
         );
     };
 
@@ -159,4 +138,3 @@ const GroupCardSkeleton = () => {
       </div>
     );
   };
-
