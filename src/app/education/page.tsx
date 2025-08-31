@@ -1,39 +1,75 @@
 
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import Link from 'next/link';
-import { ArrowLeft, GraduationCap, Search, SlidersHorizontal, PlusCircle } from "lucide-react";
+import { ArrowLeft, GraduationCap, Search, SlidersHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { MOCK_SCHOLARSHIPS, SCHOLARSHIP_CATEGORIES, type ScholarshipCategory } from "@/lib/education-data";
+import type { Scholarship } from "@/lib/education-data";
 import { ScholarshipCard } from "@/components/scholarship-card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuItem,
+  DropdownMenuCheckboxItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger
 } from "@/components/ui/dropdown-menu";
 
-
 export default function EducationPage() {
     const [searchQuery, setSearchQuery] = useState("");
+    const [selectedTags, setSelectedTags] = useState<Set<string>>(new Set());
+    const [sortBy, setSortBy] = useState("deadline");
 
-    const filteredScholarships = (category: ScholarshipCategory) => {
-        return MOCK_SCHOLARSHIPS.filter(
-            (item) =>
-                item.category === category &&
-                (item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-                 item.description.toLowerCase().includes(searchQuery.toLowerCase()))
-        );
+    const allTags = useMemo(() => [...new Set(MOCK_SCHOLARSHIPS.flatMap(s => s.tags))], []);
+
+    const handleTagToggle = (tag: string) => {
+        setSelectedTags(prev => {
+            const newSet = new Set(prev);
+            if (newSet.has(tag)) {
+                newSet.delete(tag);
+            } else {
+                newSet.add(tag);
+            }
+            return newSet;
+        });
     };
 
-    const allTags = [...new Set(MOCK_SCHOLARSHIPS.flatMap(s => s.tags))];
+    const filteredScholarships = (category: ScholarshipCategory): Scholarship[] => {
+        let items: Scholarship[] = MOCK_SCHOLARSHIPS.filter(item => item.category === category);
+
+        // Filter by search query
+        if (searchQuery) {
+            items = items.filter(
+                item =>
+                    item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+                    item.description.toLowerCase().includes(searchQuery.toLowerCase())
+            );
+        }
+
+        // Filter by tags
+        if (selectedTags.size > 0) {
+            items = items.filter(item =>
+                item.tags.some(tag => selectedTags.has(tag))
+            );
+        }
+
+        // Sort
+        items.sort((a, b) => {
+            if (sortBy === 'amount') {
+                return b.amount - a.amount;
+            }
+            // Default to deadline
+            return new Date(a.deadline).getTime() - new Date(b.deadline).getTime();
+        });
+
+        return items;
+    };
 
     return (
         <div className="flex flex-col h-screen bg-background">
@@ -73,13 +109,13 @@ export default function EducationPage() {
                             <DropdownMenuLabel>Filter by Tag</DropdownMenuLabel>
                             <DropdownMenuSeparator />
                             {allTags.map(tag => (
-                                <DropdownMenuItem key={tag}>
+                                <DropdownMenuCheckboxItem key={tag} checked={selectedTags.has(tag)} onCheckedChange={() => handleTagToggle(tag)}>
                                     {tag}
-                                </DropdownMenuItem>
+                                </DropdownMenuCheckboxItem>
                             ))}
                         </DropdownMenuContent>
                      </DropdownMenu>
-                    <Select defaultValue="deadline">
+                    <Select value={sortBy} onValueChange={setSortBy}>
                         <SelectTrigger className="w-[180px]">
                             <SelectValue placeholder="Sort by..." />
                         </SelectTrigger>
@@ -110,7 +146,7 @@ export default function EducationPage() {
                                         ))
                                     ) : (
                                         <div className="text-center text-muted-foreground py-16 col-span-full">
-                                            <p>No opportunities found for this category.</p>
+                                            <p>No opportunities found for this category or matching your filters.</p>
                                         </div>
                                     )}
                                 </div>
