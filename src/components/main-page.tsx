@@ -74,7 +74,7 @@ export default function MainPage() {
           </div>
            <div className="hidden group-data-[collapsible=icon]:block">
              <SidebarTrigger />
-          </div>
+           </div>
         </div>
         <SidebarSeparator />
         <SidebarContent className="p-2 overflow-auto">
@@ -116,10 +116,13 @@ export default function MainPage() {
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuButton href="/our-earth" tooltip="Our Earth">
-                      <CloudSun />
-                      <span>Our Earth</span>
-                  </SidebarMenuButton>
+                    <div className="flex items-center justify-between w-full">
+                        <SidebarMenuButton href="/our-earth" tooltip="Our Earth" className="flex-grow">
+                            <CloudSun />
+                            <span>Our Earth</span>
+                        </SidebarMenuButton>
+                        <WeatherDisplay />
+                    </div>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton href="/learn" tooltip="Learn A.I.">
@@ -193,3 +196,5 @@ export default function MainPage() {
     </SidebarProvider>
   );
 }
+
+    
