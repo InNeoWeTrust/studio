@@ -79,7 +79,7 @@ export default function DetaineeFinderPage() {
             <Shield className="h-4 w-4" />
             <AlertTitle>Important Disclaimer</AlertTitle>
             <AlertDescription>
-              The information on this page is sourced from official government systems. Voz does not alter or add to this data. Always verify with official legal and government representatives before taking further action.
+              The information on this page is sourced directly from official U.S. government databases, including ICE and Federal Bureau of Prisons public records. Voz does not modify, add, or verify this data. Users are responsible for confirming all information with official legal or government representatives before taking any action. Use this tool responsibly and in compliance with all applicable laws.
             </AlertDescription>
           </Alert>
 
