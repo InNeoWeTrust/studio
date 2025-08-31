@@ -176,7 +176,7 @@ export default function EducationPage() {
                     <div className="flex items-center gap-3">
                         <GraduationCap className="size-8 text-primary" />
                         <div>
-                             <h1 className="text-xl font-bold">Higher ED</h1>
+                             <h1 className="text-xl font-bold">Education Hub</h1>
                              <p className="text-xs text-muted-foreground">Find scholarships, grants, and more.</p>
                         </div>
                     </div>
