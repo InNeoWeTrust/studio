@@ -1,10 +1,10 @@
 
 "use client";
 
-import { useState } from 'react';
+import { useState, useMemo } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, Sun, Leaf, Users, Library, BarChart, CheckCircle, Share2, Globe } from 'lucide-react';
+import { ArrowLeft, Sun, Leaf, Users, Library, BarChart, CheckCircle, Share2, Globe, Car, Bolt, Recycle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -12,13 +12,20 @@ import { Progress } from '@/components/ui/progress';
 import { EcoTipCard } from '@/components/eco-tip-card';
 import { MOCK_ECO_TIPS } from '@/lib/eco-tips-data';
 import { Separator } from '@/components/ui/separator';
+import { Label } from '@/components/ui/label';
+import { Slider } from '@/components/ui/slider';
+import { Input } from '@/components/ui/input';
 
 export default function OurEarthPage() {
     const [userPledges, setUserPledges] = useState([
         { id: 'p1', text: 'Reduce plastic use', progress: 60 },
         { id: 'p2', text: 'Bike to work twice a week', progress: 80 },
     ]);
-    
+
+    // State for Carbon Footprint Calculator
+    const [milesDriven, setMilesDriven] = useState(100);
+    const [electricityUsage, setElectricityUsage] = useState(75); // in USD
+
     // In a real app, this would be fetched from an API
     const communityActions = [
         { id: 'ca1', title: 'Local Park Cleanup', location: 'Greenwood Park', date: 'This Saturday' },
@@ -31,6 +38,27 @@ export default function OurEarthPage() {
         { id: 'rl2', name: 'NASA Climate Change', url: 'https://climate.nasa.gov' },
         { id: 'rl3', name: 'The Nature Conservancy', url: 'https://www.nature.org' },
     ];
+
+    const carbonFootprint = useMemo(() => {
+        // Constants for calculation (approximations)
+        const EMISSIONS_PER_MILE_DRIVEN = 0.404; // kg CO2 per mile (avg. passenger vehicle)
+        const EMISSIONS_PER_DOLLAR_ELECTRICITY = 12.2; // kg CO2 per dollar spent (avg. US residential)
+        const AVG_US_FOOTPRINT = 16000; // kg CO2 per year
+
+        const transportEmissions = milesDriven * 52 * EMISSIONS_PER_MILE_DRIVEN;
+        const energyEmissions = electricityUsage * 12 * EMISSIONS_PER_DOLLAR_ELECTRICITY;
+        
+        const totalEmissions = transportEmissions + energyEmissions; // in kg CO2 per year
+        
+        const percentageOfAverage = Math.min(((totalEmissions / AVG_US_FOOTPRINT) * 100), 150);
+
+        return {
+            total: totalEmissions,
+            transport: transportEmissions,
+            energy: energyEmissions,
+            percentage: percentageOfAverage,
+        };
+    }, [milesDriven, electricityUsage]);
 
 
   return (
@@ -109,15 +137,58 @@ export default function OurEarthPage() {
                     </Card>
                 </TabsContent>
                 
-                <TabsContent value="calculator" className="mt-6">
+                 <TabsContent value="calculator" className="mt-6">
                     <Card>
                         <CardHeader>
                             <CardTitle>Carbon Footprint Calculator</CardTitle>
-                            <CardDescription>This feature is coming soon! Calculate your environmental impact.</CardDescription>
+                            <CardDescription>Get a simple estimate of your annual carbon footprint based on your lifestyle.</CardDescription>
                         </CardHeader>
-                        <CardContent className="text-center text-muted-foreground py-16">
-                            <BarChart className="mx-auto size-16 mb-4" />
-                            <p>Interactive calculator widget will be available here.</p>
+                        <CardContent className="grid md:grid-cols-2 gap-8">
+                            <div className="space-y-8">
+                                <div className="space-y-4">
+                                    <Label className="flex items-center gap-2"><Car /> Travel</Label>
+                                    <div className="space-y-2">
+                                        <div className="flex justify-between items-center">
+                                            <p className="text-sm text-muted-foreground">Average miles driven per week</p>
+                                            <p className="font-bold text-primary">{milesDriven} mi</p>
+                                        </div>
+                                        <Slider
+                                            value={[milesDriven]}
+                                            onValueChange={(value) => setMilesDriven(value[0])}
+                                            max={500}
+                                            step={10}
+                                        />
+                                    </div>
+                                </div>
+                                <div className="space-y-4">
+                                    <Label className="flex items-center gap-2"><Bolt /> Home Energy</Label>
+                                     <div className="space-y-2">
+                                        <div className="flex justify-between items-center">
+                                            <p className="text-sm text-muted-foreground">Average monthly electricity bill</p>
+                                            <p className="font-bold text-primary">${electricityUsage}</p>
+                                        </div>
+                                        <Slider
+                                            value={[electricityUsage]}
+                                            onValueChange={(value) => setElectricityUsage(value[0])}
+                                            max={500}
+                                            step={5}
+                                        />
+                                    </div>
+                                </div>
+                                 <div className="space-y-4">
+                                    <Label className="flex items-center gap-2"><Recycle /> Waste (Coming Soon)</Label>
+                                    <p className="text-sm text-muted-foreground">More factors like waste and diet will be added soon for a more accurate calculation.</p>
+                                </div>
+                            </div>
+                            <div className="flex flex-col items-center justify-center p-6 bg-muted rounded-lg">
+                                <p className="text-sm text-muted-foreground">Your Estimated Annual Footprint</p>
+                                <p className="text-5xl font-bold text-foreground my-2">{carbonFootprint.total.toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
+                                <p className="text-sm text-muted-foreground mb-4">kg of CO2</p>
+                                <Progress value={carbonFootprint.percentage} className="h-2"/>
+                                <p className="text-xs text-muted-foreground mt-2 text-center">
+                                    That's about {Math.round(carbonFootprint.percentage)}% of the average American's footprint.
+                                </p>
+                            </div>
                         </CardContent>
                     </Card>
                 </TabsContent>
