@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import Link from 'next/link';
 import { ArrowLeft, GraduationCap, Search, SlidersHorizontal } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -20,12 +20,47 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger
 } from "@/components/ui/dropdown-menu";
-import { addMonths, format } from "date-fns";
+import { addMonths } from "date-fns";
+import { findOpportunities } from "@/ai/flows/find-opportunities-flow";
+import { Skeleton } from "@/components/ui/skeleton";
+import { useAuth } from "@/hooks/use-auth";
+
 
 export default function EducationPage() {
     const [searchQuery, setSearchQuery] = useState("");
     const [selectedTags, setSelectedTags] = useState<Set<string>>(new Set());
     const [sortBy, setSortBy] = useState("deadline");
+    const [allOpportunities, setAllOpportunities] = useState<Scholarship[]>([]);
+    const [loading, setLoading] = useState(true);
+    const { user } = useAuth();
+
+
+    useEffect(() => {
+        const loadOpportunities = async () => {
+            setLoading(true);
+            try {
+                // In a real app, you might fetch user-specific data here.
+                // For now, we'll use mock user data for personalization.
+                const userProfile = {
+                    educationLevel: "Undergraduate",
+                    fieldOfStudy: "Computer Science",
+                    location: "California"
+                };
+                const result = await findOpportunities({
+                    userProfile,
+                    allOpportunities: MOCK_SCHOLARSHIPS
+                });
+                setAllOpportunities(result.recommended);
+            } catch (error) {
+                console.error("Error fetching opportunities:", error);
+                setAllOpportunities(MOCK_SCHOLARSHIPS); // Fallback to mock data
+            } finally {
+                setLoading(false);
+            }
+        };
+        loadOpportunities();
+    }, []);
+
 
     const allTags = useMemo(() => [...new Set(MOCK_SCHOLARSHIPS.flatMap(s => s.tags))], []);
 
@@ -46,7 +81,7 @@ export default function EducationPage() {
     }
 
     const filteredScholarships = (category: ScholarshipCategory): Scholarship[] => {
-        let items: Scholarship[] = MOCK_SCHOLARSHIPS.filter(item => item.category === category);
+        let items: Scholarship[] = allOpportunities.filter(item => item.category === category);
 
         // Filter by search query
         if (searchQuery) {
@@ -78,6 +113,31 @@ export default function EducationPage() {
 
         return items;
     };
+
+    const renderScholarshipGrid = (category: ScholarshipCategory) => {
+        if (loading) {
+            return (
+                <div className="p-4 md:p-8 grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+                    {Array.from({length: 6}).map((_, i) => <Skeleton key={i} className="h-96 w-full" />)}
+                </div>
+            )
+        }
+        const scholarships = filteredScholarships(category);
+        if (scholarships.length === 0) {
+             return (
+                <div className="text-center text-muted-foreground py-16 col-span-full">
+                    <p>No opportunities found for this category or matching your filters.</p>
+                </div>
+            )
+        }
+        return (
+             <div className="p-4 md:p-8 grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+                {scholarships.map((item) => (
+                    <ScholarshipCard key={item.id} item={item} />
+                ))}
+            </div>
+        )
+    }
 
     return (
         <div className="flex flex-col h-screen bg-background">
@@ -148,17 +208,7 @@ export default function EducationPage() {
                     {SCHOLARSHIP_CATEGORIES.map((category) => (
                          <TabsContent key={category} value={category} className="flex-1 overflow-y-auto">
                             <ScrollArea className="h-full">
-                                <div className="p-4 md:p-8 grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-                                    {filteredScholarships(category).length > 0 ? (
-                                        filteredScholarships(category).map((item) => (
-                                            <ScholarshipCard key={item.id} item={item} />
-                                        ))
-                                    ) : (
-                                        <div className="text-center text-muted-foreground py-16 col-span-full">
-                                            <p>No opportunities found for this category or matching your filters.</p>
-                                        </div>
-                                    )}
-                                </div>
+                               {renderScholarshipGrid(category)}
                             </ScrollArea>
                         </TabsContent>
                     ))}

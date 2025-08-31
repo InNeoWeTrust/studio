@@ -2,3 +2,4 @@
 import './flows/support-chat-flow';
 import './flows/report-incident-flow';
 import './flows/summarize-news-flow';
+import './flows/find-opportunities-flow';
