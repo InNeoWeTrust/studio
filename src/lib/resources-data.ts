@@ -96,6 +96,26 @@ export const MOCK_RESOURCES: Resource[] = [
         eligibility: ['Low-income', 'COVID-19 Hardship'],
         ageGroup: ['all'],
     },
+    {
+        id: 'res-housing-cov',
+        name: 'Covenant House',
+        category: 'Housing',
+        description: 'Provides shelter, food, and crisis care for homeless and runaway youth. Offers a range of services to help youth become independent.',
+        location: { lat: 34.0983, lng: -118.3259, address: '1325 N Western Ave', city: 'Hollywood', zip: '90027' },
+        contact: { phone: '(323) 461-3131', website: 'https://www.covenanthouse.org/' },
+        eligibility: ['Youth experiencing homelessness'],
+        ageGroup: ['teen', 'adult'],
+    },
+    {
+        id: 'res-housing-ndvh',
+        name: 'National Domestic Violence Hotline',
+        category: 'Housing',
+        description: 'Provides 24/7 confidential support and can connect callers to local resources, including emergency shelters and housing assistance.',
+        location: { lat: 30.2672, lng: -97.7431, address: 'Nationwide Hotline', city: 'USA', zip: '' },
+        contact: { phone: '1-800-799-7233', website: 'https://www.thehotline.org/' },
+        eligibility: ['Experiencing domestic violence'],
+        ageGroup: ['all'],
+    },
 
     // Healthcare
     {
@@ -136,6 +156,26 @@ export const MOCK_RESOURCES: Resource[] = [
         location: { lat: 34.0522, lng: -118.2437, address: 'Nationwide', city: 'USA', zip: '' },
         contact: { website: 'https://www.healthcare.gov/' },
         eligibility: ['Uninsured', 'Varies by plan'],
+        ageGroup: ['all'],
+    },
+    {
+        id: 'res-rehab-sa',
+        name: 'Salvation Army Rehab Centers',
+        category: 'Healthcare',
+        description: 'Provides free and low-cost residential drug and alcohol rehabilitation programs for adults, funded through their thrift store operations.',
+        location: { lat: 34.0522, lng: -118.2437, address: 'Multiple Locations', city: 'USA', zip: '' },
+        contact: { website: 'https://www.salvationarmyusa.org/usn/rehabilitation/' },
+        eligibility: ['Adults seeking recovery'],
+        ageGroup: ['adult'],
+    },
+    {
+        id: 'res-rehab-samhsa',
+        name: 'SAMHSA National Helpline',
+        category: 'Healthcare',
+        description: 'Free, confidential, 24/7, 365-day-a-year treatment referral and information service (in English and Spanish) for individuals and families facing mental and/or substance use disorders.',
+        location: { lat: 38.9072, lng: -77.0369, address: 'Nationwide Helpline', city: 'USA', zip: '' },
+        contact: { phone: '1-800-662-4357', website: 'https://www.samhsa.gov/find-help/national-helpline' },
+        eligibility: ['All Welcome'],
         ageGroup: ['all'],
     },
 
