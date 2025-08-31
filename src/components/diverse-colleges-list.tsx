@@ -106,7 +106,7 @@ export function DiverseCollegesList() {
                 <Separator />
                 <div>
                     <h3 className="font-semibold text-lg">Summary: Schools Appearing Across Multiple Lists</h3>
-                     <p className="text-sm text-muted-foreground mb-4">This list consolidates institutions that appear across at least two of the researched rankings (Niche, Universities.com HHI, Prepscholar, GlobalTree).</p>
+                     <p className="text-sm text-muted-foreground mb-4">This list consolidates institutions that appear across at least two of the researched rankings (Niche, U.S. News, BestCollegesReviews, Universities.com HHI, Prepscholar, GlobalTree).</p>
                     <Table>
                         <TableHeader>
                             <TableRow>
@@ -126,15 +126,20 @@ export function DiverseCollegesList() {
                 </div>
                  <Separator />
                  <div>
-                    <h3 className="font-semibold text-lg">Additional Noteworthy Institutions</h3>
+                    <h3 className="font-semibold text-lg">Additional Noteworthy Institutions & Sources</h3>
+                    <p className="text-sm text-muted-foreground mb-4">Other reputable sources like U.S. News & World Report and BestCollegesReviews also publish diversity rankings. Cross-referencing these lists provides a more complete picture.</p>
                     <ul className="list-disc list-inside space-y-2 mt-2">
                         <li>
                             <strong>Universities.com (HHI Diversity Ranking)</strong>: This method uses the Herfindahl–Hirschman Index (HHI) to measure demographic balance. Top institutions by this metric include <span className="font-medium">Hawaii Pacific University, Highline College,</span> and <span className="font-medium">New York Institute of Technology</span>.
                         </li>
                          <li>
-                            <strong>Prepscholar & GlobalTree</strong>: These lists also highlight institutions like <span className="font-medium">Soka University of America (CA), California College of the Arts (CA), CUNY Lehman College, Rutgers University–Newark,</span> and the <span className="font-medium">University of Hawaiʻi at Hilo</span>, among others.
+                            <strong>Prepscholar, GlobalTree & Others</strong>: These lists also highlight institutions like <span className="font-medium">Soka University of America (CA), California College of the Arts (CA), CUNY Lehman College, Rutgers University–Newark,</span> and the <span className="font-medium">University of Hawaiʻi at Hilo</span>, among others.
+                        </li>
+                        <li>
+                            <strong>U.S. News & World Report</strong>: Publishes campus ethnic diversity rankings across different college categories (National Universities, Liberal Arts Colleges, etc.), often highlighting schools in California, Texas, and New York.
                         </li>
                     </ul>
+                    <p className="text-sm text-muted-foreground mt-4">Because each source uses a different methodology, we recommend consulting several rankings to get a well-rounded view of a college's diversity.</p>
                  </div>
             </CardContent>
         </Card>
