@@ -97,6 +97,12 @@ export default function MainPage() {
                       <span>Education Hub</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
+                <SidebarMenuItem>
+                  <SidebarMenuButton href="/learn" tooltip="Learn A.I.">
+                      <BookOpen />
+                      <span>Learn A.I.</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
                  <SidebarMenuItem>
                   <SidebarMenuButton href="/videos" tooltip="Live Videos">
                       <Video />
@@ -110,12 +116,6 @@ export default function MainPage() {
                     </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuButton href="/ur-village" tooltip="UR Village">
-                      <HeartHandshake />
-                      <span>UR Village</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
                     <div className="flex items-center justify-between w-full">
                         <SidebarMenuButton href="/our-earth" tooltip="Our Earth" className="flex-grow">
                             <CloudSun />
@@ -125,9 +125,9 @@ export default function MainPage() {
                     </div>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuButton href="/learn" tooltip="Learn A.I.">
-                      <BookOpen />
-                      <span>Learn A.I.</span>
+                  <SidebarMenuButton href="/ur-village" tooltip="UR Village">
+                      <HeartHandshake />
+                      <span>UR Village</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
             </SidebarMenu>
