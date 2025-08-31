@@ -54,7 +54,7 @@ export default function NewsPage() {
             <main className="flex-1 overflow-y-auto">
                  <Tabs defaultValue={NEWS_CATEGORIES[0]} className="h-full flex flex-col">
                     <div className="p-4 border-b">
-                        <TabsList className="grid w-full grid-cols-3 md:grid-cols-6">
+                        <TabsList className="grid w-full grid-cols-2 sm:grid-cols-4 lg:grid-cols-8">
                             {NEWS_CATEGORIES.map((category) => (
                                 <TabsTrigger key={category} value={category}>{category}</TabsTrigger>
                             ))}

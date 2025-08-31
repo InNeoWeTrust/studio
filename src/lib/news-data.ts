@@ -6,6 +6,8 @@ export const NEWS_CATEGORIES = [
   'Protests',
   'Public Safety',
   'World',
+  'Environment',
+  'Tech',
 ] as const;
 
 export type NewsCategory = (typeof NEWS_CATEGORIES)[number];
@@ -191,5 +193,29 @@ export const MOCK_NEWS_ARTICLES: NewsArticle[] = [
     timestamp: new Date(Date.now() - 3600000 * 96).toISOString(), // 4 days ago
     url: '#',
     content: 'CHICAGO — An estimated 5,000 people marched through downtown Chicago on Monday, calling for increased wages and improved safety protections for essential workers. The march, organized by a coalition of labor unions, included healthcare workers, grocery store employees, and delivery drivers. Protesters carried signs with messages like "Heroes Pay" and "Safety First." The march began at Millennium Park and proceeded to City Hall, where union leaders delivered speeches. The event was peaceful, and while there were some traffic disruptions, no arrests were made. Organizers said they hope the march will put pressure on employers and lawmakers to address their concerns.',
+  },
+  {
+    id: 'news-tech-1',
+    headline: 'New AI Tool Helps Non-Profits Optimize Community Outreach Efforts',
+    description: 'A tech startup has launched a free AI-powered platform designed to help non-profits analyze demographic data and improve their outreach strategies.',
+    source: 'Tech Today',
+    type: 'community',
+    category: 'Tech',
+    location: 'San Francisco, CA',
+    timestamp: new Date(Date.now() - 3600000 * 10).toISOString(),
+    url: '#',
+    content: 'A Bay Area startup, "Connective AI," has released a new platform aimed at empowering non-profit organizations. The tool uses artificial intelligence to analyze public census data and social media trends, providing insights into how non-profits can more effectively reach their target communities. The platform is being offered for free to registered 501(c)(3) organizations. Early adopters have reported a significant increase in engagement for community events and resource awareness campaigns. The company stated its mission is to "democratize data science for social good."',
+  },
+  {
+    id: 'news-env-1',
+    headline: 'EPA Announces New Grant Program for Urban Air Quality Monitoring',
+    description: 'The Environmental Protection Agency has launched a new grant program to fund community-led projects for monitoring urban air quality.',
+    source: 'EPA.gov',
+    type: 'official',
+    category: 'Environment',
+    location: 'National',
+    timestamp: new Date(Date.now() - 3600000 * 48).toISOString(),
+    url: '#',
+    content: 'WASHINGTON D.C. – The U.S. Environmental Protection Agency (EPA) has announced the availability of $20 million in grants for community-based air quality monitoring projects. The program aims to empower local communities to take an active role in tracking air pollution and developing solutions. The grants are available to non-profit organizations, local governments, and tribal nations. "This funding will help communities, especially those historically overburdened by pollution, to get the data they need to advocate for cleaner air," said the EPA Administrator in a statement. The deadline for applications is in three months.',
   },
 ];
