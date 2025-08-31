@@ -68,34 +68,44 @@ export default function MainPage() {
         <SidebarContent className="p-2 flex flex-col gap-2">
             <SidebarMenu>
                 <SidebarMenuItem>
-                    <SidebarMenuButton href="/videos" tooltip="Live Videos">
+                  <Link href="/videos" legacyBehavior passHref>
+                    <SidebarMenuButton asChild tooltip="Live Videos">
                         <Video />
                         <span>Live Videos</span>
                     </SidebarMenuButton>
+                  </Link>
                 </SidebarMenuItem>
                  <SidebarMenuItem>
-                    <SidebarMenuButton href="/groups" tooltip="Community Groups">
+                  <Link href="/groups" legacyBehavior passHref>
+                    <SidebarMenuButton asChild tooltip="Community Groups">
                         <Users />
                         <span>Groups</span>
                     </SidebarMenuButton>
+                  </Link>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                    <SidebarMenuButton href="/detainee-finder" tooltip="Detainee Finder">
+                  <Link href="/detainee-finder" legacyBehavior passHref>
+                    <SidebarMenuButton asChild tooltip="Detainee Finder">
                         <Shield />
                         <span>Detainee Finder</span>
                     </SidebarMenuButton>
+                  </Link>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                    <SidebarMenuButton href="/news" tooltip="News">
+                  <Link href="/news" legacyBehavior passHref>
+                    <SidebarMenuButton asChild tooltip="News">
                         <Newspaper />
                         <span>News</span>
                     </SidebarMenuButton>
+                  </Link>
                 </SidebarMenuItem>
                  <SidebarMenuItem>
-                    <SidebarMenuButton href="/education" tooltip="Education Hub">
+                  <Link href="/education" legacyBehavior passHref>
+                    <SidebarMenuButton asChild tooltip="Education Hub">
                         <GraduationCap />
                         <span>Education</span>
                     </SidebarMenuButton>
+                  </Link>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                      <SidebarMenuButton href="#" tooltip="Weather Alerts">
