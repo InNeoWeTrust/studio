@@ -16,7 +16,6 @@ import {
   SidebarGroup,
   SidebarGroupLabel,
 } from "@/components/ui/sidebar";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { AppHeader } from "@/components/app-header";
 import MapView from "@/components/map-view";
 import { MOCK_ALERTS } from "@/lib/data";
@@ -30,7 +29,6 @@ import { AlertCard } from "@/components/alert-card";
 import { WeatherDisplay } from "./weather-display";
 import Link from 'next/link';
 import EducationPage from "@/app/education/page";
-import NewsPage from "@/app/news/page";
 
 type DashboardView = "map" | "education";
 
@@ -82,10 +80,9 @@ export default function MainPage() {
           </div>
         </div>
         <SidebarSeparator />
-        <SidebarContent className="p-0">
-          <ScrollArea className="h-full p-2">
+        <SidebarContent className="p-2">
             <SidebarMenu>
-                <SidebarMenuItem>
+                 <SidebarMenuItem>
                   <SidebarMenuButton href="/groups" tooltip="Community Groups">
                       <Users />
                       <span>Community Groups</span>
@@ -141,7 +138,6 @@ export default function MainPage() {
                 </SidebarGroup>
               </>
             )}
-          </ScrollArea>
         </SidebarContent>
         <SidebarSeparator />
         <SidebarFooter className="p-2 flex flex-col gap-2">
