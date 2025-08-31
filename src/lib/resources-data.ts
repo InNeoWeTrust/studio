@@ -64,6 +64,16 @@ export const MOCK_RESOURCES: Resource[] = [
         eligibility: ['Low-income', 'Pregnant/Postpartum', 'Infant/Child < 5'],
         ageGroup: ['child'],
     },
+    {
+        id: 'res-nslp',
+        name: 'National School Lunch Program',
+        category: 'Food',
+        description: 'Provides free or reduced-price lunches for children at school. Contact your local school district to apply.',
+        location: { lat: 34.0522, lng: -118.2437, address: 'Nationwide', city: 'USA', zip: '' },
+        contact: { website: 'https://www.fns.usda.gov/nslp' },
+        eligibility: ['Low-income', 'School-aged Child'],
+        ageGroup: ['child', 'teen'],
+    },
 
     // Housing
     {
@@ -108,6 +118,27 @@ export const MOCK_RESOURCES: Resource[] = [
         eligibility: ['All Welcome', 'Low-income', 'Uninsured'],
         ageGroup: ['all'],
     },
+    {
+        id: 'res-chip',
+        name: 'CHIP - Health Insurance for Children',
+        category: 'Healthcare',
+        description: 'The Children\'s Health Insurance Program (CHIP) provides low-cost health coverage to children in families who earn too much to qualify for Medicaid.',
+        location: { lat: 34.0522, lng: -118.2437, address: 'Nationwide', city: 'USA', zip: '' },
+        contact: { website: 'https://www.healthcare.gov/medicaid-chip/childrens-health-insurance-program/' },
+        eligibility: ['Child < 19', 'Low-income Family'],
+        ageGroup: ['child', 'teen'],
+    },
+    {
+        id: 'res-aca',
+        name: 'ACA Health Insurance Marketplace',
+        category: 'Healthcare',
+        description: 'Shop for and enroll in affordable health coverage. You may be able to get a premium tax credit to lower your monthly insurance payment.',
+        location: { lat: 34.0522, lng: -118.2437, address: 'Nationwide', city: 'USA', zip: '' },
+        contact: { website: 'https://www.healthcare.gov/' },
+        eligibility: ['Uninsured', 'Varies by plan'],
+        ageGroup: ['all'],
+    },
+
     // Utilities
     {
         id: 'res-liheap',
@@ -117,6 +148,26 @@ export const MOCK_RESOURCES: Resource[] = [
         location: { lat: 34.0522, lng: -118.2437, address: 'Statewide', city: 'Los Angeles', zip: '90012' },
         contact: { website: 'https://www.acf.hhs.gov/ocs/low-income-home-energy-assistance-program-liheap' },
         eligibility: ['Low-income'],
+        ageGroup: ['all'],
+    },
+    {
+        id: 'res-lihwap',
+        name: 'LIHWAP - Water Bill Assistance',
+        category: 'Utilities',
+        description: 'The Low Income Household Water Assistance Program provides funds to assist low-income households with their water and wastewater bills.',
+        location: { lat: 34.0522, lng: -118.2437, address: 'Nationwide', city: 'USA', zip: '' },
+        contact: { website: 'https://www.acf.hhs.gov/ocs/programs/lihwap' },
+        eligibility: ['Low-income'],
+        ageGroup: ['all'],
+    },
+    {
+        id: 'res-lifeline',
+        name: 'Lifeline Program',
+        category: 'Utilities',
+        description: 'Provides a discount on phone or internet service for qualifying low-income consumers to ensure that all Americans have access to essential communications services.',
+        location: { lat: 34.0522, lng: -118.2437, address: 'Nationwide', city: 'USA', zip: '' },
+        contact: { website: 'https://www.lifelinesupport.org/' },
+        eligibility: ['Low-income', 'SNAP/Medicaid recipient'],
         ageGroup: ['all'],
     },
     // Childcare
@@ -140,6 +191,16 @@ export const MOCK_RESOURCES: Resource[] = [
         contact: { website: 'https://www.cdss.ca.gov/calworks' },
         eligibility: ['Low-income', 'Has a Child'],
         ageGroup: ['child', 'adult'],
+    },
+    {
+        id: 'res-vita',
+        name: 'IRS VITA - Free Tax Prep',
+        category: 'Financial Aid',
+        description: 'The Volunteer Income Tax Assistance (VITA) program offers free basic tax return preparation to qualified individuals.',
+        location: { lat: 34.0522, lng: -118.2437, address: 'Nationwide', city: 'USA', zip: '' },
+        contact: { website: 'https://www.irs.gov/individuals/free-tax-return-preparation-for-qualifying-taxpayers' },
+        eligibility: ['Low-to-moderate income', 'Disabled', 'Limited English'],
+        ageGroup: ['all'],
     },
      // Education
     {
