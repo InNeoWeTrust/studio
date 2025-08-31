@@ -37,14 +37,14 @@ export default function NewsPage() {
                         <Newspaper className="size-8 text-primary" />
                         <div>
                              <h1 className="text-xl font-bold">News Hub</h1>
-                             <p className="text-xs text-muted-foreground">Stay informed with verified updates.</p>
+                             <p className="text-xs text-muted-foreground">Stay updated with the latest news tailored for you.</p>
                         </div>
                     </div>
                 </div>
                  <div className="relative w-full max-w-sm">
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
                     <Input 
-                        placeholder="Search news articles..."
+                        placeholder="Search by keyword, topic, or source..."
                         className="pl-10"
                         value={searchQuery}
                         onChange={(e) => setSearchQuery(e.target.value)}
@@ -54,7 +54,7 @@ export default function NewsPage() {
             <main className="flex-1 overflow-y-auto">
                  <Tabs defaultValue={NEWS_CATEGORIES[0]} className="h-full flex flex-col">
                     <div className="p-4 border-b">
-                        <TabsList className="grid w-full grid-cols-2 md:grid-cols-4">
+                        <TabsList className="grid w-full grid-cols-3 md:grid-cols-6">
                             {NEWS_CATEGORIES.map((category) => (
                                 <TabsTrigger key={category} value={category}>{category}</TabsTrigger>
                             ))}
@@ -63,13 +63,13 @@ export default function NewsPage() {
                     {NEWS_CATEGORIES.map((category) => (
                          <TabsContent key={category} value={category} className="flex-1 overflow-y-auto">
                             <ScrollArea className="h-full">
-                                <div className="p-4 md:p-8 grid gap-6">
+                                <div className="p-4 md:p-8 grid gap-6 md:grid-cols-2">
                                     {filteredArticles(category).length > 0 ? (
                                         filteredArticles(category).map((article) => (
                                             <NewsCard key={article.id} article={article} />
                                         ))
                                     ) : (
-                                        <div className="text-center text-muted-foreground py-16">
+                                        <div className="text-center text-muted-foreground py-16 col-span-full">
                                             <p>No articles found for this category or search term.</p>
                                         </div>
                                     )}

@@ -1,9 +1,11 @@
 
 export const NEWS_CATEGORIES = [
+  'Community',
   'ICE Updates',
+  'Politics',
   'Protests',
   'Public Safety',
-  'Community',
+  'World',
 ] as const;
 
 export type NewsCategory = (typeof NEWS_CATEGORIES)[number];
