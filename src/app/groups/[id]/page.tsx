@@ -18,7 +18,7 @@ import { joinGroup } from '@/lib/groups-service';
 import { useToast } from '@/hooks/use-toast';
 
 export default function GroupDetailPage({ params }: { params: { id: string } }) {
-  const groupId = params.id as string;
+  const { id: groupId } = params;
   const [group, setGroup] = useState<Group | null>(null);
   const [loading, setLoading] = useState(true);
   const { user } = useAuth();
