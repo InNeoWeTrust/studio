@@ -169,6 +169,7 @@ export default function UrVillagePage() {
                                 handleResourceSelect(resource);
                             }
                         }}
+                        showFilters={false}
                     />
                 </div>
             </main>

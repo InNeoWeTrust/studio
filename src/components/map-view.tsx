@@ -24,9 +24,10 @@ interface MapViewProps {
   alerts: Alert[];
   selectedAlert: Alert | null;
   onMarkerClick: (alert: Alert) => void;
+  showFilters?: boolean;
 }
 
-const MapView: FC<MapViewProps> = ({ alerts, selectedAlert, onMarkerClick }) => {
+const MapView: FC<MapViewProps> = ({ alerts, selectedAlert, onMarkerClick, showFilters = true }) => {
   const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
   const [filteredAlerts, setFilteredAlerts] = useState(alerts);
   const [selectedCategories, setSelectedCategories] = useState<Set<AlertCategory>>(
@@ -80,32 +81,34 @@ const MapView: FC<MapViewProps> = ({ alerts, selectedAlert, onMarkerClick }) => 
         className="h-full w-full border-none"
       >
         <MapContent alerts={filteredAlerts} selectedAlert={selectedAlert} onMarkerClick={onMarkerClick} />
-         <div className="absolute top-4 left-4 bg-background p-4 rounded-lg shadow-lg max-w-xs w-full">
-            <div className="flex justify-between items-center mb-4">
-                <h3 className="font-bold">Filter Alerts</h3>
-                <Button variant="ghost" size="icon" onClick={() => setIsFilterVisible(!isFilterVisible)} className="h-6 w-6">
-                    {isFilterVisible ? <ChevronUp /> : <ChevronDown />}
-                </Button>
-            </div>
-            {isFilterVisible && (
-                <div className="space-y-2 max-h-[calc(100vh-12rem)] overflow-y-auto">
-                    {ALERT_CATEGORIES.map((category) => (
-                        <div key={category} className="flex items-center space-x-2">
-                        <Checkbox
-                            id={category}
-                            checked={selectedCategories.has(category)}
-                            onCheckedChange={(checked) =>
-                            handleCategoryChange(category, !!checked)
-                            }
-                        />
-                        <Label htmlFor={category} className="font-normal text-sm">
-                            {category}
-                        </Label>
-                        </div>
-                    ))}
+        {showFilters && (
+            <div className="absolute top-4 left-4 bg-background p-4 rounded-lg shadow-lg max-w-xs w-full">
+                <div className="flex justify-between items-center mb-4">
+                    <h3 className="font-bold">Filter Alerts</h3>
+                    <Button variant="ghost" size="icon" onClick={() => setIsFilterVisible(!isFilterVisible)} className="h-6 w-6">
+                        {isFilterVisible ? <ChevronUp /> : <ChevronDown />}
+                    </Button>
                 </div>
-            )}
-        </div>
+                {isFilterVisible && (
+                    <div className="space-y-2 max-h-[calc(100vh-12rem)] overflow-y-auto">
+                        {ALERT_CATEGORIES.map((category) => (
+                            <div key={category} className="flex items-center space-x-2">
+                            <Checkbox
+                                id={category}
+                                checked={selectedCategories.has(category)}
+                                onCheckedChange={(checked) =>
+                                handleCategoryChange(category, !!checked)
+                                }
+                            />
+                            <Label htmlFor={category} className="font-normal text-sm">
+                                {category}
+                            </Label>
+                            </div>
+                        ))}
+                    </div>
+                )}
+            </div>
+        )}
         <div className="absolute bottom-4 right-4 bg-background p-3 rounded-lg shadow-lg">
             <h4 className="font-bold text-sm mb-2">Legend</h4>
             <div className="flex flex-col gap-2">
@@ -128,7 +131,11 @@ const MapView: FC<MapViewProps> = ({ alerts, selectedAlert, onMarkerClick }) => 
   );
 };
 
-interface MapContentProps extends MapViewProps {}
+interface MapContentProps {
+  alerts: Alert[];
+  selectedAlert: Alert | null;
+  onMarkerClick: (alert: Alert) => void;
+}
 
 const MapContent: FC<MapContentProps> = ({ alerts, selectedAlert, onMarkerClick }) => {
     const map = useMap();
