@@ -123,6 +123,17 @@ export const MOCK_SCHOLARSHIPS: Scholarship[] = [
         url: '#',
     },
     {
+        id: 'scholarship-12',
+        title: 'American Indian College Fund Scholarship',
+        description: 'Provides comprehensive scholarship support for Native American students pursuing higher education at tribal colleges and universities.',
+        category: 'Scholarships',
+        organization: 'American Indian College Fund',
+        amount: 7500,
+        deadlineMonths: 5,
+        tags: ['Undergraduate', 'Graduate', 'Native American', 'Tribal College'],
+        url: '#',
+    },
+    {
         id: 'scholarship-7',
         title: 'Women in STEM Leadership Award',
         description: 'Recognizing outstanding women pursuing leadership roles in STEM fields.',
