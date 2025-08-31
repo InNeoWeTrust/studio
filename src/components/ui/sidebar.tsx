@@ -553,6 +553,7 @@ const SidebarMenuButton = React.forwardRef<
       tooltip,
       className,
       href,
+      children,
       ...props
     },
     ref
@@ -568,12 +569,14 @@ const SidebarMenuButton = React.forwardRef<
         data-active={isActive}
         className={cn(sidebarMenuButtonVariants({ variant, size }), className)}
         {...props}
-      />
+      >
+        {children}
+      </Comp>
     )
 
     const button = href && !asChild ? (
-        <Link href={href} legacyBehavior passHref>
-            <a>{buttonContent}</a>
+        <Link href={href} passHref>
+            {buttonContent}
         </Link>
     ) : (
         buttonContent

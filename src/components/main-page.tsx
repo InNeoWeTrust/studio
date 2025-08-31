@@ -2,7 +2,6 @@
 "use client";
 
 import { useState, useCallback } from "react";
-import Link from 'next/link';
 import { useRouter } from "next/navigation";
 import { Settings, Newspaper, Video, Users, CloudSun, GraduationCap, Shield, Megaphone, MapPin, X } from 'lucide-react';
 import {
@@ -28,6 +27,7 @@ import { useAuth } from "@/hooks/use-auth";
 import { Logo } from "@/components/icons";
 import { AlertCard } from "@/components/alert-card";
 import { WeatherDisplay } from "./weather-display";
+import Link from 'next/link';
 
 
 export default function MainPage() {
@@ -68,44 +68,34 @@ export default function MainPage() {
         <SidebarContent className="p-2 flex flex-col gap-2">
             <SidebarMenu>
                 <SidebarMenuItem>
-                  <Link href="/videos" legacyBehavior passHref>
-                    <SidebarMenuButton asChild tooltip="Live Videos">
-                        <Video />
-                        <span>Live Videos</span>
-                    </SidebarMenuButton>
-                  </Link>
+                  <SidebarMenuButton href="/videos" tooltip="Live Videos">
+                      <Video />
+                      <span>Live Videos</span>
+                  </SidebarMenuButton>
                 </SidebarMenuItem>
                  <SidebarMenuItem>
-                  <Link href="/groups" legacyBehavior passHref>
-                    <SidebarMenuButton asChild tooltip="Community Groups">
+                    <SidebarMenuButton href="/groups" tooltip="Community Groups">
                         <Users />
                         <span>Groups</span>
                     </SidebarMenuButton>
-                  </Link>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <Link href="/detainee-finder" legacyBehavior passHref>
-                    <SidebarMenuButton asChild tooltip="Detainee Finder">
-                        <Shield />
-                        <span>Detainee Finder</span>
-                    </SidebarMenuButton>
-                  </Link>
+                  <SidebarMenuButton href="/detainee-finder" tooltip="Detainee Finder">
+                      <Shield />
+                      <span>Detainee Finder</span>
+                  </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <Link href="/news" legacyBehavior passHref>
-                    <SidebarMenuButton asChild tooltip="News">
-                        <Newspaper />
-                        <span>News</span>
-                    </SidebarMenuButton>
-                  </Link>
+                  <SidebarMenuButton href="/news" tooltip="News">
+                      <Newspaper />
+                      <span>News</span>
+                  </SidebarMenuButton>
                 </SidebarMenuItem>
                  <SidebarMenuItem>
-                  <Link href="/education" legacyBehavior passHref>
-                    <SidebarMenuButton asChild tooltip="Education Hub">
-                        <GraduationCap />
-                        <span>Education</span>
-                    </SidebarMenuButton>
-                  </Link>
+                  <SidebarMenuButton href="/education" tooltip="Education Hub">
+                      <GraduationCap />
+                      <span>Education</span>
+                  </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                      <SidebarMenuButton href="#" tooltip="Weather Alerts">
