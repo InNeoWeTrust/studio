@@ -2,7 +2,7 @@
 "use client";
 
 import { useState, useCallback, useMemo } from "react";
-import { Settings, Newspaper, Video, Users, CloudSun, GraduationCap, Shield, Megaphone, MapPin, X, AlertTriangle, HeartHandshake, BookOpen } from 'lucide-react';
+import { Settings, Newspaper, Video, Users, CloudSun, GraduationCap, Shield, Megaphone, MapPin, X, AlertTriangle, HeartHandshake, BookOpen, Home } from 'lucide-react';
 import {
   SidebarProvider,
   Sidebar,
@@ -68,9 +68,9 @@ export default function MainPage() {
       <Sidebar>
         <div className="flex items-center justify-between p-2">
           <div className="group-data-[collapsible=icon]:hidden">
-            <button onClick={() => setActiveView("map")} className="w-full">
+            <Link href="/" className="w-full">
                 <AppHeader />
-            </button>
+            </Link>
           </div>
            <div className="hidden group-data-[collapsible=icon]:block">
              <SidebarTrigger />
@@ -79,6 +79,12 @@ export default function MainPage() {
         <SidebarSeparator />
         <SidebarContent className="p-2 overflow-auto">
             <SidebarMenu>
+                 <SidebarMenuItem>
+                    <SidebarMenuButton href="/" tooltip="Home">
+                        <Home />
+                        <span>Home</span>
+                    </SidebarMenuButton>
+                 </SidebarMenuItem>
                  <SidebarMenuItem>
                   <SidebarMenuButton href="/groups" tooltip="Community Groups">
                       <Users />
