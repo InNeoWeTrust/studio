@@ -6,9 +6,9 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { getGroupById, type Group } from '@/lib/groups-service';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { ArrowLeft, Users, MapPin, ShieldCheck, PlusCircle, MessageSquare, Mic, Radio } from 'lucide-react';
+import { ArrowLeft, Users, MapPin, ShieldCheck, PlusCircle, MessageSquare, Mic, Radio, Newspaper, GraduationCap, CloudSun } from 'lucide-react';
 import { Separator } from '@/components/ui/separator';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { ScrollArea } from '@/components/ui/scroll-area';
@@ -16,6 +16,14 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { useAuth } from '@/hooks/use-auth';
 import { joinGroup } from '@/lib/groups-service';
 import { useToast } from '@/hooks/use-toast';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { NewsCard } from '@/components/news-card';
+import { ScholarshipCard } from '@/components/scholarship-card';
+import { WeatherAlertCard } from '@/components/weather-alert-card';
+import { MOCK_NEWS_ARTICLES } from '@/lib/news-data';
+import { MOCK_SCHOLARSHIPS } from '@/lib/education-data';
+import type { NWSAlert } from "@/lib/weather-types";
+
 
 export default function GroupDetailPage({ params }: { params: { id: string } }) {
   const { id: groupId } = params;
@@ -23,6 +31,8 @@ export default function GroupDetailPage({ params }: { params: { id: string } }) 
   const [loading, setLoading] = useState(true);
   const { user } = useAuth();
   const { toast } = useToast();
+  const [weatherAlerts, setWeatherAlerts] = useState<NWSAlert[]>([]);
+  const [loadingWeather, setLoadingWeather] = useState(true);
 
   useEffect(() => {
     const fetchGroup = async () => {
@@ -36,6 +46,30 @@ export default function GroupDetailPage({ params }: { params: { id: string } }) 
       fetchGroup();
     }
   }, [groupId]);
+
+  useEffect(() => {
+    const fetchWeatherAlerts = async () => {
+        setLoadingWeather(true);
+        try {
+            const response = await fetch('https://api.weather.gov/alerts/active?limit=5'); // Limit for display
+            if (!response.ok) {
+                throw new Error(`Failed to fetch alerts`);
+            }
+            const data = await response.json();
+            setWeatherAlerts(data.features);
+        } catch (err: any) {
+            console.error("Error fetching NWS alerts:", err);
+        } finally {
+            setLoadingWeather(false);
+        }
+    };
+
+    // Only fetch weather for the official group page for now
+    if (groupId === 'voz_official') {
+        fetchWeatherAlerts();
+    }
+  }, [groupId]);
+
 
   const handleJoinGroup = async () => {
     if (!user || !group) return;
@@ -70,6 +104,8 @@ export default function GroupDetailPage({ params }: { params: { id: string } }) 
     );
   }
 
+  const isOfficialGroup = group.id === 'voz_official';
+
   return (
     <div className="flex flex-col h-screen bg-background">
       <header className="flex items-center justify-between p-4 border-b bg-background shrink-0">
@@ -86,9 +122,11 @@ export default function GroupDetailPage({ params }: { params: { id: string } }) 
             </p>
           </div>
         </div>
-        <Button onClick={handleJoinGroup} disabled={isMember}>
-          {isMember ? 'Joined' : <><PlusCircle className="mr-2" />Join Group</>}
-        </Button>
+        {!isOfficialGroup && (
+            <Button onClick={handleJoinGroup} disabled={isMember}>
+            {isMember ? 'Joined' : <><PlusCircle className="mr-2" />Join Group</>}
+            </Button>
+        )}
       </header>
 
       <main className="flex-1 overflow-y-auto">
@@ -105,31 +143,6 @@ export default function GroupDetailPage({ params }: { params: { id: string } }) 
           </div>
 
           <div className="p-4 md:p-8 space-y-8">
-            {/* Voice chat placeholder */}
-            {group.chatEnabled && (
-              <Card className="bg-primary/20 border-primary/50">
-                  <CardHeader>
-                    <div className="flex items-center justify-between">
-                         <CardTitle className="flex items-center gap-3 text-primary-foreground">
-                            <Radio className="text-primary animate-pulse"/>
-                            Live Voice Chat Active
-                        </CardTitle>
-                        <Button variant="default" disabled={!isMember}>
-                            <Mic className="mr-2" />
-                            Join Voice Chat
-                        </Button>
-                    </div>
-                  </CardHeader>
-                <CardContent>
-                  <p className="font-semibold text-foreground mb-4">Weekly community check-in.</p>
-                   <div className="flex items-center gap-4">
-                        <p className="text-sm text-muted-foreground font-medium">Voice chat is available for members.</p>
-                   </div>
-                </CardContent>
-              </Card>
-            )}
-
-
             <Card>
               <CardContent className="p-6">
                 <div className="flex items-center justify-between">
@@ -147,35 +160,83 @@ export default function GroupDetailPage({ params }: { params: { id: string } }) 
                 <Separator className="my-6" />
                 <div className="flex items-center justify-around text-center">
                     <div>
-                        <p className="text-2xl font-bold">{group.members.length.toLocaleString()}</p>
+                        <p className="text-2xl font-bold">{group.members.length > 1000 ? `${(group.members.length / 1000).toFixed(1)}k` : group.members.length.toLocaleString()}</p>
                         <p className="text-sm text-muted-foreground">Members</p>
                     </div>
                      <div>
                         <p className="text-2xl font-bold capitalize">{group.privacy}</p>
                         <p className="text-sm text-muted-foreground">Privacy</p>
                     </div>
+                     {group.chatEnabled && (
+                         <div>
+                            <p className="text-2xl font-bold text-primary">Live</p>
+                            <p className="text-sm text-muted-foreground">Voice Chat</p>
+                        </div>
+                     )}
                 </div>
               </CardContent>
             </Card>
 
-            <Card>
-                <CardHeader>
-                  <CardTitle>Bulletin Board</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  {isMember ? (
-                      <div className="flex flex-col items-center text-center text-muted-foreground">
-                          <MessageSquare className="size-12 mb-4" />
-                          <h3 className="text-lg font-semibold text-foreground">Discussions Coming Soon</h3>
-                          <p className="text-sm">Group posts and announcements will be available here.</p>
-                      </div>
-                  ) : (
-                     <div className="flex flex-col items-center text-center text-muted-foreground">
-                        <p>Join the group to view the bulletin board.</p>
-                     </div>
-                  )}
-                </CardContent>
-            </Card>
+           {isOfficialGroup ? (
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Voz Official Feed</CardTitle>
+                        <CardDescription>Verified updates, resources, and alerts from trusted sources.</CardDescription>
+                    </CardHeader>
+                    <CardContent>
+                         <Tabs defaultValue="safety" className="w-full">
+                            <TabsList className="grid w-full grid-cols-3">
+                                <TabsTrigger value="safety"><ShieldCheck className="mr-2"/>Safety & Immigration</TabsTrigger>
+                                <TabsTrigger value="education"><GraduationCap className="mr-2"/>Education Hub</TabsTrigger>
+                                <TabsTrigger value="environment"><CloudSun className="mr-2"/>Environment & Health</TabsTrigger>
+                            </TabsList>
+                            <TabsContent value="safety" className="mt-4">
+                               <div className="space-y-4">
+                                  {MOCK_NEWS_ARTICLES.slice(0, 3).map(article => (
+                                      <NewsCard key={article.id} article={article} />
+                                  ))}
+                               </div>
+                            </TabsContent>
+                            <TabsContent value="education" className="mt-4">
+                                <div className="grid gap-6 md:grid-cols-2">
+                                     {MOCK_SCHOLARSHIPS.slice(0, 4).map(item => (
+                                        <ScholarshipCard key={item.id} item={item} />
+                                    ))}
+                                </div>
+                            </TabsContent>
+                             <TabsContent value="environment" className="mt-4">
+                                <div className="space-y-4">
+                                     {loadingWeather && <p>Loading weather alerts...</p>}
+                                     {!loadingWeather && weatherAlerts.map(alert => (
+                                        <WeatherAlertCard key={alert.id} alert={alert.properties} />
+                                     ))}
+                                     {!loadingWeather && weatherAlerts.length === 0 && <p>No active weather alerts.</p>}
+                                </div>
+                            </TabsContent>
+                        </Tabs>
+                    </CardContent>
+                </Card>
+           ) : (
+                <Card>
+                    <CardHeader>
+                      <CardTitle>Bulletin Board</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                      {isMember ? (
+                          <div className="flex flex-col items-center text-center text-muted-foreground">
+                              <MessageSquare className="size-12 mb-4" />
+                              <h3 className="text-lg font-semibold text-foreground">Discussions Coming Soon</h3>
+                              <p className="text-sm">Group posts and announcements will be available here.</p>
+                          </div>
+                      ) : (
+                         <div className="flex flex-col items-center text-center text-muted-foreground">
+                            <p>Join the group to view the bulletin board.</p>
+                         </div>
+                      )}
+                    </CardContent>
+                </Card>
+           )}
+
           </div>
         </ScrollArea>
       </main>
@@ -222,3 +283,5 @@ const GroupDetailSkeleton = () => {
       </div>
     );
   };
+
+    
