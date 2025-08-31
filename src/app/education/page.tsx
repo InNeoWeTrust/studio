@@ -231,7 +231,7 @@ export default function EducationPage() {
             <main className="flex-1 overflow-y-auto">
                  <Tabs defaultValue={SCHOLARSHIP_CATEGORIES[0]} className="h-full flex flex-col">
                     <div className="p-4 border-b">
-                        <TabsList className="grid w-full grid-cols-2 md:grid-cols-4">
+                        <TabsList className="grid w-full grid-cols-2 md:grid-cols-5">
                             {SCHOLARSHIP_CATEGORIES.map((category) => (
                                 <TabsTrigger key={category} value={category}>{category}</TabsTrigger>
                             ))}
