@@ -139,7 +139,7 @@ export default function MainPage() {
             </div>
         </SidebarFooter>
       </Sidebar>
-      <main className="flex-1 relative hidden md:block">
+      <main className="flex-1 relative hidden md:block overflow-hidden">
         <MapView alerts={MOCK_ALERTS} selectedAlert={selectedAlert} onMarkerClick={handleAlertSelect} />
         
         {selectedAlert && (
