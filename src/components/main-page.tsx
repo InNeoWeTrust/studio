@@ -108,6 +108,24 @@ export default function MainPage() {
                       <span>Report Incident</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
+                <SidebarMenuItem>
+                  <SidebarMenuButton href="/videos" tooltip="Live Videos">
+                      <Video />
+                      <span>Live Videos</span>
+                  </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                  <SidebarMenuButton href="/groups" tooltip="Community Groups">
+                      <Users />
+                      <span>Groups</span>
+                  </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton href="/detainee-finder" tooltip="Detainee Finder">
+                    <Shield />
+                    <span>Detainee Finder</span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
             </SidebarMenu>
 
             {activeView === 'map' && (
@@ -132,26 +150,6 @@ export default function MainPage() {
         </SidebarContent>
         <SidebarSeparator />
         <SidebarFooter className="p-2 flex flex-col gap-2">
-           <SidebarMenu>
-              <SidebarMenuItem>
-                  <SidebarMenuButton href="/videos" tooltip="Live Videos">
-                      <Video />
-                      <span>Live Videos</span>
-                  </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                  <SidebarMenuButton href="/groups" tooltip="Community Groups">
-                      <Users />
-                      <span>Groups</span>
-                  </SidebarMenuButton>
-              </SidebarMenuItem>
-              <SidebarMenuItem>
-                <SidebarMenuButton href="/detainee-finder" tooltip="Detainee Finder">
-                    <Shield />
-                    <span>Detainee Finder</span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-           </SidebarMenu>
            <div className="flex items-center justify-between group-data-[collapsible=icon]:justify-center">
                  <Button asChild className="group-data-[collapsible=icon]:size-8">
                     <Link href="/live" className="flex items-center justify-start gap-2">
