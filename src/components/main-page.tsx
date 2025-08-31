@@ -78,7 +78,9 @@ export default function MainPage() {
       <Sidebar>
         <div className="flex items-center justify-between p-2">
           <div className="group-data-[collapsible=icon]:hidden">
-            <AppHeader />
+            <button onClick={() => setActiveView("map")} className="w-full">
+                <AppHeader />
+            </button>
           </div>
            <div className="hidden group-data-[collapsible=icon]:block">
              <SidebarTrigger />
@@ -88,12 +90,6 @@ export default function MainPage() {
         <SidebarContent className="p-0">
           <ScrollArea className="h-full p-2">
             <SidebarMenu>
-                <SidebarMenuItem>
-                    <SidebarMenuButton onClick={() => setActiveView("map")} isActive={activeView === "map"} tooltip="Map View">
-                        <MapPin />
-                        <span>Map View</span>
-                    </SidebarMenuButton>
-                </SidebarMenuItem>
                  <SidebarMenuItem>
                     <SidebarMenuButton onClick={() => setActiveView("news")} isActive={activeView === "news"} tooltip="News">
                         <Newspaper />
