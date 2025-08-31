@@ -58,6 +58,7 @@ export default function LivePage() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [hasCameraPermission, setHasCameraPermission] = useState<boolean | null>(null);
   const [isStreaming, setIsStreaming] = useState(false);
+  const [isConfiguringStream, setIsConfiguringStream] = useState(false);
   const [streamTitle, setStreamTitle] = useState("");
   const [streamCategory, setStreamCategory] = useState<string>("");
 
@@ -101,20 +102,21 @@ export default function LivePage() {
     }
   }, [toast]);
 
-  const toggleStreaming = () => {
-    if (isStreaming) {
-      // Logic to stop streaming
-      setIsStreaming(false);
-      toast({ title: "Stream Ended", description: "Your live broadcast has ended." });
-    } else {
-       if (!streamTitle || !streamCategory) {
-         toast({ variant: "destructive", title: "Missing Information", description: "Please provide a title and category before going live." });
-         return;
-       }
-      // Logic to start streaming
-      setIsStreaming(true);
-      toast({ title: "You are now live!", description: "Your broadcast has started." });
-    }
+  const handleStartStreaming = () => {
+     if (!streamTitle || !streamCategory) {
+       toast({ variant: "destructive", title: "Missing Information", description: "Please provide a title and category before going live." });
+       return;
+     }
+    // Logic to start streaming
+    setIsStreaming(true);
+    setIsConfiguringStream(false);
+    toast({ title: "You are now live!", description: "Your broadcast has started." });
+  }
+
+  const handleStopStreaming = () => {
+    // Logic to stop streaming
+    setIsStreaming(false);
+    toast({ title: "Stream Ended", description: "Your live broadcast has ended." });
   };
 
   return (
@@ -180,11 +182,17 @@ export default function LivePage() {
         
         {/* Footer Controls */}
         <footer className="absolute bottom-0 left-0 right-0 z-20 p-4 bg-gradient-to-t from-black/70 to-transparent">
-             {!isStreaming ? (
+             {!isStreaming && !isConfiguringStream && (
+                 <Button size="lg" className="w-full max-w-md mx-auto" onClick={() => setIsConfiguringStream(true)} disabled={hasCameraPermission === false}>
+                    <Video className="mr-2" /> Go Live
+                </Button>
+             )}
+
+             {isConfiguringStream && (
                 <Card className="w-full max-w-md mx-auto bg-background/80 backdrop-blur-md">
                     <CardHeader>
-                        <CardTitle>Go Live</CardTitle>
-                        <CardDescription>Start a new broadcast to alert the community.</CardDescription>
+                        <CardTitle>Broadcast Details</CardTitle>
+                        <CardDescription>What are you filming?</CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-4">
                         <div className="space-y-2">
@@ -203,13 +211,18 @@ export default function LivePage() {
                             </Select>
                         </div>
                     </CardContent>
-                    <CardFooter>
-                        <Button size="lg" className="w-full" onClick={toggleStreaming} disabled={hasCameraPermission === false}>
-                            <Video className="mr-2" /> Start Streaming
+                    <CardFooter className="flex gap-2">
+                         <Button size="lg" variant="outline" className="w-full" onClick={() => setIsConfiguringStream(false)}>
+                            Cancel
+                        </Button>
+                        <Button size="lg" className="w-full" onClick={handleStartStreaming} disabled={hasCameraPermission === false}>
+                            <Radio className="mr-2" /> Start Streaming
                         </Button>
                     </CardFooter>
                 </Card>
-            ) : (
+            )}
+
+            {isStreaming && (
                 <div className="flex items-center justify-between">
                     {/* Viewer interaction elements would go here */}
                     <div className="flex gap-2">
@@ -217,7 +230,7 @@ export default function LivePage() {
                         <Button variant="ghost" size="icon" className="bg-black/50 text-white hover:bg-white/20 hover:text-white rounded-full"><CheckCircle /></Button>
                         <Button variant="ghost" size="icon" className="bg-black/50 text-white hover:bg-white/20 hover:text-white rounded-full"><HelpCircle /></Button>
                     </div>
-                     <Button size="lg" variant="destructive" onClick={toggleStreaming}>
+                     <Button size="lg" variant="destructive" onClick={handleStopStreaming}>
                         <Radio className="mr-2 size-5 animate-pulse" /> Stop Stream
                     </Button>
                      <Button variant="ghost" size="icon" className="bg-black/50 text-white hover:bg-white/20 hover:text-white rounded-full"><MessageCircle /></Button>
