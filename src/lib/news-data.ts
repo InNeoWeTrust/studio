@@ -85,6 +85,18 @@ export const MOCK_NEWS_ARTICLES: NewsArticle[] = [
     content: 'The military in Myanmar has been conducting a campaign of ethnic cleansing and genocide against the Rohingya people since 2016. This has included mass killings, rape, and the razing of villages, leading over a million Rohingya to flee to neighboring Bangladesh. Those who remain in Rakhine State face severe human rights violations, such as forced labor, denial of citizenship, and restricted access to essential services, in what is described as an apartheid-like system.',
   },
   {
+    id: 'news-propublica-disaster-relief',
+    headline: 'Investigation Reveals Flaws in Federal Disaster Relief Distribution',
+    description: 'A new report from ProPublica uncovers significant disparities in how federal aid is distributed after natural disasters, often leaving low-income communities behind.',
+    source: 'ProPublica',
+    type: 'community',
+    category: 'Politics',
+    location: 'National',
+    timestamp: new Date(Date.now() - 3600000 * 20).toISOString(), // 20 hours ago
+    url: '#',
+    content: 'A comprehensive investigation by ProPublica has revealed systemic inequities in the distribution of federal disaster relief funds. The report, which analyzed data from the past decade, found that wealthier communities often receive aid faster and in greater amounts than lower-income communities, even when the latter are more severely affected. The investigation highlights bureaucratic hurdles and a lack of on-the-ground support as key factors contributing to the disparity. Lawmakers are calling for a review of FEMA\'s policies in response to the findings.',
+  },
+  {
     id: 'news-3',
     headline: 'FBI releases annual report on national crime statistics',
     description: 'The FBI has published its latest Uniform Crime Reporting (UCR) data, showing trends in violent and property crime across the country.',
@@ -107,6 +119,18 @@ export const MOCK_NEWS_ARTICLES: NewsArticle[] = [
     timestamp: new Date(Date.now() - 3600000 * 36).toISOString(), // 1.5 days ago
     url: '#',
     content: 'In the Xinjiang region of China, the Uyghur people and other Muslim minorities are facing a campaign of persecution that many experts and organizations have labeled as genocide. The reported abuses include mass arbitrary detention in "re-education" camps, extensive forced labor, mass surveillance, and severe restrictions on cultural and religious practices. Furthermore, reports from the independent Uyghur Tribunal have concluded that violations of reproductive rights, such as forced sterilization, may constitute genocidal intent by the state.',
+  },
+  {
+    id: 'news-marshall-project-solitary',
+    headline: 'States Re-evaluate Solitary Confinement as New Data Emerges on Mental Health Impact',
+    description: 'The Marshall Project reports on a growing bipartisan movement to limit or end the use of solitary confinement in U.S. prisons, citing both humanitarian concerns and new research.',
+    source: 'The Marshall Project',
+    type: 'community',
+    category: 'Public Safety',
+    location: 'National',
+    timestamp: new Date(Date.now() - 3600000 * 42).toISOString(), // 1.75 days ago
+    url: '#',
+    content: 'A new report from The Marshall Project shows a significant shift in how states are approaching solitary confinement. Driven by new data on the severe and long-lasting psychological effects of isolation, at least a dozen states have introduced legislation to limit or ban the practice. The report highlights personal stories from formerly incarcerated individuals and insights from corrections officials who are now advocating for alternative forms of discipline and rehabilitation. The movement is gaining bipartisan support, with lawmakers from both parties citing the high cost and poor outcomes associated with prolonged isolation.',
   },
   {
     id: 'news-4',
@@ -144,6 +168,18 @@ export const MOCK_NEWS_ARTICLES: NewsArticle[] = [
     url: 'https://www.ice.gov/news/releases/ero-boston-removes-unlawfully-present-brazilian-man-convicted-child-rape-wanted',
     content: 'BOSTON — Enforcement and Removal Operations (ERO) Boston removed a 28-year-old unlawfully present Brazilian national on May 15. The man was convicted of aggravated rape of a child in the Worcester Superior Court in December 2020 and sentenced to five to seven years in prison. He was also wanted by law enforcement authorities in Brazil for a homicide. The Brazilian national was transferred to ERO Boston custody on May 10 and removed from the United States via an ICE Air Operations flight. He was turned over to Brazilian law enforcement authorities upon his arrival in Brazil.',
   },
+  {
+    id: 'news-conversation-gardens',
+    headline: 'Why Community Gardens Are a Key Tool for Urban Resilience, According to Research',
+    description: 'An urban planning scholar from The Conversation explains how community gardens do more than just provide food—they build social cohesion and improve public health.',
+    source: 'The Conversation',
+    type: 'community',
+    category: 'Community',
+    location: 'National',
+    timestamp: new Date(Date.now() - 3600000 * 84).toISOString(), // 3.5 days ago
+    url: '#',
+    content: 'New research highlighted in The Conversation demonstrates that community gardens are a vital component of urban infrastructure. Written by a leading academic in urban planning, the article explains that beyond providing fresh produce, these green spaces are critical for fostering social connections among neighbors, improving mental and physical health, and increasing biodiversity in cities. The piece argues that city planners should prioritize the development and protection of community gardens as a low-cost, high-impact strategy for building more resilient and equitable urban environments.',
+  },
    {
     id: 'news-6',
     headline: 'Workers rights march draws thousands in Chicago',
@@ -157,5 +193,3 @@ export const MOCK_NEWS_ARTICLES: NewsArticle[] = [
     content: 'CHICAGO — An estimated 5,000 people marched through downtown Chicago on Monday, calling for increased wages and improved safety protections for essential workers. The march, organized by a coalition of labor unions, included healthcare workers, grocery store employees, and delivery drivers. Protesters carried signs with messages like "Heroes Pay" and "Safety First." The march began at Millennium Park and proceeded to City Hall, where union leaders delivered speeches. The event was peaceful, and while there were some traffic disruptions, no arrests were made. Organizers said they hope the march will put pressure on employers and lawmakers to address their concerns.',
   },
 ];
-
-    
