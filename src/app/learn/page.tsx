@@ -2,18 +2,19 @@
 "use client";
 
 import Link from 'next/link';
-import { ArrowLeft, BookOpen, CheckCircle } from 'lucide-react';
+import { ArrowLeft, BookOpen, CheckCircle, List } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
-import { LessonCard } from '@/components/lesson-card';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { MOCK_LESSONS, type LessonTopic } from '@/lib/lessons-data';
 import { Progress } from '@/components/ui/progress';
 
 export default function LearnPage() {
     // This state would eventually come from a user's profile in Firestore
     const userProgress = {
-        'prompt-engineering': 50,
-        'vibe-coding': 25,
+        'ai-basics': 50,
+        'prompt-engineering': 25,
+        'vibe-coding': 0,
         'computer-programming': 0,
     };
     
@@ -49,28 +50,60 @@ export default function LearnPage() {
         <div className="max-w-4xl mx-auto space-y-8">
             <Card className="bg-muted/50 border-primary/20">
                 <CardHeader>
-                    <CardTitle>Welcome!</CardTitle>
+                    <CardTitle>Welcome to Learn by Voz!</CardTitle>
                 </CardHeader>
                 <CardContent>
                     <p className="text-muted-foreground">
-                        Voz has curated essential lessons to help you learn how to use AI effectively. By the end of these lessons, you’ll have an intermediate understanding of Prompt Engineering, Vibe Coding, and Computer Programming.
+                       Here you’ll find curated lessons designed to help you effectively use AI, understand Prompt Engineering, explore Vibe Coding, and gain a beginner-to-intermediate grasp of Computer Programming.
                     </p>
                 </CardContent>
             </Card>
 
             <div className="space-y-4">
-                <div>
+                 <div>
                     <div className="flex justify-between items-center mb-2">
                         <h2 className="text-lg font-semibold">Your Progress</h2>
                         <span className="text-primary font-bold">{totalProgress}% Complete</span>
                     </div>
                     <Progress value={totalProgress} />
                 </div>
-                 <div className="grid md:grid-cols-3 gap-6">
-                    {MOCK_LESSONS.map(lesson => (
-                        <LessonCard key={lesson.id} lesson={lesson} progress={userProgress[lesson.id as keyof typeof userProgress] || 0} />
+                <Tabs defaultValue="ai-basics" className="w-full">
+                    <TabsList className="grid w-full grid-cols-2 md:grid-cols-4">
+                         {MOCK_LESSONS.map(topic => (
+                            <TabsTrigger key={topic.id} value={topic.id}>{topic.title}</TabsTrigger>
+                        ))}
+                    </TabsList>
+                    {MOCK_LESSONS.map(topic => (
+                        <TabsContent key={topic.id} value={topic.id} className="mt-6">
+                            <Card>
+                                <CardHeader>
+                                    <div className="flex items-start gap-4">
+                                        <div className="p-3 bg-primary/10 text-primary rounded-lg shrink-0">
+                                            {topic.icon}
+                                        </div>
+                                        <div>
+                                            <CardTitle>{topic.title}</CardTitle>
+                                            <CardDescription className="mt-1">{topic.description}</CardDescription>
+                                        </div>
+                                    </div>
+                                </CardHeader>
+                                <CardContent>
+                                    <ul className="space-y-3">
+                                        {topic.lessons.map(lesson => (
+                                            <li key={lesson.title} className="flex items-center justify-between p-3 rounded-md bg-muted/50">
+                                                <div className="flex items-center gap-3">
+                                                    <List className="size-4 text-muted-foreground" />
+                                                    <span className="font-medium">{lesson.title}</span>
+                                                </div>
+                                                <Button size="sm" variant="outline">Start</Button>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </CardContent>
+                            </Card>
+                        </TabsContent>
                     ))}
-                </div>
+                </Tabs>
             </div>
             
             <Card className="text-center p-8 bg-gradient-to-br from-primary/80 to-accent/80 text-primary-foreground">
@@ -79,15 +112,16 @@ export default function LearnPage() {
                 </div>
                 <h3 className="text-2xl font-bold">You're on Your Way!</h3>
                 <p className="mt-2 text-primary-foreground/80">
-                    Complete all lessons to unlock your achievement badge.
-                </p>
-                 <p className="mt-2 text-xs text-primary-foreground/60">
-                    Congratulations! You now have an intermediate understanding of Prompt Engineering, Vibe Coding, and Computer Programming.
+                   Track your progress as you complete lessons. Unlock your Voz Certificate of Intermediate AI & Coding Understanding!
                 </p>
                 <Button variant="secondary" className="mt-6" disabled>
                     Share Your Achievement (Coming Soon)
                 </Button>
             </Card>
+
+            <footer className="text-center text-sm text-muted-foreground pt-4">
+                 🌍 Learn. Create. Build. Powered by VOS.
+            </footer>
         </div>
       </main>
     </div>
