@@ -15,7 +15,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Bookmark, ExternalLink } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
-import { OfficialIcon, CommunityIcon, Share2, Sparkles } from "./icons";
+import { OfficialIcon, CommunityIcon, Sparkles } from "./icons";
 import { ShareButton } from "./share-button";
 import { summarizeNews } from "@/ai/flows/summarize-news-flow";
 import { useToast } from "@/hooks/use-toast";
@@ -68,7 +68,7 @@ export const NewsCard: FC<NewsCardProps> = ({ article }) => {
   const SourceIcon = isOfficial ? OfficialIcon : CommunityIcon;
 
   return (
-    <Card className="flex flex-col">
+    <Card className="flex flex-col transition-all hover:shadow-lg">
       <CardHeader>
         <div className="flex items-start justify-between gap-4">
           <div className="flex-grow">
@@ -89,25 +89,30 @@ export const NewsCard: FC<NewsCardProps> = ({ article }) => {
             </Badge>
         </div>
       </CardHeader>
-      <CardContent className="py-0">
+      <CardContent className="py-0 flex-1">
           <p className="text-sm text-muted-foreground line-clamp-3">{article.description}</p>
           {isLoadingSummary && (
             <div className="mt-4 space-y-2">
                 <Skeleton className="h-4 w-full" />
                 <Skeleton className="h-4 w-5/6" />
+                <Skeleton className="h-4 w-4/6" />
             </div>
           )}
           {summary && (
-              <div className="mt-4 p-3 rounded-md bg-muted/50 border border-border">
+              <div className="mt-4 p-3 rounded-md bg-muted/50 border border-border/50">
+                   <h4 className="flex items-center text-sm font-semibold mb-2 text-primary">
+                      <Sparkles className="size-4 mr-2" />
+                      AI Summary
+                  </h4>
                   <p className="text-sm font-medium text-foreground">{summary}</p>
               </div>
           )}
       </CardContent>
-      <CardFooter className="mt-auto flex justify-between items-center bg-muted/50 py-3 px-6">
+      <CardFooter className="mt-auto flex justify-between items-center bg-muted/50 py-2 px-4">
         <p className="text-xs text-muted-foreground font-semibold uppercase tracking-wider">{article.location}</p>
         <div className="flex items-center gap-1">
-            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={handleSummarize} disabled={isLoadingSummary}>
-                <Sparkles className={`size-4 ${summary ? 'text-primary' : ''}`} />
+            <Button variant="ghost" size="icon" className="h-8 w-8" onClick={handleSummarize} disabled={isLoadingSummary} aria-label="Summarize Article">
+                <Sparkles className={`size-4 transition-colors ${summary ? 'text-primary' : ''}`} />
             </Button>
             <ShareButton
                 title={article.headline}
@@ -117,10 +122,10 @@ export const NewsCard: FC<NewsCardProps> = ({ article }) => {
                 size="icon"
                 className="h-8 w-8"
             />
-            <Button variant="ghost" size="icon" className="h-8 w-8">
+            <Button variant="ghost" size="icon" className="h-8 w-8" aria-label="Bookmark Article">
                 <Bookmark className="size-4" />
             </Button>
-            <Button variant="ghost" size="icon" asChild className="h-8 w-8">
+            <Button variant="ghost" size="icon" asChild className="h-8 w-8" aria-label="Read More">
                  <a href={article.url} target="_blank" rel="noopener noreferrer">
                     <ExternalLink className="size-4" />
                 </a>
