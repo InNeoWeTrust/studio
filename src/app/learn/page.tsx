@@ -1,24 +1,15 @@
 
 "use client";
 
+import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, BookOpen, CheckCircle, List, BrainCircuit, Bot, Code, Sparkles } from 'lucide-react';
+import { ArrowLeft, BookOpen, CheckCircle, List, Sparkles, BrainCircuit, Bot, Code } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Progress } from '@/components/ui/progress';
-
-type Lesson = {
-    title: string;
-};
-
-type LessonTopic = {
-    id: string;
-    title: string;
-    description: string;
-    icon: React.ReactNode;
-    lessons: Lesson[];
-};
+import { LessonDialog } from '@/components/lesson-dialog';
+import type { Lesson, LessonTopic } from '@/lib/lessons-data';
 
 const MOCK_LESSONS: LessonTopic[] = [
     {
@@ -27,10 +18,10 @@ const MOCK_LESSONS: LessonTopic[] = [
         description: 'Understand how AI works, what it can and cannot do, and how to interact with AI systems responsibly.',
         icon: <Sparkles />,
         lessons: [
-            { title: "What is AI?" },
-            { title: "Responsible AI Use" },
-            { title: "Everyday AI Applications" },
-            { title: "Best Practices for AI Interaction" }
+            { id: 'ai-1', title: "What is AI?", content: { type: 'quiz', questions: [{ question: 'Which of these is an example of AI?', options: ['A calculator', 'A self-driving car', 'A microwave'], answer: 'A self-driving car' }] } },
+            { id: 'ai-2', title: "Responsible AI Use" },
+            { id: 'ai-3', title: "Everyday AI Applications" },
+            { id: 'ai-4', title: "Best Practices for AI Interaction" }
         ]
     },
     {
@@ -39,10 +30,10 @@ const MOCK_LESSONS: LessonTopic[] = [
         description: 'Learn how to craft powerful and precise prompts to get the best results from AI.',
         icon: <BrainCircuit />,
         lessons: [
-            { title: "Prompt Basics: Questions vs Commands" },
-            { title: "Context & Clarity" },
-            { title: "Chaining Prompts" },
-            { title: "Intermediate Prompting Techniques" }
+            { id: 'pe-1', title: "Prompt Basics: Questions vs Commands" },
+            { id: 'pe-2', title: "Context & Clarity" },
+            { id: 'pe-3', title: "Chaining Prompts" },
+            { id: 'pe-4', title: "Intermediate Prompting Techniques" }
         ]
     },
     {
@@ -51,10 +42,10 @@ const MOCK_LESSONS: LessonTopic[] = [
         description: 'Explore creative coding concepts to shape unique experiences through Voz’s Vibe Coding approach.',
         icon: <Bot />,
         lessons: [
-            { title: "What is Vibe Coding?" },
-            { title: "Experimenting with Code + Aesthetics" },
-            { title: "Building Vibes into UX" },
-            { title: "Intermediate Vibe Projects" }
+            { id: 'vb-1', title: "What is Vibe Coding?" },
+            { id: 'vb-2', title: "Experimenting with Code + Aesthetics" },
+            { id: 'vb-3', title: "Building Vibes into UX" },
+            { id: 'vb-4', title: "Intermediate Vibe Projects" }
         ]
     },
     {
@@ -63,30 +54,34 @@ const MOCK_LESSONS: LessonTopic[] = [
         description: 'Gain a foundation in computer programming concepts and learn to read/write code at an intermediate level.',
         icon: <Code />,
         lessons: [
-            { title: "Intro to Programming Languages" },
-            { title: "Variables & Data Types" },
-            { title: "Loops & Conditionals" },
-            { title: "Functions & APIs" },
-            { title: "Intermediate Problem Solving" }
+            { id: 'cp-1', title: "Intro to Programming Languages" },
+            { id: 'cp-2', title: "Variables & Data Types" },
+            { id: 'cp-3', title: "Loops & Conditionals" },
+            { id: 'cp-4', title: "Functions & APIs" },
+            { id: 'cp-5', title: "Intermediate Problem Solving" }
         ]
     },
 ];
 
 
 export default function LearnPage() {
-    // This state would eventually come from a user's profile in Firestore
-    const userProgress = {
-        'ai-basics': 50,
-        'prompt-engineering': 25,
-        'vibe-coding': 0,
-        'computer-programming': 0,
+    const [completedLessons, setCompletedLessons] = useState<Set<string>>(new Set());
+    const [activeLesson, setActiveLesson] = useState<Lesson | null>(null);
+
+    const handleStartLesson = (lesson: Lesson) => {
+        setActiveLesson(lesson);
+    };
+
+    const handleCompleteLesson = (lessonId: string) => {
+        setCompletedLessons(prev => new Set(prev).add(lessonId));
+        setActiveLesson(null);
     };
     
-    const totalProgress = Math.round(
-        (Object.values(userProgress).reduce((a, b) => a + b, 0) / (MOCK_LESSONS.length * 100)) * 100
-    );
+    const totalLessons = MOCK_LESSONS.reduce((acc, topic) => acc + topic.lessons.length, 0);
+    const totalProgress = Math.round((completedLessons.size / totalLessons) * 100);
 
   return (
+    <>
     <div className="flex flex-col min-h-screen bg-background">
       <header className="flex items-center justify-between p-4 border-b shrink-0 sticky top-0 bg-background/95 backdrop-blur z-10">
             <div className="flex items-center gap-4">
@@ -153,15 +148,20 @@ export default function LearnPage() {
                                 </CardHeader>
                                 <CardContent>
                                     <ul className="space-y-3">
-                                        {topic.lessons.map(lesson => (
-                                            <li key={lesson.title} className="flex items-center justify-between p-3 rounded-md bg-muted/50">
-                                                <div className="flex items-center gap-3">
-                                                    <List className="size-4 text-muted-foreground" />
-                                                    <span className="font-medium">{lesson.title}</span>
-                                                </div>
-                                                <Button size="sm" variant="outline">Start</Button>
-                                            </li>
-                                        ))}
+                                        {topic.lessons.map(lesson => {
+                                            const isCompleted = completedLessons.has(lesson.id);
+                                            return (
+                                                <li key={lesson.id} className="flex items-center justify-between p-3 rounded-md bg-muted/50">
+                                                    <div className="flex items-center gap-3">
+                                                        {isCompleted ? <CheckCircle className="size-4 text-green-500" /> : <List className="size-4 text-muted-foreground" />}
+                                                        <span className={`font-medium ${isCompleted ? 'text-muted-foreground line-through' : ''}`}>{lesson.title}</span>
+                                                    </div>
+                                                    <Button size="sm" variant={isCompleted ? "secondary" : "outline"} onClick={() => handleStartLesson(lesson)} disabled={isCompleted}>
+                                                        {isCompleted ? "Completed" : "Start"}
+                                                    </Button>
+                                                </li>
+                                            )
+                                        })}
                                     </ul>
                                 </CardContent>
                             </Card>
@@ -189,5 +189,13 @@ export default function LearnPage() {
         </div>
       </main>
     </div>
+    {activeLesson && (
+        <LessonDialog
+            lesson={activeLesson}
+            onClose={() => setActiveLesson(null)}
+            onComplete={handleCompleteLesson}
+        />
+    )}
+    </>
   );
 }
