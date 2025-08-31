@@ -37,7 +37,7 @@ const FindOpportunitiesInputSchema = z.object({
 export type FindOpportunitiesInput = z.infer<typeof FindOpportunitiesInputSchema>;
 
 const FindOpportunitiesOutputSchema = z.object({
-  recommended: z.array(OpportunitySchema).describe("A list of recommended opportunities, ranked by relevance to the user's profile."),
+  recommended: z.array(OpportunitySchema).describe("A list of all provided opportunities, re-ranked by relevance to the user's profile. The full list must be returned, just in a different order."),
 });
 export type FindOpportunitiesOutput = z.infer<typeof FindOpportunitiesOutputSchema>;
 
@@ -65,7 +65,7 @@ const findOpportunitiesPrompt = ai.definePrompt({
         All Available Opportunities (JSON):
         {{{json allOpportunities}}}
 
-        Please re-rank these opportunities based on the user's profile and return the sorted list.
+        Please re-rank these opportunities based on the user's profile and return the full, sorted list in the 'recommended' field.
     `,
 });
 

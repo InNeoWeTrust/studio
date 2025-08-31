@@ -39,8 +39,11 @@ export default function EducationPage() {
         const loadOpportunities = async () => {
             setLoading(true);
             try {
-                // In a real app, you might fetch user-specific data here.
-                // For now, we'll use mock user data for personalization.
+                // In a real app, this is where you would fetch from your live data pipeline API.
+                // We are simulating that by using the mock data.
+                const allFetchedOpportunities = MOCK_SCHOLARSHIPS;
+
+                // The AI flow is used to rank the opportunities based on the user's profile.
                 const userProfile = {
                     educationLevel: "Undergraduate",
                     fieldOfStudy: "Computer Science",
@@ -48,12 +51,16 @@ export default function EducationPage() {
                 };
                 const result = await findOpportunities({
                     userProfile,
-                    allOpportunities: MOCK_SCHOLARSHIPS
+                    allOpportunities: allFetchedOpportunities
                 });
+                
+                // Set the state with the AI-ranked list.
                 setAllOpportunities(result.recommended);
+
             } catch (error) {
                 console.error("Error fetching opportunities:", error);
-                setAllOpportunities(MOCK_SCHOLARSHIPS); // Fallback to mock data
+                // Fallback to the unranked mock data if AI fails.
+                setAllOpportunities(MOCK_SCHOLARSHIPS); 
             } finally {
                 setLoading(false);
             }
