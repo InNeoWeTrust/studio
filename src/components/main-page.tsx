@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useMemo } from "react";
 import { Settings, Newspaper, Video, Users, CloudSun, GraduationCap, Shield, Megaphone, MapPin, X, AlertTriangle } from 'lucide-react';
 import {
   SidebarProvider,
@@ -13,6 +13,8 @@ import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
+  SidebarGroup,
+  SidebarGroupLabel,
 } from "@/components/ui/sidebar";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { AppHeader } from "@/components/app-header";
@@ -42,7 +44,7 @@ export default function MainPage() {
   const handleAlertSelect = useCallback((alert: Alert) => {
     setSelectedAlert((prev) => (prev?.id === alert.id ? null : alert));
   }, []);
-
+  
   const handleCloseCard = () => {
     setSelectedAlert(null);
   }
@@ -83,43 +85,36 @@ export default function MainPage() {
           </div>
         </div>
         <SidebarSeparator />
-        <SidebarContent className="p-2 flex flex-col gap-2">
-            <SidebarMenu>
+        <SidebarContent className="p-0">
+          {activeView === 'map' ? (
+             <ScrollArea className="h-full p-2">
+                <SidebarGroup>
+                    <SidebarGroupLabel>Community Alerts</SidebarGroupLabel>
+                    <div className="flex flex-col gap-2">
+                        {MOCK_ALERTS.map((alert) => (
+                           <AlertCard 
+                             key={alert.id}
+                             alert={alert} 
+                             onSelect={handleAlertSelect} 
+                             isSelected={selectedAlert?.id === alert.id} 
+                           />
+                        ))}
+                    </div>
+                </SidebarGroup>
+            </ScrollArea>
+          ) : (
+             <SidebarMenu className="p-2">
                 <SidebarMenuItem>
-                    <SidebarMenuButton href="/" onClick={() => setActiveView("map")} isActive={activeView === "map"} tooltip="Map View">
+                    <SidebarMenuButton onClick={() => setActiveView("map")} isActive={activeView === "map"} tooltip="Map View">
                         <MapPin />
                         <span>Map View</span>
                     </SidebarMenuButton>
                 </SidebarMenuItem>
-                <SidebarMenuItem>
-                    <SidebarMenuButton href="/videos" tooltip="Live Videos">
-                        <Video />
-                        <span>Live Videos</span>
-                    </SidebarMenuButton>
-                </SidebarMenuItem>
                  <SidebarMenuItem>
-                    <SidebarMenuButton href="/groups" tooltip="Community Groups">
-                        <Users />
-                        <span>Groups</span>
+                    <SidebarMenuButton onClick={() => setActiveView("news")} isActive={activeView === "news"} tooltip="News">
+                        <Newspaper />
+                        <span>News</span>
                     </SidebarMenuButton>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <SidebarMenuButton href="/detainee-finder" tooltip="Detainee Finder">
-                      <Shield />
-                      <span>Detainee Finder</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-                 <SidebarMenuItem>
-                  <SidebarMenuButton onClick={() => setActiveView("reports")} isActive={activeView === "reports"} tooltip="Report Incident">
-                      <AlertTriangle />
-                      <span>Report Incident</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <SidebarMenuButton onClick={() => setActiveView("news")} isActive={activeView === "news"} tooltip="News">
-                      <Newspaper />
-                      <span>News</span>
-                  </SidebarMenuButton>
                 </SidebarMenuItem>
                  <SidebarMenuItem>
                   <SidebarMenuButton onClick={() => setActiveView("education")} isActive={activeView === "education"} tooltip="Education Hub">
@@ -128,21 +123,37 @@ export default function MainPage() {
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                     <SidebarMenuButton href="#" tooltip="Weather Alerts">
-                        <div className="flex justify-between w-full items-center">
-                            <div className="flex items-center gap-2">
-                                <CloudSun />
-                                <span>Weather</span>
-                            </div>
-                            <WeatherDisplay />
-                        </div>
-                    </SidebarMenuButton>
+                  <SidebarMenuButton onClick={() => setActiveView("reports")} isActive={activeView === "reports"} tooltip="Report Incident">
+                      <AlertTriangle />
+                      <span>Report Incident</span>
+                  </SidebarMenuButton>
                 </SidebarMenuItem>
             </SidebarMenu>
+          )}
         </SidebarContent>
         <SidebarSeparator />
         <SidebarFooter className="p-2 flex flex-col gap-2">
-            <div className="flex items-center justify-between group-data-[collapsible=icon]:justify-center">
+           <SidebarMenu>
+              <SidebarMenuItem>
+                  <SidebarMenuButton href="/videos" tooltip="Live Videos">
+                      <Video />
+                      <span>Live Videos</span>
+                  </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                  <SidebarMenuButton href="/groups" tooltip="Community Groups">
+                      <Users />
+                      <span>Groups</span>
+                  </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton href="/detainee-finder" tooltip="Detainee Finder">
+                    <Shield />
+                    <span>Detainee Finder</span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+           </SidebarMenu>
+           <div className="flex items-center justify-between group-data-[collapsible=icon]:justify-center">
                  <Button asChild className="group-data-[collapsible=icon]:size-8">
                     <Link href="/live" className="flex items-center justify-start gap-2">
                         <Video className="size-5" />
