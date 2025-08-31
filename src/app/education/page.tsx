@@ -69,6 +69,9 @@ export default function EducationPage() {
             if (sortBy === 'amount') {
                 return b.amount - a.amount;
             }
+            if (sortBy === 'location') {
+                return a.location.localeCompare(b.location);
+            }
             // Default to deadline
             return getDeadline(a) - getDeadline(b);
         });
@@ -127,6 +130,7 @@ export default function EducationPage() {
                         <SelectContent>
                             <SelectItem value="deadline">Sort by Deadline</SelectItem>
                             <SelectItem value="amount">Sort by Amount</SelectItem>
+                            <SelectItem value="location">Sort by Location</SelectItem>
                         </SelectContent>
                     </Select>
                  </div>
