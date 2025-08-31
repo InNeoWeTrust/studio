@@ -20,6 +20,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger
 } from "@/components/ui/dropdown-menu";
+import { addMonths, format } from "date-fns";
 
 export default function EducationPage() {
     const [searchQuery, setSearchQuery] = useState("");
@@ -39,6 +40,10 @@ export default function EducationPage() {
             return newSet;
         });
     };
+
+    const getDeadline = (item: Scholarship) => {
+        return addMonths(new Date(), item.deadlineMonths).getTime();
+    }
 
     const filteredScholarships = (category: ScholarshipCategory): Scholarship[] => {
         let items: Scholarship[] = MOCK_SCHOLARSHIPS.filter(item => item.category === category);
@@ -65,7 +70,7 @@ export default function EducationPage() {
                 return b.amount - a.amount;
             }
             // Default to deadline
-            return new Date(a.deadline).getTime() - new Date(b.deadline).getTime();
+            return getDeadline(a) - getDeadline(b);
         });
 
         return items;

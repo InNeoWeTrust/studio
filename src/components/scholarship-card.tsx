@@ -2,6 +2,7 @@
 "use client";
 
 import type { FC } from "react";
+import React, { useState, useEffect } from "react";
 import type { Scholarship } from "@/lib/education-data";
 import {
   Card,
@@ -15,12 +16,22 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Bookmark, ExternalLink, Calendar, Target, DollarSign } from "lucide-react";
 import { ShareButton } from "./share-button";
+import { addMonths, format } from "date-fns";
 
 interface ScholarshipCardProps {
   item: Scholarship;
 }
 
 export const ScholarshipCard: FC<ScholarshipCardProps> = ({ item }) => {
+
+  const [deadline, setDeadline] = useState<string | null>(null);
+
+  useEffect(() => {
+    // Calculate the date on the client-side to avoid hydration mismatch
+    const deadlineDate = addMonths(new Date(), item.deadlineMonths);
+    setDeadline(format(deadlineDate, 'PPP'));
+  }, [item.deadlineMonths]);
+
 
   const shareUrl = typeof window !== 'undefined' ? `${window.location.origin}/education?id=${item.id}` : '';
   const shareText = `Check out this opportunity: ${item.title} from ${item.organization}. #VozEducation`;
@@ -44,7 +55,7 @@ export const ScholarshipCard: FC<ScholarshipCardProps> = ({ item }) => {
             </div>
             <div className="flex items-center gap-1.5 text-muted-foreground">
                 <Calendar className="size-4"/>
-                <span>{item.deadline}</span>
+                <span>{deadline || "Loading..."}</span>
             </div>
         </div>
         <div className="mt-4">

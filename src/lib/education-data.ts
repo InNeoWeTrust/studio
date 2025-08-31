@@ -17,7 +17,7 @@ export type Scholarship = {
     category: ScholarshipCategory;
     organization: string;
     amount: number;
-    deadline: string;
+    deadlineMonths: number;
     tags: string[];
     url: string;
 };
@@ -30,7 +30,7 @@ export const MOCK_SCHOLARSHIPS: Scholarship[] = [
         category: 'Scholarships',
         organization: 'Tech for Tomorrow Foundation',
         amount: 10000,
-        deadline: format(addMonths(new Date(), 2), 'PPP'),
+        deadlineMonths: 2,
         tags: ['Undergraduate', 'STEM', 'Latino', 'Black', 'First-Gen'],
         url: '#',
     },
@@ -41,7 +41,7 @@ export const MOCK_SCHOLARSHIPS: Scholarship[] = [
         category: 'Grants',
         organization: 'City Arts Council',
         amount: 5000,
-        deadline: format(addMonths(new Date(), 1), 'PPP'),
+        deadlineMonths: 1,
         tags: ['All Levels', 'Arts', 'Community Project'],
         url: '#',
     },
@@ -52,7 +52,7 @@ export const MOCK_SCHOLARSHIPS: Scholarship[] = [
         category: 'Fellowships',
         organization: 'Green Future Initiative',
         amount: 45000, // Representing a stipend
-        deadline: format(addMonths(new Date(), 3), 'PPP'),
+        deadlineMonths: 3,
         tags: ['Graduate', 'Environmental Science', 'Policy', 'Advocacy'],
         url: '#',
     },
@@ -63,7 +63,7 @@ export const MOCK_SCHOLARSHIPS: Scholarship[] = [
         category: 'Scholarships',
         organization: 'United Education Fund',
         amount: 50000, // Representing full tuition
-        deadline: format(addMonths(new Date(), 4), 'PPP'),
+        deadlineMonths: 4,
         tags: ['Undergraduate', 'First-Gen'],
         url: '#',
     },
@@ -74,7 +74,7 @@ export const MOCK_SCHOLARSHIPS: Scholarship[] = [
         category: 'Workshops',
         organization: 'Small Business Alliance',
         amount: 0,
-        deadline: format(addMonths(new Date(), 0), 'PPP'),
+        deadlineMonths: 0,
         tags: ['All Levels', 'Business', 'Workshop', 'Community'],
         url: '#',
     },
@@ -85,7 +85,7 @@ export const MOCK_SCHOLARSHIPS: Scholarship[] = [
         category: 'Grants',
         organization: 'Tribal Health Scholars',
         amount: 15000,
-        deadline: format(addMonths(new Date(), 2), 'PPP'),
+        deadlineMonths: 2,
         tags: ['Graduate', 'Healthcare', 'Native American'],
         url: '#',
     },
@@ -96,7 +96,7 @@ export const MOCK_SCHOLARSHIPS: Scholarship[] = [
         category: 'Scholarships',
         organization: 'Women in Tech Org',
         amount: 20000,
-        deadline: format(addMonths(new Date(), 3), 'PPP'),
+        deadlineMonths: 3,
         tags: ['Graduate', 'STEM', 'Women', 'Leadership'],
         url: '#',
     },
@@ -107,7 +107,7 @@ export const MOCK_SCHOLARSHIPS: Scholarship[] = [
         category: 'Scholarships',
         organization: 'Pride Foundation',
         amount: 8000,
-        deadline: format(addMonths(new Date(), 1), 'PPP'),
+        deadlineMonths: 1,
         tags: ['All Levels', 'LGBTQ+', 'Leadership', 'Community'],
         url: '#',
     },
