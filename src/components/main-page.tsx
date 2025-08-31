@@ -98,7 +98,7 @@ export default function MainPage() {
                     </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                     <SidebarMenuButton href="/weather" tooltip="Weather Alerts">
+                     <SidebarMenuButton href="#" tooltip="Weather Alerts">
                         <div className="flex justify-between w-full items-center">
                             <div className="flex items-center gap-2">
                                 <CloudSun />
