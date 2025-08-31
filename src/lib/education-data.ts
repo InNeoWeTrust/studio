@@ -7,6 +7,7 @@ export const SCHOLARSHIP_CATEGORIES = [
     'Higher EDU',
     'Fellowships',
     'Workshops',
+    'Certificates',
 ] as const;
 
 export type ScholarshipCategory = (typeof SCHOLARSHIP_CATEGORIES)[number];
@@ -468,5 +469,53 @@ export const MOCK_SCHOLARSHIPS: Scholarship[] = [
         tags: ['Undergraduate', 'PCC', 'Transfer', 'Academic Support'],
         url: 'https://pasadena.edu/academics/support/transfer-center/index.php',
         location: 'Pasadena, CA',
+    },
+    {
+        id: 'cert-1',
+        title: 'Google IT Support Professional Certificate',
+        description: 'Prepare for an entry-level job in IT support. Learn the fundamentals of IT support, including troubleshooting, customer service, networking, operating systems, system administration, and security.',
+        category: 'Certificates',
+        organization: 'Google (on Coursera)',
+        amount: 0,
+        deadlineMonths: 12, // Self-paced
+        tags: ['Beginner', 'IT', 'Technology', 'Online'],
+        url: 'https://www.coursera.org/professional-certificates/google-it-support',
+        location: 'Virtual/Online',
+    },
+    {
+        id: 'cert-2',
+        title: 'IBM Data Science Professional Certificate',
+        description: 'Launch your career in data science. Acquire skills in data analysis, Python, SQL, and machine learning. No prior experience required.',
+        category: 'Certificates',
+        organization: 'IBM (on Coursera)',
+        amount: 0,
+        deadlineMonths: 12, // Self-paced
+        tags: ['Beginner', 'Data Science', 'Technology', 'Online'],
+        url: 'https://www.coursera.org/professional-certificates/ibm-data-science',
+        location: 'Virtual/Online',
+    },
+    {
+        id: 'cert-3',
+        title: 'Introduction to Cybersecurity',
+        description: 'Learn the basics of cybersecurity to build your skills and career in this high-demand field. Offered by Cisco Networking Academy.',
+        category: 'Certificates',
+        organization: 'Cisco (on Class Central)',
+        amount: 0,
+        deadlineMonths: 12, // Self-paced
+        tags: ['Beginner', 'Cybersecurity', 'IT', 'Online'],
+        url: 'https://www.classcentral.com/course/introduction-to-cybersecurity-13728',
+        location: 'Virtual/Online',
+    },
+    {
+        id: 'cert-4',
+        title: 'FreeCodeCamp - Responsive Web Design',
+        description: 'In this course, you\'ll learn the languages that developers use to build webpages: HTML and CSS. Build a photo gallery and a penguin tribute page.',
+        category: 'Certificates',
+        organization: 'FreeCodeCamp',
+        amount: 0,
+        deadlineMonths: 12, // Self-paced
+        tags: ['Beginner', 'Web Development', 'Coding', 'Online'],
+        url: 'https://www.freecodecamp.org/learn/2022/responsive-web-design/',
+        location: 'Virtual/Online',
     },
 ];
