@@ -25,12 +25,11 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "./ui/
 import { Button } from "./ui/button";
 import { useAuth } from "@/hooks/use-auth";
 import { Logo } from "@/components/icons";
-import { AlertCard } from "@/components/alert-card";
+import { AlertCard } from "./alert-card";
 import { WeatherDisplay } from "./weather-display";
 import Link from 'next/link';
-import EducationPage from "@/app/education/page";
 
-type DashboardView = "map" | "education";
+type DashboardView = "map";
 
 export default function MainPage() {
   const { toast } = useToast();
@@ -50,8 +49,6 @@ export default function MainPage() {
     switch (activeView) {
       case "map":
         return <MapView alerts={MOCK_ALERTS} selectedAlert={selectedAlert} onMarkerClick={handleAlertSelect} />;
-      case "education":
-        return <EducationPage />;
       default:
         return <MapView alerts={MOCK_ALERTS} selectedAlert={selectedAlert} onMarkerClick={handleAlertSelect} />;
     }
@@ -80,7 +77,7 @@ export default function MainPage() {
           </div>
         </div>
         <SidebarSeparator />
-        <SidebarContent className="p-2">
+        <SidebarContent className="p-2 overflow-y-auto">
             <SidebarMenu>
                  <SidebarMenuItem>
                   <SidebarMenuButton href="/groups" tooltip="Community Groups">
@@ -95,7 +92,7 @@ export default function MainPage() {
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuButton onClick={() => setActiveView("education")} isActive={activeView === "education"} tooltip="Education Hub">
+                  <SidebarMenuButton href="/education" tooltip="Education Hub">
                       <GraduationCap />
                       <span>Education</span>
                   </SidebarMenuButton>
