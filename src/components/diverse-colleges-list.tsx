@@ -162,6 +162,35 @@ export function DiverseCollegesList() {
                     <p className="text-sm text-muted-foreground mt-4">Many excellent colleges, especially in states like California, Texas, and Florida, have earned the HSI designation. Searching for this status can help students find supportive and culturally rich academic environments.</p>
                 </div>
                 <Separator />
+                 <div>
+                    <h3 className="font-semibold text-lg">Spotlight on Native American & Tribal Colleges</h3>
+                    <p className="text-sm text-muted-foreground mb-4">Tribal Colleges and Universities (TCUs) are institutions controlled and operated by Native American tribes, providing culturally relevant education. Additionally, many universities have strong Native American-Serving, Nontribal Institutions (NASNTI) programs.</p>
+                    <ul className="list-none space-y-4">
+                        <li className="flex items-start gap-4">
+                            <Star className="size-5 text-amber-500 mt-1 shrink-0"/>
+                            <div>
+                                <h4 className="font-semibold">Institute of American Indian Arts (IAIA)</h4>
+                                <p className="text-sm text-muted-foreground">A leader in Native American arts education, offering a unique curriculum that blends contemporary arts with cultural traditions.</p>
+                            </div>
+                        </li>
+                        <li className="flex items-start gap-4">
+                             <Star className="size-5 text-amber-500 mt-1 shrink-0"/>
+                             <div>
+                                <h4 className="font-semibold">Fort Lewis College</h4>
+                                <p className="text-sm text-muted-foreground">A public liberal arts college that offers tuition-free education for Native American students and has a significant Indigenous student body.</p>
+                            </div>
+                        </li>
+                         <li className="flex items-start gap-4">
+                             <Star className="size-5 text-amber-500 mt-1 shrink-0"/>
+                             <div>
+                                <h4 className="font-semibold">Salish Kootenai College</h4>
+                                <p className="text-sm text-muted-foreground">A highly-ranked TCU known for its strong programs in STEM, nursing, and environmental science, all grounded in tribal values.</p>
+                            </div>
+                        </li>
+                    </ul>
+                    <p className="text-sm text-muted-foreground mt-4">There are over 35 TCUs in the United States. We recommend exploring the American Indian Higher Education Consortium (AIHEC) for a full list.</p>
+                </div>
+                <Separator />
                 <div>
                     <h3 className="font-semibold text-lg">Niche - "Most Diverse Colleges in America" (Top 25)</h3>
                     <p className="text-sm text-muted-foreground mb-4">Niche's rankings are based on socio-economic, geographic, and ethnic diversity. <a href="https://www.niche.com/colleges/search/most-diverse-colleges/" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline">Source <ExternalLink className="inline size-3 ml-1"/></a></p>
