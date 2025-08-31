@@ -25,6 +25,7 @@ export default function OurEarthPage() {
     // State for Carbon Footprint Calculator
     const [milesDriven, setMilesDriven] = useState(100);
     const [electricityUsage, setElectricityUsage] = useState(75); // in USD
+    const [wasteRecycling, setWasteRecycling] = useState(50); // percentage
 
     // In a real app, this would be fetched from an API
     const communityActions = [
@@ -43,12 +44,15 @@ export default function OurEarthPage() {
         // Constants for calculation (approximations)
         const EMISSIONS_PER_MILE_DRIVEN = 0.404; // kg CO2 per mile (avg. passenger vehicle)
         const EMISSIONS_PER_DOLLAR_ELECTRICITY = 12.2; // kg CO2 per dollar spent (avg. US residential)
+        const AVG_US_WASTE_EMISSIONS = 600; // kg CO2 per person per year from waste
         const AVG_US_FOOTPRINT = 16000; // kg CO2 per year
 
         const transportEmissions = milesDriven * 52 * EMISSIONS_PER_MILE_DRIVEN;
         const energyEmissions = electricityUsage * 12 * EMISSIONS_PER_DOLLAR_ELECTRICITY;
-        
-        const totalEmissions = transportEmissions + energyEmissions; // in kg CO2 per year
+        // Assume linear reduction in waste emissions based on recycling percentage
+        const wasteEmissions = AVG_US_WASTE_EMISSIONS * (1 - (wasteRecycling / 100));
+
+        const totalEmissions = transportEmissions + energyEmissions + wasteEmissions; // in kg CO2 per year
         
         const percentageOfAverage = Math.min(((totalEmissions / AVG_US_FOOTPRINT) * 100), 150);
 
@@ -56,9 +60,10 @@ export default function OurEarthPage() {
             total: totalEmissions,
             transport: transportEmissions,
             energy: energyEmissions,
+            waste: wasteEmissions,
             percentage: percentageOfAverage,
         };
-    }, [milesDriven, electricityUsage]);
+    }, [milesDriven, electricityUsage, wasteRecycling]);
 
 
   return (
@@ -176,8 +181,19 @@ export default function OurEarthPage() {
                                     </div>
                                 </div>
                                  <div className="space-y-4">
-                                    <Label className="flex items-center gap-2"><Recycle /> Waste (Coming Soon)</Label>
-                                    <p className="text-sm text-muted-foreground">More factors like waste and diet will be added soon for a more accurate calculation.</p>
+                                    <Label className="flex items-center gap-2"><Recycle /> Waste</Label>
+                                    <div className="space-y-2">
+                                        <div className="flex justify-between items-center">
+                                            <p className="text-sm text-muted-foreground">Percentage of waste recycled</p>
+                                            <p className="font-bold text-primary">{wasteRecycling}%</p>
+                                        </div>
+                                        <Slider
+                                            value={[wasteRecycling]}
+                                            onValueChange={(value) => setWasteRecycling(value[0])}
+                                            max={100}
+                                            step={5}
+                                        />
+                                    </div>
                                 </div>
                             </div>
                             <div className="flex flex-col items-center justify-center p-6 bg-muted rounded-lg">
