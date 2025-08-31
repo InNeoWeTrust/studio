@@ -3,7 +3,7 @@
 
 import { useState, useMemo, useEffect, useCallback } from "react";
 import Link from 'next/link';
-import { ArrowLeft, GraduationCap, Search, SlidersHorizontal } from "lucide-react";
+import { ArrowLeft, GraduationCap, Search, SlidersHorizontal, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -182,6 +182,12 @@ export default function EducationPage() {
                     </div>
                 </div>
                  <div className="flex items-center gap-2">
+                    <Button variant="outline" asChild>
+                        <Link href="/">
+                            <MapPin className="mr-2"/>
+                            Map
+                        </Link>
+                    </Button>
                     <div className="relative w-full max-w-sm">
                         <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
                         <Input 
