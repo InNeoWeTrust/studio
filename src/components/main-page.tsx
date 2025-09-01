@@ -80,6 +80,12 @@ export default function MainPage() {
         <SidebarContent className="p-2 overflow-auto">
             <SidebarMenu>
                  <SidebarMenuItem>
+                  <SidebarMenuButton href="/" tooltip="Home">
+                      <Home />
+                      <span>Home</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+                 <SidebarMenuItem>
                   <SidebarMenuButton href="/detainee-finder" tooltip="Detainee Finder">
                       <Shield />
                       <span>Detainee Finder</span>
