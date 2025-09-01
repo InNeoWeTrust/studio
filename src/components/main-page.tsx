@@ -29,12 +29,9 @@ import { AlertCard } from "./alert-card";
 import { WeatherDisplay } from "./weather-display";
 import Link from 'next/link';
 
-type DashboardView = "map";
-
 export default function MainPage() {
   const { toast } = useToast();
   const [selectedAlert, setSelectedAlert] = useState<Alert | null>(null);
-  const [activeView, setActiveView] = useState<DashboardView>("map");
   const { user, loading } = useAuth();
 
   const handleAlertSelect = useCallback((alert: Alert) => {
@@ -43,15 +40,6 @@ export default function MainPage() {
   
   const handleCloseCard = () => {
     setSelectedAlert(null);
-  }
-
-  const renderActiveView = () => {
-    switch (activeView) {
-      case "map":
-        return <MapView alerts={MOCK_ALERTS} selectedAlert={selectedAlert} onMarkerClick={handleAlertSelect} />;
-      default:
-        return <MapView alerts={MOCK_ALERTS} selectedAlert={selectedAlert} onMarkerClick={handleAlertSelect} />;
-    }
   }
 
   if (loading) {
@@ -132,7 +120,6 @@ export default function MainPage() {
                 </SidebarMenuItem>
             </SidebarMenu>
 
-            {activeView === 'map' && (
               <>
                 <SidebarSeparator className="my-4" />
                 <SidebarGroup>
@@ -149,7 +136,6 @@ export default function MainPage() {
                     </div>
                 </SidebarGroup>
               </>
-            )}
         </SidebarContent>
         <SidebarSeparator />
         <SidebarFooter className="p-2 flex flex-col gap-2">
@@ -173,9 +159,9 @@ export default function MainPage() {
         </SidebarFooter>
       </Sidebar>
       <main className="flex-1 relative overflow-hidden">
-        {renderActiveView()}
+        <MapView alerts={MOCK_ALERTS} selectedAlert={selectedAlert} onMarkerClick={handleAlertSelect} />
         
-        {selectedAlert && activeView === 'map' && (
+        {selectedAlert && (
             <Card className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 w-full max-w-md shadow-2xl">
                 <CardHeader>
                     <CardTitle className="flex items-start justify-between">
