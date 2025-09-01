@@ -258,6 +258,11 @@ export default function EducationPage() {
         <div className="flex flex-col h-full bg-background">
              <header className="flex items-center justify-between p-4 border-b shrink-0 gap-4">
                 <div className="flex items-center gap-4">
+                    <Button variant="ghost" size="icon" asChild>
+                        <Link href="/home">
+                            <ArrowLeft />
+                        </Link>
+                    </Button>
                     <div className="flex items-center gap-3">
                         <GraduationCap className="size-8 text-primary" />
                         <div>
@@ -267,12 +272,6 @@ export default function EducationPage() {
                     </div>
                 </div>
                  <div className="flex items-center gap-2">
-                    <Button variant="outline" asChild>
-                        <Link href="/">
-                            <MapPin className="mr-2"/>
-                            Map
-                        </Link>
-                    </Button>
                     <div className="relative w-full max-w-sm">
                         <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground size-4" />
                         <Input 
