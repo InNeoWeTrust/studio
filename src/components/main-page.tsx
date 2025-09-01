@@ -130,12 +130,6 @@ export default function MainPage() {
                         <WeatherDisplay />
                     </div>
                 </SidebarMenuItem>
-                 <SidebarMenuItem>
-                  <SidebarMenuButton href="/tools" tooltip="Tools">
-                      <Wrench />
-                      <span>Tools</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton href="/ur-village" tooltip="UR Village">
                       <HeartHandshake />

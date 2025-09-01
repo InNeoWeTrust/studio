@@ -3,7 +3,7 @@
 
 import { useState, useMemo, useEffect, useCallback } from "react";
 import Link from 'next/link';
-import { ArrowLeft, GraduationCap, Search, SlidersHorizontal, MapPin } from "lucide-react";
+import { ArrowLeft, GraduationCap, Search, SlidersHorizontal, MapPin, Image as ImageIcon, Youtube, Wrench } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -12,6 +12,13 @@ import { SCHOLARSHIP_CATEGORIES, type ScholarshipCategory } from "@/lib/educatio
 import type { Scholarship } from "@/lib/education-data";
 import { ScholarshipCard } from "@/components/scholarship-card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -27,6 +34,8 @@ import { useAuth } from "@/hooks/use-auth";
 import { DiverseCollegesList } from "@/components/diverse-colleges-list";
 
 const LOCAL_STORAGE_KEY_PROFILE = "voz-user-profile";
+const EDUCATION_TABS = [...SCHOLARSHIP_CATEGORIES, "Tools"] as const;
+type EducationTab = typeof EDUCATION_TABS[number];
 
 export default function EducationPage() {
     const [searchQuery, setSearchQuery] = useState("");
@@ -145,8 +154,8 @@ export default function EducationPage() {
         return items;
     };
 
-    const renderScholarshipGrid = (category: ScholarshipCategory) => {
-        if (loading) {
+    const renderScholarshipGrid = (category: EducationTab) => {
+        if (loading && category !== 'Tools') {
             return (
                 <div className="p-4 md:p-8 grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
                     {Array.from({length: 6}).map((_, i) => <Skeleton key={i} className="h-96 w-full" />)}
@@ -161,8 +170,72 @@ export default function EducationPage() {
                  </div>
             )
         }
+
+        if (category === 'Tools') {
+            return (
+                <div className="p-4 md:p-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <Card className="flex flex-col">
+                        <CardHeader>
+                            <div className="flex items-center gap-4">
+                                <ImageIcon className="size-8 text-primary" />
+                                <CardTitle>Image Editor</CardTitle>
+                            </div>
+                            <CardDescription>A powerful in-app tool for quick edits, resizing, and filters.</CardDescription>
+                        </CardHeader>
+                        <CardContent className="flex-1">
+                            <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
+                                <li>Crop & Resize</li>
+                                <li>Apply Filters</li>
+                                <li>Add Text & Stickers</li>
+                            </ul>
+                        </CardContent>
+                        <CardContent>
+                            <Button className="w-full" disabled>Coming Soon</Button>
+                        </CardContent>
+                    </Card>
+                     <Card className="flex flex-col">
+                        <CardHeader>
+                            <div className="flex items-center gap-4">
+                                <Youtube className="size-8 text-destructive" />
+                                <CardTitle>YouTube Manager</CardTitle>
+                            </div>
+                            <CardDescription>Manage your channel, analyze video performance, and find content ideas.</CardDescription>
+                        </CardHeader>
+                         <CardContent className="flex-1">
+                            <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
+                                <li>View Analytics</li>
+                                <li>Keyword Research</li>
+                                <li>Comment Management</li>
+                            </ul>
+                        </CardContent>
+                        <CardContent>
+                            <Button className="w-full" disabled>Coming Soon</Button>
+                        </CardContent>
+                    </Card>
+                     <Card className="flex flex-col">
+                        <CardHeader>
+                             <div className="flex items-center gap-4">
+                                <Search className="size-8 text-accent" />
+                                <CardTitle>SEO Toolkit</CardTitle>
+                            </div>
+                            <CardDescription>Boost your online presence with a suite of essential SEO tools.</CardDescription>
+                        </CardHeader>
+                         <CardContent className="flex-1">
+                            <ul className="list-disc list-inside text-sm text-muted-foreground space-y-1">
+                                <li>Keyword Rank Checker</li>
+                                <li>Backlink Analyzer</li>
+                                <li>Website Audit</li>
+                            </ul>
+                        </CardContent>
+                        <CardContent>
+                           <Button className="w-full" disabled>Coming Soon</Button>
+                        </CardContent>
+                    </Card>
+                </div>
+            )
+        }
         
-        const scholarships = filteredAndSortedScholarships(category);
+        const scholarships = filteredAndSortedScholarships(category as ScholarshipCategory);
         
         return (
             <div className="space-y-8 p-4 md:p-8">
@@ -243,13 +316,13 @@ export default function EducationPage() {
             <main className="flex-1 overflow-y-auto">
                  <Tabs defaultValue={SCHOLARSHIP_CATEGORIES[0]} className="h-full flex flex-col">
                     <div className="p-4 border-b">
-                        <TabsList className="grid w-full grid-cols-3 lg:grid-cols-6">
-                            {SCHOLARSHIP_CATEGORIES.map((category) => (
+                        <TabsList className="grid w-full grid-cols-4 lg:grid-cols-7">
+                            {EDUCATION_TABS.map((category) => (
                                 <TabsTrigger key={category} value={category}>{category}</TabsTrigger>
                             ))}
                         </TabsList>
                     </div>
-                    {SCHOLARSHIP_CATEGORIES.map((category) => (
+                    {EDUCATION_TABS.map((category) => (
                          <TabsContent key={category} value={category} className="flex-1 overflow-y-auto">
                             <ScrollArea className="h-full">
                                {renderScholarshipGrid(category)}
