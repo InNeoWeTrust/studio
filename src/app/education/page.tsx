@@ -154,12 +154,18 @@ export default function EducationPage() {
             )
         }
         
+        if (category === 'Higher EDU') {
+            return (
+                 <div className="space-y-8 p-4 md:p-8">
+                     <DiverseCollegesList />
+                 </div>
+            )
+        }
+        
         const scholarships = filteredAndSortedScholarships(category);
         
         return (
             <div className="space-y-8 p-4 md:p-8">
-                {category === 'Higher EDU' && <DiverseCollegesList />}
-                
                 {scholarships.length > 0 ? (
                     <div className="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
                         {scholarships.map((item) => (
