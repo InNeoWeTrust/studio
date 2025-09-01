@@ -2,7 +2,7 @@
 "use client";
 
 import { useState, useCallback, useMemo } from "react";
-import { Settings, Newspaper, Video, Users, CloudSun, GraduationCap, Shield, Megaphone, MapPin, X, AlertTriangle, HeartHandshake, BookOpen, Home } from 'lucide-react';
+import { Settings, Newspaper, Video, Users, CloudSun, GraduationCap, Shield, Megaphone, MapPin, X, AlertTriangle, HeartHandshake, BookOpen, Home, Wrench } from 'lucide-react';
 import {
   SidebarProvider,
   Sidebar,
@@ -80,7 +80,7 @@ export default function MainPage() {
         <SidebarContent className="p-2 overflow-auto">
             <SidebarMenu>
                  <SidebarMenuItem>
-                  <SidebarMenuButton href="/" tooltip="Home">
+                  <SidebarMenuButton href="/home" tooltip="Home">
                       <Home />
                       <span>Home</span>
                   </SidebarMenuButton>
@@ -129,6 +129,12 @@ export default function MainPage() {
                         </SidebarMenuButton>
                         <WeatherDisplay />
                     </div>
+                </SidebarMenuItem>
+                 <SidebarMenuItem>
+                  <SidebarMenuButton href="/tools" tooltip="Tools">
+                      <Wrench />
+                      <span>Tools</span>
+                  </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                   <SidebarMenuButton href="/ur-village" tooltip="UR Village">
