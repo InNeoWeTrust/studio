@@ -1,8 +1,10 @@
 
 const functions = require("firebase-functions");
 const admin = require("firebase-admin");
+const axios = require("axios");
 
 admin.initializeApp();
+const db = admin.firestore();
 
 exports.notifyNewLiveStream = functions.firestore
   .document("live_streams/{streamId}")
@@ -41,3 +43,39 @@ exports.updateEcoQuizLeaderboard = functions.firestore
       top
     });
   });
+
+exports.fetchEnvNews = functions.pubsub.schedule("every 1 hours").onRun(async () => {
+  try {
+    const response = await axios.get("https://newsapi.org/v2/everything", {
+      params: {
+        q: "climate change OR renewable energy OR environment",
+        // Remember to replace "YOUR_NEWS_API_KEY" with your actual NewsAPI key
+        // in the Firebase environment configuration.
+        apiKey: functions.config().news.key || "YOUR_NEWS_API_KEY"
+      }
+    });
+
+    const articles = response.data.articles;
+    const newsCollection = db.collection("environmentNews");
+
+    const batch = db.batch();
+
+    for (const article of articles) {
+      // Use a consistent ID to avoid duplicates, like the article URL
+      const docId = encodeURIComponent(article.url);
+      const docRef = newsCollection.doc(docId);
+      batch.set(docRef, {
+        title: article.title,
+        description: article.description,
+        url: article.url,
+        source: article.source.name,
+        imageUrl: article.urlToImage,
+        timestamp: new Date(article.publishedAt)
+      }, { merge: true });
+    }
+    await batch.commit();
+    console.log("Environment news updated successfully!");
+  } catch (error) {
+    console.error("Error fetching environmental news:", error);
+  }
+});
