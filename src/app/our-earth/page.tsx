@@ -112,6 +112,17 @@ export default function OurEarthPage() {
 
                 {/* LEARN TAB */}
                 <TabsContent value="learn" className="mt-6 space-y-8">
+                     <Card>
+                        <CardHeader>
+                            <CardTitle>Environmental News Feed</CardTitle>
+                            <CardDescription>Curated articles on climate action, renewable energy, and sustainability.</CardDescription>
+                        </CardHeader>
+                        <CardContent className="grid gap-6 md:grid-cols-2">
+                            {environmentalNews.map(article => (
+                                <NewsCard key={article.id} article={article} />
+                            ))}
+                        </CardContent>
+                    </Card>
                     <Card>
                         <CardHeader>
                             <CardTitle>Daily Eco-Friendly Tips</CardTitle>
@@ -120,17 +131,6 @@ export default function OurEarthPage() {
                         <CardContent className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                             {MOCK_ECO_TIPS.map(tip => (
                                 <EcoTipCard key={tip.id} tip={tip} />
-                            ))}
-                        </CardContent>
-                    </Card>
-                    <Card>
-                        <CardHeader>
-                            <CardTitle>Environmental News Feed</CardTitle>
-                            <CardDescription>Curated articles on climate action, renewable energy, and sustainability.</CardDescription>
-                        </CardHeader>
-                        <CardContent className="grid gap-6 md:grid-cols-2">
-                            {environmentalNews.map(article => (
-                                <NewsCard key={article.id} article={article} />
                             ))}
                         </CardContent>
                     </Card>
