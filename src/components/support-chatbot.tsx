@@ -2,6 +2,7 @@
 "use client";
 
 import { useState, useRef, useEffect, type FormEvent, useCallback } from "react";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -198,19 +199,29 @@ export function SupportChatbot() {
   }
 
   const renderWelcomeMessage = () => (
-    <div className="flex flex-col items-center text-center p-4">
-         <Avatar className="h-12 w-12 mb-4">
-            <AvatarImage asChild src="/logo.svg">
-                <Logo />
-            </AvatarImage>
-            <AvatarFallback>VB</AvatarFallback>
-        </Avatar>
-        <p className="font-semibold text-foreground">
-             👋 Hi, I’m VozBot!
-        </p>
-        <p className="text-muted-foreground text-sm mt-1">
-             I’m here to help you explore, stay safe, and connect with your community. What would you like to do today?
-        </p>
+     <div className="relative flex flex-col items-center justify-end text-center p-4 h-64 rounded-lg overflow-hidden">
+        <Image
+            src="https://picsum.photos/seed/fashion-headshot/400/600"
+            alt="Fashion headshot"
+            fill
+            className="object-cover"
+            data-ai-hint="fashion headshot"
+        />
+         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
+         <div className="relative z-10 text-white">
+            <Avatar className="h-12 w-12 mb-2 border-2 border-white/50 mx-auto">
+                <AvatarImage asChild src="/logo.svg">
+                    <Logo />
+                </AvatarImage>
+                <AvatarFallback>VB</AvatarFallback>
+            </Avatar>
+            <p className="font-semibold text-white">
+                👋 Hi, I’m VozBot!
+            </p>
+            <p className="text-white/80 text-sm mt-1">
+                How can I help you today?
+            </p>
+        </div>
     </div>
   );
 
