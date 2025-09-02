@@ -107,7 +107,7 @@ export default function OurEarthPage() {
                     <TabsTrigger value="learn"><BookOpen className="mr-2"/>Learn</TabsTrigger>
                     <TabsTrigger value="act"><Handshake className="mr-2"/>Act</TabsTrigger>
                     <TabsTrigger value="track"><Target className="mr-2"/>Track</TabsTrigger>
-                    <TabsTrigger value="play" disabled><Gamepad className="mr-2"/>Play</TabsTrigger>
+                    <TabsTrigger value="play"><Gamepad className="mr-2"/>Play</TabsTrigger>
                 </TabsList>
 
                 {/* LEARN TAB */}
@@ -293,8 +293,14 @@ export default function OurEarthPage() {
                         </CardHeader>
                         <CardContent className="text-center py-16 text-muted-foreground">
                            <Gamepad className="size-16 mx-auto mb-4" />
-                           <p className="font-semibold">Coming Soon!</p>
-                           <p>Interactive games and challenges are on the way.</p>
+                           <h3 className="text-lg font-semibold">Coming Soon!</h3>
+                           <p>Interactive games and challenges are on the way, including:</p>
+                           <ul className="mt-4 space-y-1 list-disc list-inside text-left max-w-md mx-auto">
+                               <li><b>Eco-Quizzes:</b> Test your knowledge and earn badges.</li>
+                               <li><b>Trash Sorting Game:</b> Learn to recycle, compost, and dispose of waste correctly.</li>
+                               <li><b>Plant a Virtual Tree:</b> Track your real-world eco-friendly habits.</li>
+                               <li><b>Fix the City Simulation:</b> See the impact of your choices on a virtual city.</li>
+                           </ul>
                         </CardContent>
                     </Card>
                 </TabsContent>
