@@ -85,7 +85,7 @@ export const LiveVideoCard: FC<LiveVideoCardProps> = ({ video }) => {
             </Avatar>
             <div>
                  <p className="text-sm font-semibold">{video.streamer.name}</p>
-                 <p className="text-xs text-muted-foreground">{timeAgo}</p>
+                 <p className="text-xs text-muted-foreground">{timeAgo || '...'}</p>
             </div>
         </div>
         {video.streamer.trustScore && (

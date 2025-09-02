@@ -25,8 +25,10 @@ interface ScholarshipCardProps {
 export const ScholarshipCard: FC<ScholarshipCardProps> = ({ item }) => {
 
   const [deadline, setDeadline] = useState<string | null>(null);
+  const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
+    setIsClient(true);
     // Calculate the date on the client-side to avoid hydration mismatch
     const deadlineDate = addMonths(new Date(), item.deadlineMonths);
     setDeadline(format(deadlineDate, 'PPP'));
@@ -55,7 +57,7 @@ export const ScholarshipCard: FC<ScholarshipCardProps> = ({ item }) => {
             </div>
             <div className="flex items-center gap-1.5 text-muted-foreground">
                 <Calendar className="size-4"/>
-                <span>{deadline || "Loading..."}</span>
+                <span>{isClient ? deadline : "..."}</span>
             </div>
              <div className="flex items-center gap-1.5 text-muted-foreground">
                 <MapPin className="size-4"/>

@@ -71,7 +71,7 @@ export const AlertCard: FC<AlertCardProps> = ({ alert, onSelect, isSelected }) =
                     />
                 </div>
             </div>
-            <CardDescription className="mt-0.5 text-xs">{timeAgo}</CardDescription>
+            <CardDescription className="mt-0.5 text-xs">{timeAgo || '...'}</CardDescription>
           </div>
           <Badge variant={isOfficial ? "default" : "secondary"} className="text-xs shrink-0 rounded-md whitespace-nowrap">
             {alert.category}

@@ -84,7 +84,7 @@ export const NewsCard: FC<NewsCardProps> = ({ article }) => {
                     <SourceIcon className="size-4 text-muted-foreground" />
                     <span>{article.source}</span>
                     <span className="text-muted-foreground/50">|</span>
-                    <span>{timeAgo}</span>
+                    <span>{timeAgo || '...'}</span>
                 </CardDescription>
                 <CardTitle className="text-lg font-bold leading-tight hover:underline">
                     {article.headline}
