@@ -9,7 +9,7 @@ export function AppHeader() {
         <h1 className="text-xl font-bold tracking-tight text-sidebar-foreground">
           Voz
         </h1>
-        <p className="text-[10px] text-sidebar-primary leading-tight drop-shadow-sm">
+        <p className="text-[10px] text-sidebar-foreground leading-tight drop-shadow">
           Your Voice. Your Safety. Our Community
         </p>
       </div>
