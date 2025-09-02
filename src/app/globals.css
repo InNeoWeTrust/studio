@@ -29,14 +29,14 @@
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
     --radius: 0.8rem;
-    --sidebar-background: 216 69% 86%; /* Pale Blue */
-    --sidebar-foreground: 222.2 47.4% 11.2%; /* Dark text */
-    --sidebar-primary: 0 73% 81%; /* Pink accent */
-    --sidebar-primary-foreground: 222.2 47.4% 11.2%;
-    --sidebar-accent: 216 69% 91%;
-    --sidebar-accent-foreground: 222.2 47.4% 11.2%;
-    --sidebar-border: 216 69% 81%;
-    --sidebar-ring: 0 73% 81%;
+    --sidebar-background: 150 50% 30%; /* Emerald Chrome */
+    --sidebar-foreground: 150 20% 95%; /* Light text for contrast */
+    --sidebar-primary: 150 50% 50%; /* Brighter Emerald for primary actions */
+    --sidebar-primary-foreground: 150 20% 95%;
+    --sidebar-accent: 150 50% 40%; /* Slightly lighter accent */
+    --sidebar-accent-foreground: 150 20% 95%;
+    --sidebar-border: 150 50% 35%;
+    --sidebar-ring: 150 50% 55%;
   }
 
   .dark {
@@ -64,14 +64,14 @@
     --chart-3: 30 80% 55%;
     --chart-4: 280 65% 60%;
     --chart-5: 340 75% 55%;
-    --sidebar-background: 216 69% 86%;
-    --sidebar-foreground: 222.2 47.4% 11.2%;
-    --sidebar-primary: 0 73% 81%;
-    --sidebar-primary-foreground: 222.2 47.4% 11.2%;
-    --sidebar-accent: 216 69% 91%;
-    --sidebar-accent-foreground: 222.2 47.4% 11.2%;
-    --sidebar-border: 216 69% 81%;
-    --sidebar-ring: 0 73% 81%;
+    --sidebar-background: 150 50% 25%; /* Darker Emerald Chrome for dark mode */
+    --sidebar-foreground: 150 20% 95%;
+    --sidebar-primary: 150 50% 45%;
+    --sidebar-primary-foreground: 150 20% 95%;
+    --sidebar-accent: 150 50% 35%;
+    --sidebar-accent-foreground: 150 20% 95%;
+    --sidebar-border: 150 50% 30%;
+    --sidebar-ring: 150 50% 50%;
   }
 }
 
