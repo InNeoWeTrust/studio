@@ -38,7 +38,7 @@ export default function NewsPage() {
     }, [selectedCategory, searchQuery]);
 
     const newsAlerts: AlertType[] = useMemo(() => {
-        return filteredArticles().map(article => ({
+        return filteredArticles.map(article => ({
             id: article.id,
             type: article.type,
             category: article.category,
@@ -110,8 +110,8 @@ export default function NewsPage() {
                             <div className="p-4 md:p-8">
                                 <h2 className="text-2xl font-bold mb-6">{selectedCategory} News</h2>
                                 <div className="grid gap-6 md:grid-cols-2">
-                                    {filteredArticles().length > 0 ? (
-                                        filteredArticles().map((article) => (
+                                    {filteredArticles.length > 0 ? (
+                                        filteredArticles.map((article) => (
                                             <NewsCard key={article.id} article={article} />
                                         ))
                                     ) : (
