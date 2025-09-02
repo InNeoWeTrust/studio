@@ -94,12 +94,12 @@ const reportIncidentPrompt = ai.definePrompt({
                     User: {{{content}}}
                 {{/if}}
                 {{#if (eq role 'model')}}
-                    VozBot: {{{content}}}
+                    Viv A.I.: {{{content}}}
                 {{/if}}
             {{/each}}
         {{/if}}
         User's latest message: {{{message}}}
-        VozBot:
+        Viv A.I.:
     `,
 });
 
