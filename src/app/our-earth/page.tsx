@@ -17,6 +17,7 @@ import { Slider } from '@/components/ui/slider';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { MOCK_NEWS_ARTICLES } from '@/lib/news-data';
 import { NewsCard } from '@/components/news-card';
+import { EcoQuiz } from '@/components/eco-quiz';
 
 export default function OurEarthPage() {
     const [userPledges, setUserPledges] = useState([
@@ -291,16 +292,8 @@ export default function OurEarthPage() {
                             <CardTitle>Play & Discover</CardTitle>
                              <CardDescription>Engage with interactive games and quizzes to learn about sustainability in a fun new way.</CardDescription>
                         </CardHeader>
-                        <CardContent className="text-center py-16 text-muted-foreground">
-                           <Gamepad className="size-16 mx-auto mb-4" />
-                           <h3 className="text-lg font-semibold">Coming Soon!</h3>
-                           <p>Interactive games and challenges are on the way, including:</p>
-                           <ul className="mt-4 space-y-1 list-disc list-inside text-left max-w-md mx-auto">
-                               <li><b>Eco-Quizzes:</b> Test your knowledge and earn badges.</li>
-                               <li><b>Trash Sorting Game:</b> Learn to recycle, compost, and dispose of waste correctly.</li>
-                               <li><b>Plant a Virtual Tree:</b> Track your real-world eco-friendly habits.</li>
-                               <li><b>Fix the City Simulation:</b> See the impact of your choices on a virtual city.</li>
-                           </ul>
+                        <CardContent className="py-6">
+                           <EcoQuiz />
                         </CardContent>
                     </Card>
                 </TabsContent>
