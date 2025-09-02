@@ -61,10 +61,10 @@ const MapView: FC<MapViewProps> = ({ alerts, selectedAlert, onMarkerClick, showF
     return (
       <div className="flex h-full w-full items-center justify-center bg-muted">
         <p className="text-center text-muted-foreground p-4">
-          <b>Google Maps API Key is missing.</b>
+          <b>Google Maps API Key is missing or invalid.</b>
           <br />
           Please add your key to the
-          <code className="bg-background p-1 rounded-sm text-xs mx-1">.env.local</code> file.
+          <code className="bg-background p-1 rounded-sm text-xs mx-1">.env.local</code> file and ensure billing is enabled for your Google Cloud project.
         </p>
       </div>
     );
@@ -206,3 +206,4 @@ const MapContent: FC<MapContentProps> = ({ alerts, selectedAlert, onMarkerClick 
 }
 
 export default MapView;
+
