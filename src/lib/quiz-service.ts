@@ -1,4 +1,5 @@
 
+
 export interface Question {
     q: string;
     choices: string[];
@@ -13,6 +14,8 @@ export interface Quiz {
     active: boolean;
 }
 
+// Note: The new component fetches data directly from Firestore.
+// This service file is now primarily for holding the type definitions.
 const MOCK_QUIZZES: Quiz[] = [
     {
       id: 'daily_quiz',
@@ -49,21 +52,13 @@ const MOCK_QUIZZES: Quiz[] = [
 
 
 /**
- * Fetches a quiz by its ID.
+ * Fetches a quiz by its ID from mock data.
  * @param quizId The ID of the quiz to fetch.
  * @returns The quiz object, or null if not found.
  */
 export async function getQuiz(quizId: string): Promise<Quiz | null> {
-    // In a real app, this would be a Firestore query:
-    // const db = getFirestore();
-    // const docRef = doc(db, 'eco_quizzes', quizId);
-    // const docSnap = await getDoc(docRef);
-    // if (docSnap.exists()) {
-    //     return { id: docSnap.id, ...docSnap.data() } as Quiz;
-    // }
-    // return null;
-
-    // For now, return mock data
+    // Note: The app now fetches directly from Firestore in the component.
+    // This function is kept for reference or potential future use with mock data.
     const quiz = MOCK_QUIZZES.find(q => q.id === quizId);
     return Promise.resolve(quiz || null);
 }
