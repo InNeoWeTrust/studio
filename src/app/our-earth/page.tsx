@@ -1,10 +1,11 @@
 
+
 "use client";
 
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowLeft, Sun, Leaf, Users, Library, BarChart, CheckCircle, Share2, Globe, Car, Bolt, Recycle } from 'lucide-react';
+import { ArrowLeft, Sun, Leaf, Users, Library, BarChart, CheckCircle, Share2, Globe, Car, Bolt, Recycle, MapPin, Newspaper } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -16,6 +17,8 @@ import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
 import { Input } from '@/components/ui/input';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { MOCK_NEWS_ARTICLES } from '@/lib/news-data';
+import { NewsCard } from '@/components/news-card';
 
 export default function OurEarthPage() {
     const [userPledges, setUserPledges] = useState([
@@ -27,6 +30,10 @@ export default function OurEarthPage() {
     const [milesDriven, setMilesDriven] = useState(100);
     const [electricityUsage, setElectricityUsage] = useState(75); // in USD
     const [wasteRecycling, setWasteRecycling] = useState(50); // percentage
+
+    const environmentalNews = useMemo(() => {
+        return MOCK_NEWS_ARTICLES.filter(article => article.category === 'Environment');
+    }, []);
 
     // In a real app, this would be fetched from an API
     const communityActions = [
@@ -102,11 +109,12 @@ export default function OurEarthPage() {
 
         <div className="p-4 md:p-8 space-y-8">
             <Tabs defaultValue="tips" className="w-full">
-                <TabsList className="grid w-full grid-cols-2 md:grid-cols-4">
+                <TabsList className="grid w-full grid-cols-2 md:grid-cols-5">
                     <TabsTrigger value="tips"><Leaf className="mr-2"/>Eco-Friendly Tips</TabsTrigger>
                     <TabsTrigger value="actions"><Users className="mr-2"/>Community Actions</TabsTrigger>
                     <TabsTrigger value="calculator"><BarChart className="mr-2"/>Carbon Calculator</TabsTrigger>
                     <TabsTrigger value="pledges"><CheckCircle className="mr-2"/>Your Pledges</TabsTrigger>
+                    <TabsTrigger value="news"><Newspaper className="mr-2"/>News & Maps</TabsTrigger>
                 </TabsList>
 
                 <TabsContent value="tips" className="mt-6">
@@ -231,6 +239,36 @@ export default function OurEarthPage() {
                             </div>
                         </CardContent>
                     </Card>
+                </TabsContent>
+
+                <TabsContent value="news" className="mt-6">
+                    <div className="space-y-8">
+                        <Card>
+                            <CardHeader>
+                                <CardTitle>Environmental News Feed</CardTitle>
+                                <CardDescription>Curated articles and updates on climate action, renewable energy, and sustainability.</CardDescription>
+                            </CardHeader>
+                            <CardContent className="grid gap-6 md:grid-cols-2">
+                                {environmentalNews.map(article => (
+                                    <NewsCard key={article.id} article={article} />
+                                ))}
+                            </CardContent>
+                        </Card>
+                        <Card>
+                            <CardHeader>
+                                <CardTitle>Interactive Conservation Map</CardTitle>
+                                <CardDescription>Explore pollution hotspots, conservation areas, and renewable energy projects.</CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                <div className="aspect-video bg-muted rounded-lg flex items-center justify-center">
+                                    <div className="text-center text-muted-foreground">
+                                        <MapPin className="size-12 mx-auto" />
+                                        <p className="mt-4 font-semibold">Map feature coming soon</p>
+                                    </div>
+                                </div>
+                            </CardContent>
+                        </Card>
+                    </div>
                 </TabsContent>
             </Tabs>
 

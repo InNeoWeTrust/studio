@@ -1,4 +1,5 @@
 
+
 export const NEWS_CATEGORIES = [
   'Community',
   'ICE Updates',
@@ -217,5 +218,29 @@ export const MOCK_NEWS_ARTICLES: NewsArticle[] = [
     timestamp: new Date(Date.now() - 3600000 * 48).toISOString(),
     url: '#',
     content: 'WASHINGTON D.C. – The U.S. Environmental Protection Agency (EPA) has announced the availability of $20 million in grants for community-based air quality monitoring projects. The program aims to empower local communities to take an active role in tracking air pollution and developing solutions. The grants are available to non-profit organizations, local governments, and tribal nations. "This funding will help communities, especially those historically overburdened by pollution, to get the data they need to advocate for cleaner air," said the EPA Administrator in a statement. The deadline for applications is in three months.',
+  },
+  {
+    id: 'news-env-2',
+    headline: 'Community Solar Projects on the Rise, Bringing Renewable Energy to More Homes',
+    description: 'A new report shows a 40% increase in community solar installations over the past year, making clean energy more accessible for renters and low-income households.',
+    source: 'Solar Energy Today',
+    type: 'community',
+    category: 'Environment',
+    location: 'National',
+    timestamp: new Date(Date.now() - 3600000 * 72).toISOString(),
+    url: '#',
+    content: 'Community solar projects are becoming an increasingly popular way to expand access to renewable energy. Unlike rooftop solar, these projects allow multiple people to benefit from a single, larger solar array. A report released this week shows that the capacity of community solar has grown by 40% in the last year alone. Experts say this model is crucial for providing clean energy options to renters, apartment dwellers, and households that cannot afford the upfront cost of installing their own panels. Several states have introduced new incentives to further boost the growth of these shared renewable systems.',
+  },
+  {
+    id: 'news-env-3',
+    headline: 'Conservation Groups Partner to Restore 10,000 Acres of Wetlands',
+    description: 'A coalition of environmental non-profits has announced an ambitious partnership to restore critical wetland habitats along the Gulf Coast, aiming to improve water quality and protect against storm surge.',
+    source: 'National Wildlife Federation',
+    type: 'official',
+    category: 'Environment',
+    location: 'Gulf Coast, USA',
+    timestamp: new Date(Date.now() - 3600000 * 120).toISOString(),
+    url: '#',
+    content: 'In a major effort to bolster coastal resilience, several leading conservation groups have joined forces to restore 10,000 acres of wetlands. The project will focus on areas that have been degraded by development and pollution. Wetlands play a crucial role in filtering water, providing habitat for wildlife, and serving as a natural buffer against hurricanes and storm surge. The partnership will involve replanting native vegetation and removing invasive species. "This is a long-term investment in the health of our ecosystems and the safety of our coastal communities," said a project leader.',
   },
 ];
