@@ -208,60 +208,14 @@ export default function OurEarthPage() {
                 
                 {/* TRACK TAB */}
                  <TabsContent value="track" className="mt-6 grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-                    <Card>
-                        <CardHeader>
-                            <CardTitle>Carbon Footprint Calculator</CardTitle>
-                            <CardDescription>Estimate your annual carbon footprint based on your lifestyle.</CardDescription>
-                        </CardHeader>
-                        <CardContent className="space-y-6">
-                           <div className="space-y-4">
-                                <Label className="flex items-center gap-2"><Car /> Travel</Label>
-                                <div className="space-y-2">
-                                    <div className="flex justify-between items-center">
-                                        <p className="text-sm text-muted-foreground">Average miles driven per week</p>
-                                        <p className="font-bold text-primary">{milesDriven} mi</p>
-                                    </div>
-                                    <Slider value={[milesDriven]} onValueChange={(v) => setMilesDriven(v[0])} max={500} step={10}/>
-                                </div>
-                            </div>
-                            <div className="space-y-4">
-                                <Label className="flex items-center gap-2"><Bolt /> Home Energy</Label>
-                                <div className="space-y-2">
-                                    <div className="flex justify-between items-center">
-                                        <p className="text-sm text-muted-foreground">Average monthly electricity bill</p>
-                                        <p className="font-bold text-primary">${electricityUsage}</p>
-                                    </div>
-                                    <Slider value={[electricityUsage]} onValueChange={(v) => setElectricityUsage(v[0])} max={500} step={5}/>
-                                </div>
-                            </div>
-                            <div className="space-y-4">
-                                <Label className="flex items-center gap-2"><Recycle /> Waste</Label>
-                                <div className="space-y-2">
-                                    <div className="flex justify-between items-center">
-                                        <p className="text-sm text-muted-foreground">Percentage of waste recycled</p>
-                                        <p className="font-bold text-primary">{wasteRecycling}%</p>
-                                    </div>
-                                    <Slider value={[wasteRecycling]} onValueChange={(v) => setWasteRecycling(v[0])} max={100} step={5}/>
-                                </div>
-                            </div>
-                        </CardContent>
-                    </Card>
                     <div className="space-y-8">
                         <Card>
                              <CardHeader>
-                                <CardTitle>Impact Dashboard</CardTitle>
-                                <CardDescription>Your estimated annual footprint compared to the national average.</CardDescription>
+                                <CardTitle>Your Eco-Habit Tracker</CardTitle>
+                                <CardDescription>Log one eco-friendly action per day to grow your virtual tree and build a streak.</CardDescription>
                             </CardHeader>
-                            <CardContent>
-                                <div className="flex flex-col items-center justify-center p-6 bg-muted rounded-lg">
-                                    <p className="text-sm text-muted-foreground">Est. Annual Footprint</p>
-                                    <p className="text-5xl font-bold text-foreground my-2">{carbonFootprint.total.toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
-                                    <p className="text-sm text-muted-foreground mb-4">kg of CO2</p>
-                                    <Progress value={carbonFootprint.percentage} className="h-2"/>
-                                    <p className="text-xs text-muted-foreground mt-2 text-center">
-                                        That's about {Math.round(carbonFootprint.percentage)}% of the average American's footprint.
-                                    </p>
-                                </div>
+                            <CardContent className="py-6 flex items-center justify-center">
+                               <VirtualTree />
                             </CardContent>
                         </Card>
                         <Card>
@@ -285,29 +239,71 @@ export default function OurEarthPage() {
                             </CardContent>
                         </Card>
                     </div>
+                    <div className="space-y-8">
+                        <Card>
+                            <CardHeader>
+                                <CardTitle>Carbon Footprint Calculator</CardTitle>
+                                <CardDescription>Estimate your annual carbon footprint based on your lifestyle.</CardDescription>
+                            </CardHeader>
+                            <CardContent className="space-y-6">
+                               <div className="space-y-4">
+                                    <Label className="flex items-center gap-2"><Car /> Travel</Label>
+                                    <div className="space-y-2">
+                                        <div className="flex justify-between items-center">
+                                            <p className="text-sm text-muted-foreground">Average miles driven per week</p>
+                                            <p className="font-bold text-primary">{milesDriven} mi</p>
+                                        </div>
+                                        <Slider value={[milesDriven]} onValueChange={(v) => setMilesDriven(v[0])} max={500} step={10}/>
+                                    </div>
+                                </div>
+                                <div className="space-y-4">
+                                    <Label className="flex items-center gap-2"><Bolt /> Home Energy</Label>
+                                    <div className="space-y-2">
+                                        <div className="flex justify-between items-center">
+                                            <p className="text-sm text-muted-foreground">Average monthly electricity bill</p>
+                                            <p className="font-bold text-primary">${electricityUsage}</p>
+                                        </div>
+                                        <Slider value={[electricityUsage]} onValueChange={(v) => setElectricityUsage(v[0])} max={500} step={5}/>
+                                    </div>
+                                </div>
+                                <div className="space-y-4">
+                                    <Label className="flex items-center gap-2"><Recycle /> Waste</Label>
+                                    <div className="space-y-2">
+                                        <div className="flex justify-between items-center">
+                                            <p className="text-sm text-muted-foreground">Percentage of waste recycled</p>
+                                            <p className="font-bold text-primary">{wasteRecycling}%</p>
+                                        </div>
+                                        <Slider value={[wasteRecycling]} onValueChange={(v) => setWasteRecycling(v[0])} max={100} step={5}/>
+                                    </div>
+                                </div>
+                            </CardContent>
+                        </Card>
+                        <Card>
+                             <CardHeader>
+                                <CardTitle>Impact Dashboard</CardTitle>
+                                <CardDescription>Your estimated annual footprint compared to the national average.</CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                <div className="flex flex-col items-center justify-center p-6 bg-muted rounded-lg">
+                                    <p className="text-sm text-muted-foreground">Est. Annual Footprint</p>
+                                    <p className="text-5xl font-bold text-foreground my-2">{carbonFootprint.total.toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
+                                    <p className="text-sm text-muted-foreground mb-4">kg of CO2</p>
+                                    <Progress value={carbonFootprint.percentage} className="h-2"/>
+                                    <p className="text-xs text-muted-foreground mt-2 text-center">
+                                        That's about {Math.round(carbonFootprint.percentage)}% of the average American's footprint.
+                                    </p>
+                                </div>
+                            </CardContent>
+                        </Card>
+                    </div>
                 </TabsContent>
                 
                 {/* PLAY TAB */}
                 <TabsContent value="play" className="mt-6 space-y-8">
-                     <Card>
-                        <CardHeader>
-                            <CardTitle>Play & Discover</CardTitle>
-                             <CardDescription>Engage with interactive games to learn about sustainability in a fun new way.</CardDescription>
-                        </CardHeader>
-                        <CardContent className="py-6 grid lg:grid-cols-2 gap-8 items-start">
-                           <EcoQuiz />
-                           <TrashSort />
-                        </CardContent>
-                    </Card>
-                    <Card>
-                        <CardHeader>
-                            <CardTitle>Your Eco-Habit Tracker</CardTitle>
-                            <CardDescription>Log one eco-friendly action per day to grow your virtual tree and build a streak.</CardDescription>
-                        </CardHeader>
-                        <CardContent className="py-6 flex items-center justify-center">
-                           <VirtualTree />
-                        </CardContent>
-                    </Card>
+                     <div className="grid lg:grid-cols-2 gap-8 items-start">
+                        <EcoQuiz />
+                        <TrashSort />
+                     </div>
                 </TabsContent>
 
             </Tabs>
@@ -316,3 +312,5 @@ export default function OurEarthPage() {
     </div>
   );
 }
+
+    
