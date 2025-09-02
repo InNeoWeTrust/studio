@@ -109,7 +109,7 @@ const MapView: FC<MapViewProps> = ({ alerts, selectedAlert, onMarkerClick, showF
                 )}
             </div>
         )}
-        <div className="absolute bottom-4 right-4 bg-background p-3 rounded-lg shadow-lg">
+        <div className="absolute top-4 right-4 bg-background p-3 rounded-lg shadow-lg">
             <h4 className="font-bold text-sm mb-2">Legend</h4>
             <div className="flex flex-col gap-2">
                 <div className="flex items-center gap-2">
@@ -206,4 +206,5 @@ const MapContent: FC<MapContentProps> = ({ alerts, selectedAlert, onMarkerClick 
 }
 
 export default MapView;
+
 
