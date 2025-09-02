@@ -202,7 +202,7 @@ export function SupportChatbot() {
      <div className="relative flex flex-col items-center justify-end text-center p-4 h-64 rounded-lg overflow-hidden">
         <Image
             src="https://picsum.photos/400/600"
-            alt="Viv A.I."
+            alt="Zoz"
             fill
             className="object-cover"
             data-ai-hint="fashion headshot"
@@ -216,7 +216,7 @@ export function SupportChatbot() {
                 <AvatarFallback>V</AvatarFallback>
             </Avatar>
             <p className="font-semibold text-white">
-                👋 Hi, I’m Viv A.I.!
+                👋 Hi, I’m Zoz!
             </p>
             <p className="text-white/80 text-sm mt-1">
                 How can I help you today?
@@ -240,7 +240,7 @@ export function SupportChatbot() {
         <SheetHeader className="p-4 border-b">
           <SheetTitle className="flex items-center gap-2">
             <Logo className="size-8" />
-            Viv A.I.
+            Zoz
           </SheetTitle>
         </SheetHeader>
         <ScrollArea className="flex-1" ref={scrollAreaRef}>
@@ -265,7 +265,7 @@ export function SupportChatbot() {
                                     <AvatarImage asChild src="/logo.svg">
                                         <Logo />
                                     </AvatarImage>
-                                    <AvatarFallback>V</AvatarFallback>
+                                    <AvatarFallback>Z</AvatarFallback>
                                 </Avatar>
                             )}
                             <div className={cn(
@@ -283,7 +283,7 @@ export function SupportChatbot() {
                             <AvatarImage asChild src="/logo.svg">
                                 <Logo />
                             </AvatarImage>
-                            <AvatarFallback>V</AvatarFallback>
+                            <AvatarFallback>Z</AvatarFallback>
                         </Avatar>
                         <div className="p-3 rounded-lg bg-muted space-y-2">
                             <Skeleton className="h-3 w-24" />

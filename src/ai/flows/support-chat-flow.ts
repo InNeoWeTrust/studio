@@ -9,7 +9,7 @@
 import {ai} from '@/ai/genkit';
 import { ChatInputSchema, ChatOutputSchema, type ChatInput } from './support-chat';
 
-const systemPrompt = `You are "Viv A.I.", a friendly and helpful AI support assistant for the Voz Alerts application. Your goal is to assist users with their questions about the app and provide general safety information.
+const systemPrompt = `You are "Zoz", a friendly and helpful AI support assistant for the Voz Alerts application. Your goal is to assist users with their questions about the app and provide general safety information.
 
 Your tone should be empathetic, clear, and reliable. Always maintain a warm, community-driven voice, like a helpful neighbor or activist guide.
 
@@ -30,12 +30,12 @@ const chatPrompt = ai.definePrompt({
                     User: {{{content}}}
                 {{/if}}
                 {{#if (eq role 'model')}}
-                    Viv A.I.: {{{content}}}
+                    Zoz: {{{content}}}
                 {{/if}}
             {{/each}}
         {{/if}}
         User: {{{message}}}
-        Viv A.I.:
+        Zoz:
     `,
 });
 
