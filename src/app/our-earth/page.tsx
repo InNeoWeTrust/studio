@@ -214,21 +214,18 @@ export default function OurEarthPage() {
                         </Card>
                         <Card>
                             <CardHeader>
-                                <CardTitle>Your Pledges</CardTitle>
-                                <CardDescription>Track your commitments to a more sustainable lifestyle.</CardDescription>
+                                <CardTitle>Impact Dashboard</CardTitle>
+                                <CardDescription>Your estimated annual footprint compared to the national average.</CardDescription>
                             </CardHeader>
-                            <CardContent className="space-y-6">
-                                {userPledges.map(pledge => (
-                                    <div key={pledge.id}>
-                                        <div className="flex items-center justify-between mb-2">
-                                            <p className="font-medium">{pledge.text}</p>
-                                            <span className="text-sm font-bold text-primary">{pledge.progress}%</span>
-                                        </div>
-                                        <Progress value={pledge.progress} />
-                                    </div>
-                                ))}
-                                <div className="flex justify-end">
-                                    <Button variant="outline">Make a New Pledge</Button>
+                            <CardContent>
+                                <div className="flex flex-col items-center justify-center p-6 bg-muted rounded-lg">
+                                    <p className="text-sm text-muted-foreground">Est. Annual Footprint</p>
+                                    <p className="text-5xl font-bold text-foreground my-2">{carbonFootprint.total.toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
+                                    <p className="text-sm text-muted-foreground mb-4">kg of CO2</p>
+                                    <Progress value={carbonFootprint.percentage} className="h-2"/>
+                                    <p className="text-xs text-muted-foreground mt-2 text-center">
+                                        That's about {Math.round(carbonFootprint.percentage)}% of the average American's footprint.
+                                    </p>
                                 </div>
                             </CardContent>
                         </Card>
@@ -272,20 +269,23 @@ export default function OurEarthPage() {
                                 </div>
                             </CardContent>
                         </Card>
-                        <Card>
-                             <CardHeader>
-                                <CardTitle>Impact Dashboard</CardTitle>
-                                <CardDescription>Your estimated annual footprint compared to the national average.</CardDescription>
+                         <Card>
+                            <CardHeader>
+                                <CardTitle>Your Pledges</CardTitle>
+                                <CardDescription>Track your commitments to a more sustainable lifestyle.</CardDescription>
                             </CardHeader>
-                            <CardContent>
-                                <div className="flex flex-col items-center justify-center p-6 bg-muted rounded-lg">
-                                    <p className="text-sm text-muted-foreground">Est. Annual Footprint</p>
-                                    <p className="text-5xl font-bold text-foreground my-2">{carbonFootprint.total.toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
-                                    <p className="text-sm text-muted-foreground mb-4">kg of CO2</p>
-                                    <Progress value={carbonFootprint.percentage} className="h-2"/>
-                                    <p className="text-xs text-muted-foreground mt-2 text-center">
-                                        That's about {Math.round(carbonFootprint.percentage)}% of the average American's footprint.
-                                    </p>
+                            <CardContent className="space-y-6">
+                                {userPledges.map(pledge => (
+                                    <div key={pledge.id}>
+                                        <div className="flex items-center justify-between mb-2">
+                                            <p className="font-medium">{pledge.text}</p>
+                                            <span className="text-sm font-bold text-primary">{pledge.progress}%</span>
+                                        </div>
+                                        <Progress value={pledge.progress} />
+                                    </div>
+                                ))}
+                                <div className="flex justify-end">
+                                    <Button variant="outline">Make a New Pledge</Button>
                                 </div>
                             </CardContent>
                         </Card>
