@@ -28,6 +28,7 @@ import { Logo } from "@/components/icons";
 import { AlertCard } from "./alert-card";
 import { WeatherDisplay } from "./weather-display";
 import Link from 'next/link';
+import { NewsCarousel } from "./news-carousel";
 
 export default function MainPage() {
   const { toast } = useToast();
@@ -155,6 +156,8 @@ export default function MainPage() {
                         ))}
                     </div>
                 </SidebarGroup>
+                <SidebarSeparator className="my-4" />
+                <NewsCarousel />
               </>
         </SidebarContent>
         <SidebarSeparator />

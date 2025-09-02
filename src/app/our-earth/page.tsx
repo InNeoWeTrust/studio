@@ -20,8 +20,6 @@ import { NewsCard } from '@/components/news-card';
 import { EcoQuiz } from '@/components/eco-quiz';
 import { TrashSort } from '@/components/trash-sort';
 import { VirtualTree } from '@/components/virtual-tree';
-import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/components/ui/carousel";
-import Autoplay from "embla-carousel-autoplay";
 
 
 export default function OurEarthPage() {
@@ -297,34 +295,6 @@ export default function OurEarthPage() {
             </Tabs>
         </div>
       </main>
-      <footer className="w-full py-8 mt-8 border-t bg-muted/40">
-        <div className="container mx-auto px-4 md:px-8">
-             <h2 className="text-2xl font-bold text-center mb-6">Latest Environmental News</h2>
-             <Carousel 
-                className="w-full"
-                plugins={[
-                    Autoplay({
-                      delay: 5000,
-                      stopOnInteraction: true,
-                    }),
-                ]}
-                opts={{
-                    align: "start",
-                    loop: true,
-                }}
-             >
-                <CarouselContent>
-                    {environmentalNews.map((article, index) => (
-                        <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
-                             <div className="p-1 h-full">
-                                <NewsCard article={article} />
-                             </div>
-                        </CarouselItem>
-                    ))}
-                </CarouselContent>
-            </Carousel>
-        </div>
-      </footer>
     </div>
   );
 }
