@@ -106,66 +106,60 @@ export default function OurEarthPage() {
 
         <div className="p-4 md:p-8 space-y-8">
             <Tabs defaultValue="learn" className="w-full">
-                <TabsList className="grid w-full grid-cols-2 md:grid-cols-4">
-                    <TabsTrigger value="learn"><BookOpen className="mr-2"/>Learn</TabsTrigger>
+                <TabsList className="grid w-full grid-cols-3">
+                    <TabsTrigger value="learn"><BookOpen className="mr-2"/>Learn & Play</TabsTrigger>
                     <TabsTrigger value="act"><Handshake className="mr-2"/>Act</TabsTrigger>
                     <TabsTrigger value="track"><Target className="mr-2"/>Track</TabsTrigger>
-                    <TabsTrigger value="play"><Gamepad className="mr-2"/>Play</TabsTrigger>
                 </TabsList>
 
                 {/* LEARN TAB */}
                 <TabsContent value="learn" className="mt-6 space-y-8">
-                     <Card>
-                        <CardHeader>
-                            <CardTitle>Environmental News Feed</CardTitle>
-                            <CardDescription>Curated articles on climate action, renewable energy, and sustainability.</CardDescription>
-                        </CardHeader>
-                        <CardContent className="grid gap-6 md:grid-cols-2">
-                            {environmentalNews.map(article => (
-                                <NewsCard key={article.id} article={article} />
-                            ))}
-                        </CardContent>
-                    </Card>
-                    <Card>
-                        <CardHeader>
-                            <CardTitle>Daily Eco-Friendly Tips</CardTitle>
-                            <CardDescription>Small changes, big impact. Here are some tips to live more sustainably.</CardDescription>
-                        </CardHeader>
-                        <CardContent className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                            {MOCK_ECO_TIPS.map(tip => (
-                                <EcoTipCard key={tip.id} tip={tip} />
-                            ))}
-                        </CardContent>
-                    </Card>
-                    <Card>
-                        <CardHeader>
-                            <CardTitle>Guides & Articles</CardTitle>
-                            <CardDescription>Learn more about sustainable practices and how you can make an impact.</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                             <Accordion type="single" collapsible className="w-full">
-                                <AccordionItem value="item-1">
-                                    <AccordionTrigger>Creating a Sustainable Home</AccordionTrigger>
-                                    <AccordionContent className="prose prose-sm max-w-none dark:prose-invert">
-                                        <p>Creating a sustainable home involves a combination of energy efficiency, water conservation, waste reduction, and mindful consumption.</p>
-                                        <h4>Energy Efficiency</h4>
-                                        <ul>
-                                            <li>Replace old appliances with ENERGY STAR-rated models.</li>
-                                            <li>Switch to LED or CFL light bulbs, which are more efficient and have longer lifespans.</li>
-                                            <li>Install a smart thermostat to regulate heating and cooling based on your routine.</li>
-                                            <li>Consider sourcing renewable energy by installing solar panels or choosing a provider that offers renewable options.</li>
-                                        </ul>
-                                    </AccordionContent>
-                                </AccordionItem>
-                                <AccordionItem value="item-2">
-                                    <AccordionTrigger>Best Practices for Sustainability</AccordionTrigger>
-                                    <AccordionContent className="prose prose-sm max-w-none dark:prose-invert">
-                                        <p>Best sustainable practices span multiple sectors and involve a combination of technological innovation, behavioral change, and strategic planning.</p>
-                                    </AccordionContent>
-                                </AccordionItem>
-                            </Accordion>
-                        </CardContent>
-                    </Card>
+                     <div className="grid lg:grid-cols-2 gap-8 items-start">
+                        <div className="space-y-8">
+                             <Card>
+                                <CardHeader>
+                                    <CardTitle>Environmental News Feed</CardTitle>
+                                    <CardDescription>Curated articles on climate action, renewable energy, and sustainability.</CardDescription>
+                                </CardHeader>
+                                <CardContent className="space-y-4">
+                                    {environmentalNews.slice(0, 2).map(article => (
+                                        <NewsCard key={article.id} article={article} />
+                                    ))}
+                                </CardContent>
+                            </Card>
+                             <Card>
+                                <CardHeader>
+                                    <CardTitle>Daily Eco-Friendly Tips</CardTitle>
+                                    <CardDescription>Small changes, big impact. Here are some tips to live more sustainably.</CardDescription>
+                                </CardHeader>
+                                <CardContent className="grid gap-4 md:grid-cols-2">
+                                    {MOCK_ECO_TIPS.slice(0, 2).map(tip => (
+                                        <EcoTipCard key={tip.id} tip={tip} />
+                                    ))}
+                                </CardContent>
+                            </Card>
+                        </div>
+                        <div className="space-y-8">
+                             <Card>
+                                <CardHeader>
+                                    <CardTitle>Test Your Knowledge</CardTitle>
+                                    <CardDescription>Take a quick quiz on climate facts and sustainable practices.</CardDescription>
+                                </CardHeader>
+                                <CardContent>
+                                    <EcoQuiz />
+                                </CardContent>
+                            </Card>
+                             <Card>
+                                <CardHeader>
+                                    <CardTitle>Sort It Out!</CardTitle>
+                                    <CardDescription>Play a game to learn what goes in each bin.</CardDescription>
+                                </CardHeader>
+                                <CardContent>
+                                    <TrashSort />
+                                </CardContent>
+                            </Card>
+                        </div>
+                     </div>
                 </TabsContent>
 
                 {/* ACT TAB */}
@@ -297,20 +291,9 @@ export default function OurEarthPage() {
                         </Card>
                     </div>
                 </TabsContent>
-                
-                {/* PLAY TAB */}
-                <TabsContent value="play" className="mt-6 space-y-8">
-                     <div className="grid lg:grid-cols-2 gap-8 items-start">
-                        <EcoQuiz />
-                        <TrashSort />
-                     </div>
-                </TabsContent>
-
             </Tabs>
         </div>
       </main>
     </div>
   );
 }
-
-    
