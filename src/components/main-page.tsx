@@ -28,13 +28,21 @@ import { Logo } from "@/components/icons";
 import { AlertCard } from "./alert-card";
 import { WeatherDisplay } from "./weather-display";
 import Link from 'next/link';
+import { DailyChallengeCard } from "./daily-challenge-card";
 
 export default function MainPage() {
   const { toast } = useToast();
   const [selectedAlert, setSelectedAlert] = useState<Alert | null>(null);
   const { user, loading } = useAuth();
+  const [isClient, setIsClient] = useState(false)
+ 
+  useEffect(() => {
+    setIsClient(true)
+  }, [])
 
   useEffect(() => {
+    if (!isClient) return;
+
     const hasShownWelcome = sessionStorage.getItem('voz-welcome-shown');
     if (user && !loading && !hasShownWelcome) {
       const displayName = user.isAnonymous ? "there" : user.displayName || user.email?.split('@')[0] || "there";
@@ -44,7 +52,7 @@ export default function MainPage() {
       });
       sessionStorage.setItem('voz-welcome-shown', 'true');
     }
-  }, [user, loading, toast]);
+  }, [user, loading, toast, isClient]);
 
 
   const handleAlertSelect = useCallback((alert: Alert) => {
@@ -136,6 +144,9 @@ export default function MainPage() {
               <>
                 <SidebarSeparator className="my-4" />
                 <SidebarGroup>
+                    <div className="px-2 pb-2">
+                      <DailyChallengeCard />
+                    </div>
                     <SidebarGroupLabel>Community Alerts</SidebarGroupLabel>
                     <div className="flex flex-col gap-2">
                         {MOCK_ALERTS.map((alert) => (
