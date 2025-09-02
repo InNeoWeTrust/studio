@@ -283,9 +283,9 @@ export function SupportChatbot() {
         </ScrollArea>
         <SheetFooter className="p-4 border-t bg-background flex-col space-y-2">
             {activeQuickReplies.length > 0 && (
-                <div className="grid grid-cols-2 gap-2 w-full">
+                <div className="flex flex-wrap gap-2">
                     {activeQuickReplies.map((reply) => (
-                        <Button key={reply.id} variant="outline" className="justify-start h-auto py-2" onClick={() => handleQuickReply(reply.id, reply.text)}>
+                        <Button key={reply.id} variant="outline" size="sm" className="h-auto py-1.5" onClick={() => handleQuickReply(reply.id, reply.text)}>
                             {reply.icon}
                             <span>{reply.text}</span>
                         </Button>
@@ -310,5 +310,3 @@ export function SupportChatbot() {
     </Sheet>
   );
 }
-
-    
