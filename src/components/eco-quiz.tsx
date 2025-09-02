@@ -28,6 +28,7 @@ export function EcoQuiz({ quizId = "daily_quiz" }) {
   const [selectedChoice, setSelectedChoice] = useState<number | null>(null);
 
   useEffect(() => {
+    let mounted = true;
     const fetchQuiz = async () => {
         if (!user) { // Wait for user to be available
             setLoading(false);
@@ -37,19 +38,27 @@ export function EcoQuiz({ quizId = "daily_quiz" }) {
         const db = getFirestore();
         try {
             const snap = await getDoc(doc(db, "eco_quizzes", quizId));
-            if (snap.exists()) {
+            if (mounted && snap.exists()) {
                 setQuiz(snap.data() as Quiz);
-            } else {
+            } else if (mounted) {
                  toast({ variant: "destructive", title: "Quiz not found."});
             }
         } catch (error) {
             console.error("Error fetching quiz:", error);
-            toast({ variant: "destructive", title: "Error", description: "Could not load the quiz."});
+            if (mounted) {
+                toast({ variant: "destructive", title: "Error", description: "Could not load the quiz."});
+            }
         } finally {
-            setLoading(false);
+            if (mounted) {
+                setLoading(false);
+            }
         }
     };
     fetchQuiz();
+
+    return () => {
+        mounted = false;
+    }
   }, [user, quizId, toast]);
 
   const saveResult = async () => {
@@ -73,9 +82,10 @@ export function EcoQuiz({ quizId = "daily_quiz" }) {
             finishedAt: serverTimestamp()
         }, { merge: true });
 
+        // This now correctly sets the latest score instead of incrementing.
         await setDoc(leaderboardRef, {
             uid,
-            score: increment(score),
+            lastScore: score,
             updatedAt: serverTimestamp()
         }, { merge: true });
         toast({ title: "Score Saved!", description: "Your result has been saved to the leaderboard."});
@@ -114,22 +124,24 @@ export function EcoQuiz({ quizId = "daily_quiz" }) {
   }
 
   if (loading) return <QuizSkeleton />;
-  if (!quiz) return <p>This quiz is not available. Please try again later.</p>;
+  if (!quiz) return <p className="p-4 text-center text-muted-foreground">This quiz is not available. Please try again later.</p>;
 
   const currentQuestion = quiz.questions[currentQuestionIndex];
   const progress = ((currentQuestionIndex + 1) / quiz.questions.length) * 100;
 
   if (isFinished) {
     return (
-        <div className="text-center p-8">
-            <Award className="size-16 mx-auto text-yellow-500 mb-4" />
-            <h3 className="text-2xl font-bold">Quiz Complete!</h3>
-            <p className="text-muted-foreground mt-2">You scored {score} out of {quiz.questions.length * 10}.</p>
-            <Button onClick={handleRestartQuiz} className="mt-6">
-                <RotateCw className="mr-2"/>
-                Play Again
-            </Button>
-        </div>
+        <Card>
+            <CardContent className="text-center p-8">
+                <Award className="size-16 mx-auto text-yellow-500 mb-4" />
+                <h3 className="text-2xl font-bold">Quiz Complete!</h3>
+                <p className="text-muted-foreground mt-2">You scored {score} out of {quiz.questions.length * 10}.</p>
+                <Button onClick={handleRestartQuiz} className="mt-6">
+                    <RotateCw className="mr-2"/>
+                    Play Again
+                </Button>
+            </CardContent>
+        </Card>
     );
   }
 
@@ -157,7 +169,7 @@ export function EcoQuiz({ quizId = "daily_quiz" }) {
                                 key={index} 
                                 variant="outline"
                                 className={cn(
-                                    "w-full justify-start h-auto p-3 text-left",
+                                    "w-full justify-start h-auto p-3 text-left focus:outline-none focus:ring",
                                     selectedChoice !== null && isCorrect && isSelected && "bg-green-100 dark:bg-green-900 border-green-500",
                                     selectedChoice !== null && !isCorrect && isSelected && "bg-red-100 dark:bg-red-900 border-red-500",
                                 )}
