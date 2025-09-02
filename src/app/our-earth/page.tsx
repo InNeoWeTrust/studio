@@ -19,6 +19,7 @@ import { MOCK_NEWS_ARTICLES } from '@/lib/news-data';
 import { NewsCard } from '@/components/news-card';
 import { EcoQuiz } from '@/components/eco-quiz';
 import { TrashSort } from '@/components/trash-sort';
+import { VirtualTree } from '@/components/virtual-tree';
 
 export default function OurEarthPage() {
     const [userPledges, setUserPledges] = useState([
@@ -296,6 +297,15 @@ export default function OurEarthPage() {
                         <CardContent className="py-6 grid lg:grid-cols-2 gap-8 items-start">
                            <EcoQuiz />
                            <TrashSort />
+                        </CardContent>
+                    </Card>
+                    <Card>
+                        <CardHeader>
+                            <CardTitle>Your Eco-Habit Tracker</CardTitle>
+                            <CardDescription>Log one eco-friendly action per day to grow your virtual tree and build a streak.</CardDescription>
+                        </CardHeader>
+                        <CardContent className="py-6 flex items-center justify-center">
+                           <VirtualTree />
                         </CardContent>
                     </Card>
                 </TabsContent>
