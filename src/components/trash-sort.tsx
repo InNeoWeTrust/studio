@@ -36,7 +36,6 @@ export function TrashSort() {
   const [score, setScore] = useState(0);
   const [message, setMessage] = useState<{text: string; correct: boolean} | null>(null);
   const { user } = useAuth();
-  const db = getFirestore();
   const { toast } = useToast();
   const router = useRouter();
 
@@ -48,7 +47,7 @@ export function TrashSort() {
 
   const handleDrop = (e: DragEvent<HTMLDivElement>, bin: BinName) => {
     e.preventDefault();
-    const id = e.dataTransfer.getData("text/plain");
+    const id = e.dataTransfer.getData("text");
     const item = items.find((x) => x.id === id);
 
     if (!item) return;
@@ -77,10 +76,9 @@ export function TrashSort() {
         });
         return;
     };
-    
+    const db = getFirestore();
     await setDoc(doc(db, "users", user.uid, "game_state", "trash_sort"), {
-      score,
-      finishedAt: serverTimestamp(),
+      score, finishedAt: serverTimestamp(),
     }, { merge: true });
     toast({ title: "Score Saved!", description: "Your sorting score has been saved."});
   };
@@ -132,6 +130,7 @@ export function TrashSort() {
                         "h-36 border-2 border-dashed rounded-xl flex flex-col items-center justify-center gap-2",
                         b.color
                     )}
+                    aria-label={`Drop items to ${b.name}`}
                 >
                     {b.icon}
                     <span className="font-bold text-sm uppercase">{b.name}</span>
