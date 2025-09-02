@@ -30,7 +30,7 @@ export function EcoQuiz({ quizId = "daily_quiz" }) {
   useEffect(() => {
     let mounted = true;
     const fetchQuiz = async () => {
-        if (!user) { // Wait for user to be available
+        if (!user) {
             setLoading(false);
             return;
         }
@@ -54,7 +54,11 @@ export function EcoQuiz({ quizId = "daily_quiz" }) {
             }
         }
     };
-    fetchQuiz();
+    if (user) {
+      fetchQuiz();
+    } else {
+        setLoading(false);
+    }
 
     return () => {
         mounted = false;
@@ -124,6 +128,7 @@ export function EcoQuiz({ quizId = "daily_quiz" }) {
   }
 
   if (loading) return <QuizSkeleton />;
+  if (!user) return <p className="p-4 text-center text-muted-foreground">Please log in to play the quiz.</p>;
   if (!quiz) return <p className="p-4 text-center text-muted-foreground">This quiz is not available. Please try again later.</p>;
 
   const currentQuestion = quiz.questions[currentQuestionIndex];
