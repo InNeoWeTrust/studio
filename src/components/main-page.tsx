@@ -28,7 +28,6 @@ import { Logo } from "@/components/icons";
 import { AlertCard } from "./alert-card";
 import { WeatherDisplay } from "./weather-display";
 import Link from 'next/link';
-import { DailyChallengeCard } from "./daily-challenge-card";
 
 export default function MainPage() {
   const { toast } = useToast();
@@ -144,9 +143,6 @@ export default function MainPage() {
               <>
                 <SidebarSeparator className="my-4" />
                 <SidebarGroup>
-                    <div className="px-2 pb-2">
-                      <DailyChallengeCard />
-                    </div>
                     <SidebarGroupLabel>Community Alerts</SidebarGroupLabel>
                     <div className="flex flex-col gap-2">
                         {MOCK_ALERTS.map((alert) => (
