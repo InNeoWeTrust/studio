@@ -16,7 +16,6 @@ import { useRouter } from 'next/navigation';
 
 
 export function EcoQuiz({ quizId = "daily_quiz" }) {
-  const db = getFirestore(); 
   const { user } = useAuth();
   const { toast } = useToast();
   const router = useRouter();
@@ -30,7 +29,12 @@ export function EcoQuiz({ quizId = "daily_quiz" }) {
 
   useEffect(() => {
     const fetchQuiz = async () => {
+        if (!user) { // Wait for user to be available
+            setLoading(false);
+            return;
+        }
         setLoading(true);
+        const db = getFirestore();
         try {
             const snap = await getDoc(doc(db, "eco_quizzes", quizId));
             if (snap.exists()) {
@@ -46,7 +50,7 @@ export function EcoQuiz({ quizId = "daily_quiz" }) {
         }
     };
     fetchQuiz();
-  }, [db, quizId, toast]);
+  }, [user, quizId, toast]);
 
   const saveResult = async () => {
     if (!user) {
@@ -57,7 +61,7 @@ export function EcoQuiz({ quizId = "daily_quiz" }) {
         });
         return;
     }
-
+    const db = getFirestore();
     const uid = user.uid;
     const resultRef = doc(db, "users", uid, "game_state", `quiz_${quizId}`);
     const leaderboardRef = doc(db, "leaderboards", "eco_quiz", "scores", uid);
