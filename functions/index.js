@@ -29,3 +29,15 @@ exports.notifyNewLiveStream = functions.firestore
       console.error("Error sending push notification:", error);
     }
   });
+
+exports.updateEcoQuizLeaderboard = functions.firestore
+  .document("leaderboards/eco_quiz/scores/{uid}")
+  .onWrite(async (_change, _ctx) => {
+    const col = admin.firestore().collection("leaderboards/eco_quiz/scores");
+    const snap = await col.orderBy("score","desc").limit(50).get();
+    const top = snap.docs.map(d => ({ uid: d.id, ...d.data() }));
+    await admin.firestore().doc("leaderboards/eco_quiz_top/summary").set({
+      updatedAt: admin.firestore.FieldValue.serverTimestamp(),
+      top
+    });
+  });
