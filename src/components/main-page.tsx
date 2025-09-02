@@ -2,7 +2,7 @@
 "use client";
 
 import { useState, useCallback, useMemo } from "react";
-import { Settings, Newspaper, Video, Users, CloudSun, GraduationCap, Shield, Megaphone, MapPin, X, AlertTriangle, HeartHandshake, BookOpen, Home, Wrench } from 'lucide-react';
+import { Settings, Newspaper, Video, Users, CloudSun, GraduationCap, Shield, Megaphone, MapPin, X, AlertTriangle, HeartHandshake, BookOpen, Home, Wrench, Globe, Cpu } from 'lucide-react';
 import {
   SidebarProvider,
   Sidebar,
@@ -53,7 +53,7 @@ export default function MainPage() {
   return (
     <SidebarProvider>
     <div className="flex h-screen bg-background">
-      <Sidebar>
+      <Sidebar variant="floating" collapsible="icon">
         <div className="flex items-center justify-between p-2">
           <div className="group-data-[collapsible=icon]:hidden">
             <Link href="/" className="w-full">
@@ -68,52 +68,52 @@ export default function MainPage() {
         <SidebarContent className="p-2 overflow-auto">
             <SidebarMenu>
                 <SidebarMenuItem>
-                  <SidebarMenuButton href="/groups" tooltip="Community Groups">
+                  <SidebarMenuButton href="/groups" tooltip="Community Groups" className="text-sidebar-accent-foreground">
                       <Users />
                       <span>Community Groups</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                  <SidebarMenuItem>
-                  <SidebarMenuButton href="/detainee-finder" tooltip="Detainee Finder">
+                  <SidebarMenuButton href="/detainee-finder" tooltip="Detainee Finder" className="text-sidebar-accent-foreground">
                       <Shield />
                       <span>Detainee Finder</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                  <SidebarMenuItem>
-                  <SidebarMenuButton href="/education" tooltip="Education Hub">
+                  <SidebarMenuButton href="/education" tooltip="Education Hub" className="text-sidebar-accent-foreground">
                       <GraduationCap />
                       <span>Education Hub</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuButton href="/learn" tooltip="Learn A.I.">
-                      <BookOpen />
+                  <SidebarMenuButton href="/learn" tooltip="Learn A.I." className="text-sidebar-accent-foreground">
+                      <Cpu />
                       <span>Learn A.I.</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                  <SidebarMenuItem>
-                  <SidebarMenuButton href="/videos" tooltip="Live Videos">
+                  <SidebarMenuButton href="/videos" tooltip="Live Videos" className="text-sidebar-accent-foreground">
                       <Video />
                       <span>Live Videos</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                  <SidebarMenuItem>
-                    <SidebarMenuButton href="/news" tooltip="News">
+                    <SidebarMenuButton href="/news" tooltip="News" className="text-sidebar-accent-foreground">
                         <Newspaper />
                         <span>News</span>
                     </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
                     <div className="flex items-center justify-between w-full">
-                        <SidebarMenuButton href="/our-earth" tooltip="Our Earth" className="flex-grow">
-                            <CloudSun />
+                        <SidebarMenuButton href="/our-earth" tooltip="Our Earth" className="flex-grow text-sidebar-accent-foreground">
+                            <Globe />
                             <span>Our Earth</span>
                         </SidebarMenuButton>
                         <WeatherDisplay />
                     </div>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
-                  <SidebarMenuButton href="/ur-village" tooltip="UR Village">
+                  <SidebarMenuButton href="/ur-village" tooltip="UR Village" className="text-sidebar-accent-foreground">
                       <HeartHandshake />
                       <span>UR Village</span>
                   </SidebarMenuButton>
