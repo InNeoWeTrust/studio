@@ -18,6 +18,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { MOCK_NEWS_ARTICLES } from '@/lib/news-data';
 import { NewsCard } from '@/components/news-card';
 import { EcoQuiz } from '@/components/eco-quiz';
+import { TrashSort } from '@/components/trash-sort';
 
 export default function OurEarthPage() {
     const [userPledges, setUserPledges] = useState([
@@ -285,15 +286,16 @@ export default function OurEarthPage() {
                     </div>
                 </TabsContent>
                 
-                {/* PLAY TAB - Placeholder */}
-                <TabsContent value="play" className="mt-6">
+                {/* PLAY TAB */}
+                <TabsContent value="play" className="mt-6 space-y-8">
                      <Card>
                         <CardHeader>
                             <CardTitle>Play & Discover</CardTitle>
-                             <CardDescription>Engage with interactive games and quizzes to learn about sustainability in a fun new way.</CardDescription>
+                             <CardDescription>Engage with interactive games to learn about sustainability in a fun new way.</CardDescription>
                         </CardHeader>
-                        <CardContent className="py-6">
+                        <CardContent className="py-6 grid lg:grid-cols-2 gap-8 items-start">
                            <EcoQuiz />
+                           <TrashSort />
                         </CardContent>
                     </Card>
                 </TabsContent>
