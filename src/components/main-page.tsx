@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useCallback, useMemo } from "react";
+import { useState, useCallback, useMemo, useEffect } from "react";
 import { Settings, Newspaper, Video, Users, CloudSun, GraduationCap, Shield, Megaphone, MapPin, X, AlertTriangle, HeartHandshake, BookOpen, Home, Wrench, Globe, Cpu } from 'lucide-react';
 import {
   SidebarProvider,
@@ -33,6 +33,19 @@ export default function MainPage() {
   const { toast } = useToast();
   const [selectedAlert, setSelectedAlert] = useState<Alert | null>(null);
   const { user, loading } = useAuth();
+
+  useEffect(() => {
+    const hasShownWelcome = sessionStorage.getItem('voz-welcome-shown');
+    if (user && !loading && !hasShownWelcome) {
+      const displayName = user.isAnonymous ? "there" : user.displayName || user.email?.split('@')[0] || "there";
+      toast({
+        title: `Hi ${displayName} 👋`,
+        description: "Here’s today’s update.",
+      });
+      sessionStorage.setItem('voz-welcome-shown', 'true');
+    }
+  }, [user, loading, toast]);
+
 
   const handleAlertSelect = useCallback((alert: Alert) => {
     setSelectedAlert((prev) => (prev?.id === alert.id ? null : alert));
