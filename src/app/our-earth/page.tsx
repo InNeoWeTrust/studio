@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowLeft, Sun, Leaf, Users, Library, BarChart, CheckCircle, Share2, Globe, Car, Bolt, Recycle, MapPin, Newspaper, BookOpen, Handshake, Target, Gamepad } from 'lucide-react';
@@ -20,6 +20,9 @@ import { NewsCard } from '@/components/news-card';
 import { EcoQuiz } from '@/components/eco-quiz';
 import { TrashSort } from '@/components/trash-sort';
 import { VirtualTree } from '@/components/virtual-tree';
+import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from "@/components/ui/carousel";
+import Autoplay from "embla-carousel-autoplay";
+
 
 export default function OurEarthPage() {
     const [userPledges, setUserPledges] = useState([
@@ -107,7 +110,7 @@ export default function OurEarthPage() {
         <div className="p-4 md:p-8 space-y-8">
             <Tabs defaultValue="learn" className="w-full">
                 <TabsList className="grid w-full grid-cols-3">
-                    <TabsTrigger value="learn"><BookOpen className="mr-2"/>Learn & Play</TabsTrigger>
+                    <TabsTrigger value="learn"><BookOpen className="mr-2"/>Learn</TabsTrigger>
                     <TabsTrigger value="act"><Handshake className="mr-2"/>Act</TabsTrigger>
                     <TabsTrigger value="track"><Target className="mr-2"/>Track</TabsTrigger>
                 </TabsList>
@@ -294,6 +297,34 @@ export default function OurEarthPage() {
             </Tabs>
         </div>
       </main>
+      <footer className="w-full py-8 mt-8 border-t bg-muted/40">
+        <div className="container mx-auto px-4 md:px-8">
+             <h2 className="text-2xl font-bold text-center mb-6">Latest Environmental News</h2>
+             <Carousel 
+                className="w-full"
+                plugins={[
+                    Autoplay({
+                      delay: 5000,
+                      stopOnInteraction: true,
+                    }),
+                ]}
+                opts={{
+                    align: "start",
+                    loop: true,
+                }}
+             >
+                <CarouselContent>
+                    {environmentalNews.map((article, index) => (
+                        <CarouselItem key={index} className="md:basis-1/2 lg:basis-1/3">
+                             <div className="p-1 h-full">
+                                <NewsCard article={article} />
+                             </div>
+                        </CarouselItem>
+                    ))}
+                </CarouselContent>
+            </Carousel>
+        </div>
+      </footer>
     </div>
   );
 }
