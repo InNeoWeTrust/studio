@@ -9,15 +9,17 @@ import { CheckCircle, XCircle, Award, RotateCw } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Skeleton } from './ui/skeleton';
 import { getFirestore, doc, getDoc, setDoc, serverTimestamp, increment } from "firebase/firestore";
-import { getAuth } from "@/lib/firebase";
+import { useAuth } from "@/hooks/use-auth";
 import type { Quiz } from '@/lib/quiz-service';
 import { useToast } from '@/hooks/use-toast';
+import { useRouter } from 'next/navigation';
 
 
 export function EcoQuiz({ quizId = "daily_quiz" }) {
   const db = getFirestore(); 
-  const auth = getAuth();
+  const { user } = useAuth();
   const { toast } = useToast();
+  const router = useRouter();
   
   const [quiz, setQuiz] = useState<Quiz | null>(null);
   const [loading, setLoading] = useState(true);
@@ -47,8 +49,14 @@ export function EcoQuiz({ quizId = "daily_quiz" }) {
   }, [db, quizId, toast]);
 
   const saveResult = async () => {
-    const user = auth.currentUser;
-    if (!user) return; // Don't save if not logged in
+    if (!user) {
+        toast({
+            title: "Anonymous User",
+            description: "Please log in to save your score and compete on the leaderboard!",
+            action: <Button onClick={() => router.push('/login')}>Log In</Button>
+        });
+        return;
+    }
 
     const uid = user.uid;
     const resultRef = doc(db, "users", uid, "game_state", `quiz_${quizId}`);
@@ -66,6 +74,7 @@ export function EcoQuiz({ quizId = "daily_quiz" }) {
             score: increment(score),
             updatedAt: serverTimestamp()
         }, { merge: true });
+        toast({ title: "Score Saved!", description: "Your result has been saved to the leaderboard."});
     } catch (error) {
         console.error("Error saving quiz results:", error);
         toast({ variant: "destructive", title: "Save Error", description: "Could not save your score."});
@@ -74,7 +83,7 @@ export function EcoQuiz({ quizId = "daily_quiz" }) {
 
 
   const handleChoice = (choiceIndex: number) => {
-    if (selectedChoice !== null) return; // Prevent changing answer
+    if (selectedChoice !== null) return; 
 
     setSelectedChoice(choiceIndex);
 
@@ -82,7 +91,6 @@ export function EcoQuiz({ quizId = "daily_quiz" }) {
       setScore((s) => s + 10);
     }
     
-    // Pause to show feedback, then move to next question or finish
     setTimeout(() => {
       if (quiz && currentQuestionIndex + 1 < quiz.questions.length) {
         setCurrentQuestionIndex(i => i + 1);

@@ -8,6 +8,9 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "./ui/
 import { Recycle, Leaf, Trash2, CheckCircle, XCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Badge } from "./ui/badge";
+import { useToast } from "@/hooks/use-toast";
+import { Button } from "./ui/button";
+import { useRouter } from "next/navigation";
 
 const ITEMS = [
   { id: "banana", name: "Banana Peel", bin: "COMPOST" },
@@ -32,8 +35,11 @@ export function TrashSort() {
   const [items, setItems] = useState(ITEMS);
   const [score, setScore] = useState(0);
   const [message, setMessage] = useState<{text: string; correct: boolean} | null>(null);
-  const { auth } = useAuth() as any;
+  const { user } = useAuth();
   const db = getFirestore();
+  const { toast } = useToast();
+  const router = useRouter();
+
 
   const handleDragStart = (e: DragEvent<HTMLLIElement>, id: string) => {
     e.dataTransfer.setData("text/plain", id);
@@ -63,13 +69,20 @@ export function TrashSort() {
   };
 
   const saveResult = async () => {
-    const user = auth.currentUser;
-    if (!user) return; // Don't save if not logged in
+    if (!user) {
+        toast({
+            title: "Anonymous User",
+            description: "Log in to save your high score!",
+            action: <Button onClick={() => router.push('/login')}>Log In</Button>
+        });
+        return;
+    };
     
     await setDoc(doc(db, "users", user.uid, "game_state", "trash_sort"), {
       score,
       finishedAt: serverTimestamp(),
     }, { merge: true });
+    toast({ title: "Score Saved!", description: "Your sorting score has been saved."});
   };
 
   const handleDragOver = (e: DragEvent<HTMLDivElement>) => {
