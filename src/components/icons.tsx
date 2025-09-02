@@ -1,6 +1,6 @@
 
 import type { SVGProps } from "react";
-import { Megaphone, Users, Radio, CircleUserRound, Shield, Newspaper, Video, Share2, MessageCircle, ShieldCheck, CalendarPlus, HeartHandshake, Sparkles, CloudSun, GraduationCap, MapPin, Home, Utensils, Stethoscope, Lightbulb, Baby, BookOpen, Banknote, Scale, BrainCircuit, Bot, Code, LifeBuoy, Wrench } from "lucide-react";
+import { Megaphone, Users, Radio, CircleUserRound, Shield, Newspaper, Video, Share2, MessageCircle, ShieldCheck, CalendarPlus, HeartHandshake, Sparkles, CloudSun, GraduationCap, MapPin, Home, Utensils, Stethoscope, Lightbulb, Baby, BookOpen, Banknote, Scale, BrainCircuit, Bot, Code, LifeBuoy, Wrench, Handshake, Target, Gamepad } from "lucide-react";
 
 export const Logo = (props: SVGProps<SVGSVGElement>) => (
     <svg
@@ -29,4 +29,4 @@ export const Logo = (props: SVGProps<SVGSVGElement>) => (
 
 export const OfficialIcon = Megaphone;
 export const CommunityIcon = Users;
-export { Radio, CircleUserRound, Shield, Newspaper, Video, Share2, MessageCircle, ShieldCheck, CalendarPlus, HeartHandshake, Sparkles, CloudSun, GraduationCap, Megaphone, MapPin, Home, Utensils, Stethoscope, Lightbulb, Baby, BookOpen, Banknote, Scale, BrainCircuit, Bot, Code, LifeBuoy, Wrench };
+export { Radio, CircleUserRound, Shield, Newspaper, Video, Share2, MessageCircle, ShieldCheck, CalendarPlus, HeartHandshake, Sparkles, CloudSun, GraduationCap, Megaphone, MapPin, Home, Utensils, Stethoscope, Lightbulb, Baby, BookOpen, Banknote, Scale, BrainCircuit, Bot, Code, LifeBuoy, Wrench, Handshake, Target, Gamepad };
