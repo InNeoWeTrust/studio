@@ -89,7 +89,7 @@ export function EcoQuiz({ quizId = "daily_quiz" }) {
         // This now correctly sets the latest score instead of incrementing.
         await setDoc(leaderboardRef, {
             uid,
-            lastScore: score,
+            score,
             updatedAt: serverTimestamp()
         }, { merge: true });
         toast({ title: "Score Saved!", description: "Your result has been saved to the leaderboard."});
