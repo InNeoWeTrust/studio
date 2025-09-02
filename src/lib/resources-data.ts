@@ -75,6 +75,26 @@ export const MOCK_RESOURCES: Resource[] = [
         eligibility: ['Low-income', 'School-aged Child'],
         ageGroup: ['child', 'teen'],
     },
+    {
+        id: 'res-food-bank-chicago',
+        name: 'Greater Chicago Food Depository',
+        category: 'Food',
+        description: 'Chicago\'s food bank, providing food for hungry people while striving to end hunger in our community.',
+        location: { lat: 41.8359, lng: -87.7288, address: '4100 W Ann Lurie Pl', city: 'Chicago', zip: '60632' },
+        contact: { phone: '(773) 247-3663', website: 'https://www.chicagosfoodbank.org/' },
+        eligibility: ['All Welcome'],
+        ageGroup: ['all'],
+    },
+    {
+        id: 'res-food-bank-houston',
+        name: 'Houston Food Bank',
+        category: 'Food',
+        description: 'The largest food bank in the U.S. in distribution, leading the fight against hunger.',
+        location: { lat: 29.7368, lng: -95.2831, address: '535 Portwall St', city: 'Houston', zip: '77029' },
+        contact: { phone: '(713) 223-3700', website: 'https://www.houstonfoodbank.org/' },
+        eligibility: ['All Welcome'],
+        ageGroup: ['all'],
+    },
 
     // Housing
     {
