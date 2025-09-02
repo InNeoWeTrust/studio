@@ -67,6 +67,12 @@ export default function MainPage() {
         <SidebarSeparator />
         <SidebarContent className="p-2 overflow-auto">
             <SidebarMenu>
+                <SidebarMenuItem>
+                  <SidebarMenuButton href="/groups" tooltip="Community Groups">
+                      <Users />
+                      <span>Community Groups</span>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
                  <SidebarMenuItem>
                   <SidebarMenuButton href="/detainee-finder" tooltip="Detainee Finder">
                       <Shield />
@@ -77,12 +83,6 @@ export default function MainPage() {
                   <SidebarMenuButton href="/education" tooltip="Education Hub">
                       <GraduationCap />
                       <span>Education Hub</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <SidebarMenuButton href="/groups" tooltip="Community Groups">
-                      <Users />
-                      <span>Community Groups</span>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
                 <SidebarMenuItem>
