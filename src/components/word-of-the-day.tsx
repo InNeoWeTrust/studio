@@ -50,15 +50,12 @@ export function WordOfTheDay() {
             }
         } catch (error) {
             console.error("Error fetching word of the day:", error);
-            toast({
-                variant: 'destructive',
-                title: 'Could not fetch word',
-                description: 'Please try again later.',
-            });
+            // Don't throw an error, just fallback gracefully
+            setWordEntry(FALLBACK_VOCAB[0]);
         } finally {
             setLoading(false);
         }
-    }, [toast]);
+    }, []);
 
     useEffect(() => {
         fetchWord();
