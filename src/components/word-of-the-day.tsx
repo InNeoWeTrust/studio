@@ -2,6 +2,7 @@
 "use client";
 
 import { useState, useEffect, useCallback } from 'react';
+import Image from 'next/image';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Skeleton } from './ui/skeleton';
 import { Volume2, Share2 } from 'lucide-react';
@@ -9,21 +10,23 @@ import { Button } from './ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { ShareButton } from './share-button';
 
-// Enhanced vocabulary list with definitions and examples, hardcoded as a fallback.
+// Enhanced vocabulary list with definitions, examples, and image hints.
 const FALLBACK_VOCAB = [
-    { word: "Community", definition: "A group of people living in the same place or having a particular characteristic in common.", example: "The local community organized a park cleanup." },
-    { word: "Advocate", definition: "A person who publicly supports or recommends a particular cause or policy.", example: "She is a strong advocate for immigrant rights." },
-    { word: "Resilience", definition: "The capacity to recover quickly from difficulties; toughness.", example: "The community showed great resilience after the storm." },
-    { word: "Solidarity", definition: "Unity or agreement of feeling or action, especially among individuals with a common interest.", example: "The protest was an act of solidarity with the workers." },
-    { word: "Empower", definition: "To give someone the authority or power to do something; to make someone stronger and more confident.", example: "The workshops aim to empower local entrepreneurs." },
-    { word: "Justice", definition: "Just behavior or treatment; the quality of being fair and reasonable.", example: "They are fighting for social justice for all." },
-    { word: "Dialogue", definition: "A conversation between two or more people as a feature of a book, play, or film.", example: "Open dialogue is essential for understanding." },
+    { word: "Community", definition: "A group of people living in the same place or having a particular characteristic in common.", example: "The local community organized a park cleanup.", imageUrl: "https://picsum.photos/seed/community/400/300", imageHint: "community group" },
+    { word: "Advocate", definition: "A person who publicly supports or recommends a particular cause or policy.", example: "She is a strong advocate for immigrant rights.", imageUrl: "https://picsum.photos/seed/advocate/400/300", imageHint: "person speaking" },
+    { word: "Resilience", definition: "The capacity to recover quickly from difficulties; toughness.", example: "The community showed great resilience after the storm.", imageUrl: "https://picsum.photos/seed/resilience/400/300", imageHint: "strong tree" },
+    { word: "Solidarity", definition: "Unity or agreement of feeling or action, especially among individuals with a common interest.", example: "The protest was an act of solidarity with the workers.", imageUrl: "https://picsum.photos/seed/solidarity/400/300", imageHint: "hands together" },
+    { word: "Empower", definition: "To give someone the authority or power to do something; to make someone stronger and more confident.", example: "The workshops aim to empower local entrepreneurs.", imageUrl: "https://picsum.photos/seed/empower/400/300", imageHint: "person reaching" },
+    { word: "Justice", definition: "Just behavior or treatment; the quality of being fair and reasonable.", example: "They are fighting for social justice for all.", imageUrl: "https://picsum.photos/seed/justice/400/300", imageHint: "balancing scales" },
+    { word: "Dialogue", definition: "A conversation between two or more people as a feature of a book, play, or film.", example: "Open dialogue is essential for understanding.", imageUrl: "https://picsum.photos/seed/dialogue/400/300", imageHint: "people talking" },
 ];
 
 type WordEntry = {
     word: string;
     definition: string;
     example: string;
+    imageUrl: string;
+    imageHint: string;
 };
 
 export function WordOfTheDay() {
@@ -34,6 +37,8 @@ export function WordOfTheDay() {
     const fetchWord = useCallback(() => {
         setLoading(true);
         try {
+            // In a real app, this might come from Firestore.
+            // For now, we'll pick a random word daily and store it in localStorage.
             const today = new Date().toDateString();
             const storedWord = localStorage.getItem('wordOfDay');
             const storedDate = localStorage.getItem('wordOfDayDate');
@@ -41,7 +46,6 @@ export function WordOfTheDay() {
             if (storedWord && storedDate === today) {
                 setWordEntry(JSON.parse(storedWord));
             } else {
-                // Use the fallback list to select a random word
                 const randomEntry = FALLBACK_VOCAB[Math.floor(Math.random() * FALLBACK_VOCAB.length)];
                 setWordEntry(randomEntry);
 
@@ -49,8 +53,7 @@ export function WordOfTheDay() {
                 localStorage.setItem('wordOfDayDate', today);
             }
         } catch (error) {
-            console.error("Error fetching word of the day:", error);
-            // Don't throw an error, just fallback gracefully
+            console.error("Error handling word of the day:", error);
             setWordEntry(FALLBACK_VOCAB[0]);
         } finally {
             setLoading(false);
@@ -83,11 +86,15 @@ export function WordOfTheDay() {
              <Card>
                 <CardHeader>
                     <Skeleton className="h-6 w-3/4" />
+                    <Skeleton className="h-4 w-1/2" />
                 </CardHeader>
-                <CardContent>
-                    <Skeleton className="h-10 w-1/2 mb-4" />
-                    <Skeleton className="h-4 w-full" />
-                     <Skeleton className="h-4 w-5/6 mt-2" />
+                <CardContent className="grid md:grid-cols-2 gap-6">
+                   <div className="space-y-4">
+                        <Skeleton className="h-10 w-3/4" />
+                        <Skeleton className="h-4 w-full" />
+                        <Skeleton className="h-4 w-5/6 mt-2" />
+                   </div>
+                   <Skeleton className="w-full h-48 rounded-lg" />
                 </CardContent>
             </Card>
         );
@@ -101,30 +108,41 @@ export function WordOfTheDay() {
             </CardHeader>
             <CardContent>
                 {wordEntry ? (
-                    <div className="space-y-4">
-                        <h3 className="text-3xl font-bold text-primary capitalize">{wordEntry.word}</h3>
-                        <div>
-                            <p className="font-semibold">Definition:</p>
-                            <p className="text-muted-foreground">{wordEntry.definition}</p>
+                    <div className="grid md:grid-cols-2 gap-6 items-center">
+                        <div className="space-y-4">
+                            <h3 className="text-3xl font-bold text-primary capitalize">{wordEntry.word}</h3>
+                            <div>
+                                <p className="font-semibold">Definition:</p>
+                                <p className="text-muted-foreground">{wordEntry.definition}</p>
+                            </div>
+                            <div>
+                                <p className="font-semibold">Example:</p>
+                                <p className="text-muted-foreground italic">"{wordEntry.example}"</p>
+                            </div>
+                            <div className="flex gap-2 pt-4">
+                                <Button onClick={handlePronunciation}>
+                                    <Volume2 className="mr-2" />
+                                    Pronounce
+                                </Button>
+                                <ShareButton 
+                                    title={`Voz Word of the Day: ${wordEntry.word}`}
+                                    text={`Today's word is "${wordEntry.word}". Learn English with Voz!`}
+                                    url={typeof window !== 'undefined' ? window.location.href : ''}
+                                    variant="outline"
+                                >
+                                    <Share2 className="mr-2"/>
+                                    Share
+                                </ShareButton>
+                            </div>
                         </div>
-                        <div>
-                            <p className="font-semibold">Example:</p>
-                            <p className="text-muted-foreground italic">"{wordEntry.example}"</p>
-                        </div>
-                        <div className="flex gap-2 pt-4">
-                            <Button onClick={handlePronunciation}>
-                                <Volume2 className="mr-2" />
-                                Pronounce
-                            </Button>
-                             <ShareButton 
-                                title={`Voz Word of the Day: ${wordEntry.word}`}
-                                text={`Today's word is "${wordEntry.word}". Learn English with Voz!`}
-                                url={typeof window !== 'undefined' ? window.location.href : ''}
-                                variant="outline"
-                            >
-                                <Share2 className="mr-2"/>
-                                Share
-                             </ShareButton>
+                        <div className="relative aspect-video rounded-lg overflow-hidden">
+                             <Image 
+                                src={wordEntry.imageUrl}
+                                alt={wordEntry.word}
+                                fill
+                                className="object-cover"
+                                data-ai-hint={wordEntry.imageHint}
+                             />
                         </div>
                     </div>
                 ) : (
