@@ -3,7 +3,7 @@
 
 import { useState, useCallback, useEffect } from "react";
 import Link from 'next/link';
-import { Settings, Newspaper, Video, Users, Shield, MapPin, X, HeartHandshake, Globe, Cpu, Menu } from 'lucide-react';
+import { Settings, Newspaper, Video, Users, Shield, MapPin, X, HeartHandshake, Globe, Cpu, Menu, GraduationCap } from 'lucide-react';
 import { AppHeader } from "@/components/app-header";
 import MapView from "@/components/map-view";
 import { useToast } from "@/hooks/use-toast";
@@ -26,9 +26,9 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 
 const NAV_LINKS = [
-    { href: "/detainee-finder", icon: <Shield />, text: "Detainee Finder" },
-    { href: "/education", icon: <Users />, text: "Education Hub" },
     { href: "/groups", icon: <Users />, text: "Community Groups" },
+    { href: "/detainee-finder", icon: <Shield />, text: "Detainee Finder" },
+    { href: "/education", icon: <GraduationCap />, text: "Education Hub" },
     { href: "/learn", icon: <Cpu />, text: "Learn A.I." },
     { href: "/videos", icon: <Video />, text: "Live Videos" },
     { href: "/news", icon: <Newspaper />, text: "News Hub" },
