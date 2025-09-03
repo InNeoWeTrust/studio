@@ -185,129 +185,15 @@ export default function EducationPage() {
         return items;
     };
 
-    const renderContentForTab = (tab: EducationTab) => {
+    const renderOpportunities = (category: ScholarshipCategory) => {
+        const scholarships = filteredAndSortedScholarships(category);
         if (loading) {
             return (
                 <div className="p-4 md:p-8 grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
                     {Array.from({length: 6}).map((_, i) => <Skeleton key={i} className="h-96 w-full" />)}
                 </div>
-            );
+            )
         }
-        
-        if (tab === 'Higher EDU') {
-            return (
-                 <div className="space-y-8 p-4 md:p-8">
-                     <DiverseCollegesList />
-                 </div>
-            );
-        }
-
-        if (tab === 'AI & Coding') {
-            return (
-                <div className="max-w-4xl mx-auto space-y-8 p-4 md:p-8">
-                    <Card className="bg-muted/50 border-primary/20">
-                        <CardHeader>
-                            <CardTitle>Welcome to the Voz Learning Hub!</CardTitle>
-                        </CardHeader>
-                        <CardContent>
-                            <p className="text-muted-foreground">
-                            Here you’ll find curated lessons and resources designed to help you effectively use AI, understand your rights, and gain a beginner-to-intermediate grasp of Computer Programming.
-                            </p>
-                        </CardContent>
-                    </Card>
-
-                    <div className="space-y-4">
-                        <div>
-                            <div className="flex justify-between items-center mb-2">
-                                <h2 className="text-lg font-semibold">Your A.I. Learning Progress</h2>
-                                <span className="text-primary font-bold">{totalProgress}% Complete</span>
-                            </div>
-                            <Progress value={totalProgress} />
-                        </div>
-                        <Tabs defaultValue="ai-basics" className="w-full">
-                            <TabsList className="grid w-full grid-cols-2 md:grid-cols-4">
-                                {MOCK_LESSONS.map(topic => <TabsTrigger key={topic.id} value={topic.id}>{topic.title}</TabsTrigger>)}
-                            </TabsList>
-                            {MOCK_LESSONS.map(topic => (
-                                <TabsContent key={topic.id} value={topic.id} className="mt-6">
-                                    <Card>
-                                        <CardHeader>
-                                            <div className="flex items-start gap-4">
-                                                <div className="p-3 bg-primary/10 text-primary rounded-lg shrink-0">{topic.icon}</div>
-                                                <div>
-                                                    <CardTitle>{topic.title}</CardTitle>
-                                                    <CardDescription className="mt-1">{topic.description}</CardDescription>
-                                                </div>
-                                            </div>
-                                        </CardHeader>
-                                        <CardContent>
-                                            <ul className="space-y-3">
-                                                {topic.lessons.map(lesson => {
-                                                    const isCompleted = completedLessons.has(lesson.id);
-                                                    return (
-                                                        <li key={lesson.id} className="flex items-center justify-between p-3 rounded-md bg-muted/50">
-                                                            <div className="flex items-center gap-3">
-                                                                {isCompleted ? <CheckCircle className="size-4 text-green-500" /> : <List className="size-4 text-muted-foreground" />}
-                                                                <span className={`font-medium ${isCompleted ? 'text-muted-foreground line-through' : ''}`}>{lesson.title}</span>
-                                                            </div>
-                                                            <Button size="sm" variant={isCompleted ? "secondary" : "outline"} onClick={() => handleStartLesson(lesson)} disabled={isCompleted}>
-                                                                {isCompleted ? "Completed" : "Start"}
-                                                            </Button>
-                                                        </li>
-                                                    )
-                                                })}
-                                            </ul>
-                                        </CardContent>
-                                    </Card>
-                                </TabsContent>
-                            ))}
-                        </Tabs>
-                    </div>
-                    
-                    <Card className="text-center p-8 bg-gradient-to-br from-primary/80 to-accent/80 text-primary-foreground">
-                        <div className="flex justify-center mb-4"><CheckCircle className="size-12" /></div>
-                        <h3 className="text-2xl font-bold">You're on Your Way!</h3>
-                        <p className="mt-2 text-primary-foreground/80">
-                        Track your progress as you complete lessons. Unlock your Voz Certificate of Intermediate AI & Coding Understanding!
-                        </p>
-                        <Button variant="secondary" className="mt-6" disabled>Share Your Achievement (Coming Soon)</Button>
-                    </Card>
-                </div>
-            );
-        }
-
-        if (tab === 'Learn English') {
-            return (
-                <div className="max-w-4xl mx-auto space-y-8 p-4 md:p-8">
-                     <Card className="bg-muted/50 border-primary/20">
-                        <CardHeader>
-                            <CardTitle className="flex items-center gap-2"><Languages /> Learn English with Voz</CardTitle>
-                        </CardHeader>
-                        <CardContent>
-                            <p className="text-muted-foreground">
-                                Welcome to your personal English learning space! Start with the beginner's vocabulary quiz and track your progress. More lessons and games are coming soon!
-                            </p>
-                        </CardContent>
-                    </Card>
-                    
-                    <div className="grid md:grid-cols-2 gap-8 items-start">
-                        <Card>
-                            <CardHeader>
-                                <CardTitle>Beginner Vocabulary Quiz</CardTitle>
-                                <CardDescription>Test your knowledge of common English words. Earn XP and unlock badges!</CardDescription>
-                            </CardHeader>
-                            <CardContent>
-                                <EnglishQuiz quizId="english-vocab-beginner" />
-                            </CardContent>
-                        </Card>
-                        <WordOfTheDay />
-                    </div>
-                </div>
-            );
-        }
-        
-        const scholarships = filteredAndSortedScholarships(tab as ScholarshipCategory);
-        
         return (
             <div className="space-y-8 p-4 md:p-8">
                 {scholarships.length > 0 ? (
@@ -322,6 +208,7 @@ export default function EducationPage() {
             </div>
         );
     }
+
 
     return (
         <>
@@ -391,13 +278,115 @@ export default function EducationPage() {
                             ))}
                         </TabsList>
                     </div>
-                    {EDUCATION_TABS.map((category) => (
+                    {SCHOLARSHIP_CATEGORIES.map((category) => (
                          <TabsContent key={category} value={category} className="flex-1 overflow-y-auto">
                             <ScrollArea className="h-full">
-                               {renderContentForTab(category)}
+                               {renderOpportunities(category)}
                             </ScrollArea>
                         </TabsContent>
                     ))}
+                    <TabsContent value={'AI & Coding'} className="flex-1 overflow-y-auto">
+                        <ScrollArea className="h-full">
+                            <div className="max-w-4xl mx-auto space-y-8 p-4 md:p-8">
+                                <Card className="bg-muted/50 border-primary/20">
+                                    <CardHeader>
+                                        <CardTitle>Welcome to the Voz Learning Hub!</CardTitle>
+                                    </CardHeader>
+                                    <CardContent>
+                                        <p className="text-muted-foreground">
+                                        Here you’ll find curated lessons and resources designed to help you effectively use AI, understand your rights, and gain a beginner-to-intermediate grasp of Computer Programming.
+                                        </p>
+                                    </CardContent>
+                                </Card>
+
+                                <div className="space-y-4">
+                                    <div>
+                                        <div className="flex justify-between items-center mb-2">
+                                            <h2 className="text-lg font-semibold">Your A.I. Learning Progress</h2>
+                                            <span className="text-primary font-bold">{totalProgress}% Complete</span>
+                                        </div>
+                                        <Progress value={totalProgress} />
+                                    </div>
+                                    <Tabs defaultValue="ai-basics" className="w-full">
+                                        <TabsList className="grid w-full grid-cols-2 md:grid-cols-4">
+                                            {MOCK_LESSONS.map(topic => <TabsTrigger key={topic.id} value={topic.id}>{topic.title}</TabsTrigger>)}
+                                        </TabsList>
+                                        {MOCK_LESSONS.map(topic => (
+                                            <TabsContent key={topic.id} value={topic.id} className="mt-6">
+                                                <Card>
+                                                    <CardHeader>
+                                                        <div className="flex items-start gap-4">
+                                                            <div className="p-3 bg-primary/10 text-primary rounded-lg shrink-0">{topic.icon}</div>
+                                                            <div>
+                                                                <CardTitle>{topic.title}</CardTitle>
+                                                                <CardDescription className="mt-1">{topic.description}</CardDescription>
+                                                            </div>
+                                                        </div>
+                                                    </CardHeader>
+                                                    <CardContent>
+                                                        <ul className="space-y-3">
+                                                            {topic.lessons.map(lesson => {
+                                                                const isCompleted = completedLessons.has(lesson.id);
+                                                                return (
+                                                                    <li key={lesson.id} className="flex items-center justify-between p-3 rounded-md bg-muted/50">
+                                                                        <div className="flex items-center gap-3">
+                                                                            {isCompleted ? <CheckCircle className="size-4 text-green-500" /> : <List className="size-4 text-muted-foreground" />}
+                                                                            <span className={`font-medium ${isCompleted ? 'text-muted-foreground line-through' : ''}`}>{lesson.title}</span>
+                                                                        </div>
+                                                                        <Button size="sm" variant={isCompleted ? "secondary" : "outline"} onClick={() => handleStartLesson(lesson)} disabled={isCompleted}>
+                                                                            {isCompleted ? "Completed" : "Start"}
+                                                                        </Button>
+                                                                    </li>
+                                                                )
+                                                            })}
+                                                        </ul>
+                                                    </CardContent>
+                                                </Card>
+                                            </TabsContent>
+                                        ))}
+                                    </Tabs>
+                                </div>
+                                
+                                <Card className="text-center p-8 bg-gradient-to-br from-primary/80 to-accent/80 text-primary-foreground">
+                                    <div className="flex justify-center mb-4"><CheckCircle className="size-12" /></div>
+                                    <h3 className="text-2xl font-bold">You're on Your Way!</h3>
+                                    <p className="mt-2 text-primary-foreground/80">
+                                    Track your progress as you complete lessons. Unlock your Voz Certificate of Intermediate AI & Coding Understanding!
+                                    </p>
+                                    <Button variant="secondary" className="mt-6" disabled>Share Your Achievement (Coming Soon)</Button>
+                                </Card>
+                            </div>
+                        </ScrollArea>
+                    </TabsContent>
+                    <TabsContent value={'Learn English'} className="flex-1 overflow-y-auto">
+                        <ScrollArea className="h-full">
+                            <div className="max-w-4xl mx-auto space-y-8 p-4 md:p-8">
+                                <Card className="bg-muted/50 border-primary/20">
+                                    <CardHeader>
+                                        <CardTitle className="flex items-center gap-2"><Languages /> Learn English with Voz</CardTitle>
+                                    </CardHeader>
+                                    <CardContent>
+                                        <p className="text-muted-foreground">
+                                            Welcome to your personal English learning space! Start with the beginner's vocabulary quiz and track your progress. More lessons and games are coming soon!
+                                        </p>
+                                    </CardContent>
+                                </Card>
+                                
+                                <div className="grid md:grid-cols-2 gap-8 items-start">
+                                    <Card>
+                                        <CardHeader>
+                                            <CardTitle>Beginner Vocabulary Quiz</CardTitle>
+                                            <CardDescription>Test your knowledge of common English words. Earn XP and unlock badges!</CardDescription>
+                                        </CardHeader>
+                                        <CardContent>
+                                            <EnglishQuiz quizId="english-vocab-beginner" />
+                                        </CardContent>
+                                    </Card>
+                                    <WordOfTheDay />
+                                </div>
+                            </div>
+                        </ScrollArea>
+                    </TabsContent>
                 </Tabs>
             </main>
         </div>
