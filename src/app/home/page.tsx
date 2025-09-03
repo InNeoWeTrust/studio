@@ -3,7 +3,7 @@
 
 import { useState, useCallback, useEffect } from "react";
 import Link from 'next/link';
-import { Settings, Newspaper, Video, Users, Shield, MapPin, X, HeartHandshake, Globe, Cpu, Menu, GraduationCap } from 'lucide-react';
+import { Settings, Newspaper, Video, Users, Shield, MapPin, X, HeartHandshake, Globe, Cpu, Menu, GraduationCap, CpuIcon, LifeBuoy, BookOpen } from 'lucide-react';
 import { AppHeader } from "@/components/app-header";
 import MapView from "@/components/map-view";
 import { useToast } from "@/hooks/use-toast";
@@ -26,14 +26,16 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 
 const NAV_LINKS = [
+    { href: "/learn", icon: <CpuIcon />, text: "A.I. & Coding" },
     { href: "/groups", icon: <Users />, text: "Community Groups" },
     { href: "/detainee-finder", icon: <Shield />, text: "Detainee Finder" },
     { href: "/education", icon: <GraduationCap />, text: "Education Hub" },
-    { href: "/learn", icon: <Cpu />, text: "Learn A.I." },
     { href: "/videos", icon: <Video />, text: "Live Videos" },
     { href: "/news", icon: <Newspaper />, text: "News Hub" },
     { href: "/our-earth", icon: <Globe />, text: "Our Earth" },
     { href: "/ur-village", icon: <HeartHandshake />, text: "UR Village" },
+    { href: "/learn/rights", icon: <BookOpen />, text: "Know Your Rights"},
+    { href: "/support", icon: <LifeBuoy />, text: "Support"},
 ];
 
 
@@ -113,9 +115,9 @@ export default function HomePage() {
   }
 
   const MainNav = () => (
-     <nav className="flex flex-col gap-2 p-4">
+     <nav className="flex flex-col gap-1 p-2">
         {NAV_LINKS.map(link => (
-            <Button key={link.href} variant="ghost" className="justify-start gap-3" asChild>
+            <Button key={link.href} variant="ghost" size="sm" className="justify-start gap-2" asChild>
                 <Link href={link.href}>
                     {link.icon}
                     {link.text}
