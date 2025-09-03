@@ -3,7 +3,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, BookOpen, CheckCircle, List, Sparkles, BrainCircuit, Bot, Code } from 'lucide-react';
+import { ArrowLeft, BookOpen, CheckCircle, List, Sparkles, BrainCircuit, Bot, Code, ShieldCheck, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -93,8 +93,8 @@ export default function LearnPage() {
                 <div className="flex items-center gap-3">
                     <BookOpen className="size-8 text-primary" />
                     <div>
-                        <h1 className="text-xl font-bold">Learn A.I. with Voz</h1>
-                        <p className="text-xs text-muted-foreground">Your hub for mastering AI and code.</p>
+                        <h1 className="text-xl font-bold">Learn with Voz</h1>
+                        <p className="text-xs text-muted-foreground">Your hub for AI, code, and community rights.</p>
                     </div>
                 </div>
             </div>
@@ -109,19 +109,57 @@ export default function LearnPage() {
         <div className="max-w-4xl mx-auto space-y-8">
             <Card className="bg-muted/50 border-primary/20">
                 <CardHeader>
-                    <CardTitle>Welcome to Learn A.I. by Voz!</CardTitle>
+                    <CardTitle>Welcome to the Voz Learning Hub!</CardTitle>
                 </CardHeader>
                 <CardContent>
                     <p className="text-muted-foreground">
-                       Here you’ll find curated lessons designed to help you effectively use AI, understand Prompt Engineering, explore Vibe Coding, and gain a beginner-to-intermediate grasp of Computer Programming.
+                       Here you’ll find curated lessons and resources designed to help you effectively use AI, understand your rights, and gain a beginner-to-intermediate grasp of Computer Programming.
                     </p>
+                </CardContent>
+            </Card>
+
+             <Card>
+                <CardHeader>
+                    <div className="flex items-start gap-4">
+                        <div className="p-3 bg-primary/10 text-primary rounded-lg shrink-0">
+                             <ShieldCheck />
+                        </div>
+                        <div>
+                            <CardTitle>Your Protest Rules and Law</CardTitle>
+                            <CardDescription className="mt-1">Know your rights. Here are essential resources for immigrants and protestors in the U.S.</CardDescription>
+                        </div>
+                    </div>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                    <div className="p-4 border rounded-lg flex items-center justify-between">
+                        <div>
+                            <h3 className="font-semibold">10 Things Noncitizen Protestors Need to Know</h3>
+                            <p className="text-sm text-muted-foreground">From the Immigrant Legal Resource Center (ILRC)</p>
+                        </div>
+                        <Button asChild>
+                            <a href="https://www.ilrc.org/resources/10-things-noncitizen-protestors-need-know" target="_blank" rel="noopener noreferrer">
+                                Read Now <ExternalLink className="ml-2"/>
+                            </a>
+                        </Button>
+                    </div>
+                     <div className="p-4 border rounded-lg flex items-center justify-between">
+                        <div>
+                            <h3 className="font-semibold">Know Your Rights: Immigrants' Rights</h3>
+                            <p className="text-sm text-muted-foreground">From the American Civil Liberties Union (ACLU)</p>
+                        </div>
+                        <Button asChild>
+                           <a href="https://www.aclu.org/know-your-rights/immigrants-rights" target="_blank" rel="noopener noreferrer">
+                                View Guide <ExternalLink className="ml-2"/>
+                            </a>
+                        </Button>
+                    </div>
                 </CardContent>
             </Card>
 
             <div className="space-y-4">
                  <div>
                     <div className="flex justify-between items-center mb-2">
-                        <h2 className="text-lg font-semibold">Your Progress</h2>
+                        <h2 className="text-lg font-semibold">Your A.I. Learning Progress</h2>
                         <span className="text-primary font-bold">{totalProgress}% Complete</span>
                     </div>
                     <Progress value={totalProgress} />
