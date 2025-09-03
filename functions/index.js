@@ -22,8 +22,6 @@ exports.notifyNewLiveStream = functions.firestore
       },
     };
 
-    // For a real app, you would target specific user segments or topics.
-    // Sending to a general "live_alerts" topic for demonstration.
     try {
       await admin.messaging().sendToTopic("live_alerts", payload);
       console.log("Push notification sent for new live stream:", context.params.streamId);
@@ -49,19 +47,15 @@ exports.fetchEnvNews = functions.pubsub.schedule("every 1 hours").onRun(async ()
     const response = await axios.get("https://newsapi.org/v2/everything", {
       params: {
         q: "climate change OR renewable energy OR environment",
-        // Remember to replace "YOUR_NEWS_API_KEY" with your actual NewsAPI key
-        // in the Firebase environment configuration.
         apiKey: functions.config().news.key || "YOUR_NEWS_API_KEY"
       }
     });
 
     const articles = response.data.articles;
     const newsCollection = db.collection("environmentNews");
-
     const batch = db.batch();
 
     for (const article of articles) {
-      // Use a consistent ID to avoid duplicates, like the article URL
       const docId = encodeURIComponent(article.url);
       const docRef = newsCollection.doc(docId);
       batch.set(docRef, {
@@ -79,3 +73,33 @@ exports.fetchEnvNews = functions.pubsub.schedule("every 1 hours").onRun(async ()
     console.error("Error fetching environmental news:", error);
   }
 });
+
+
+/**
+ * Creates a public-facing 'alert' document whenever a user creates a 'report'.
+ * This decouples raw user reports from what is shown publicly on the map.
+ */
+exports.createAlertFromReport = functions.firestore
+  .document("reports/{reportId}")
+  .onCreate(async (snap, context) => {
+    const report = snap.data();
+    
+    // Construct the public alert data from the report.
+    const alertData = {
+      type: 'community', // All user-submitted reports are community alerts.
+      category: report.type,
+      title: `${report.type} reported`,
+      description: report.description,
+      location: report.location,
+      timestamp: report.timestamp || admin.firestore.FieldValue.serverTimestamp(),
+      source: "Community Report",
+      originalReportId: context.params.reportId,
+    };
+
+    try {
+      await db.collection("alerts").add(alertData);
+      console.log(`Alert created from report: ${context.params.reportId}`);
+    } catch (error) {
+      console.error(`Error creating alert for report ${context.params.reportId}:`, error);
+    }
+  });

@@ -6,8 +6,6 @@ import Link from 'next/link';
 import { Settings, Newspaper, Video, Users, Shield, MapPin, X, HeartHandshake, Globe, Cpu, Menu } from 'lucide-react';
 import { AppHeader } from "@/components/app-header";
 import MapView from "@/components/map-view";
-import { MOCK_ALERTS } from "@/lib/data";
-import type { Alert } from "@/lib/types";
 import { useToast } from "@/hooks/use-toast";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -21,7 +19,10 @@ import {
   Sheet,
   SheetContent,
   SheetTrigger,
-} from "@/components/ui/sheet"
+} from "@/components/ui/sheet";
+import { getFirestore, collection, onSnapshot, query, orderBy, limit } from "firebase/firestore";
+import type { Alert } from "@/lib/types";
+import { Skeleton } from "@/components/ui/skeleton";
 
 
 const NAV_LINKS = [
@@ -38,8 +39,10 @@ const NAV_LINKS = [
 
 export default function HomePage() {
   const { toast } = useToast();
+  const [alerts, setAlerts] = useState<Alert[]>([]);
+  const [loadingAlerts, setLoadingAlerts] = useState(true);
   const [selectedAlert, setSelectedAlert] = useState<Alert | null>(null);
-  const { user, loading } = useAuth();
+  const { user, loading: userLoading } = useAuth();
   const [isClient, setIsClient] = useState(false)
  
   useEffect(() => {
@@ -50,7 +53,7 @@ export default function HomePage() {
     if (!isClient) return;
 
     const hasShownWelcome = sessionStorage.getItem('voz-welcome-shown');
-    if (user && !loading && !hasShownWelcome) {
+    if (user && !userLoading && !hasShownWelcome) {
       const displayName = user.isAnonymous ? "there" : user.displayName || user.email?.split('@')[0] || "there";
       toast({
         title: `Hi ${displayName} 👋`,
@@ -58,7 +61,39 @@ export default function HomePage() {
       });
       sessionStorage.setItem('voz-welcome-shown', 'true');
     }
-  }, [user, loading, toast, isClient]);
+  }, [user, userLoading, toast, isClient]);
+
+  useEffect(() => {
+    const db = getFirestore();
+    const alertsCollection = collection(db, "alerts");
+    const q = query(alertsCollection, orderBy("timestamp", "desc"), limit(50));
+
+    const unsubscribe = onSnapshot(q, (querySnapshot) => {
+        const fetchedAlerts: Alert[] = [];
+        querySnapshot.forEach((doc) => {
+            const data = doc.data();
+            // Convert Firestore Timestamp to ISO string
+            const alert: Alert = {
+                id: doc.id,
+                ...data,
+                timestamp: data.timestamp.toDate().toISOString(),
+            } as Alert;
+            fetchedAlerts.push(alert);
+        });
+        setAlerts(fetchedAlerts);
+        setLoadingAlerts(false);
+    }, (error) => {
+        console.error("Error fetching real-time alerts:", error);
+        toast({
+            variant: "destructive",
+            title: "Error",
+            description: "Could not fetch real-time alerts.",
+        });
+        setLoadingAlerts(false);
+    });
+
+    return () => unsubscribe();
+  }, [toast]);
 
 
   const handleAlertSelect = useCallback((alert: Alert) => {
@@ -69,7 +104,7 @@ export default function HomePage() {
     setSelectedAlert(null);
   }
 
-  if (loading) {
+  if (userLoading) {
     return (
       <div className="flex h-screen w-full items-center justify-center bg-background">
         <Logo className="size-24 animate-pulse" />
@@ -136,16 +171,24 @@ export default function HomePage() {
                     <MainNav />
                      <ScrollArea className="flex-1 p-4 border-t">
                         <h2 className="text-lg font-bold mb-4">Community Alerts</h2>
-                        <div className="flex flex-col gap-2">
-                            {MOCK_ALERTS.map((alert) => (
-                            <AlertCard 
-                                key={alert.id}
-                                alert={alert} 
-                                onSelect={handleAlertSelect} 
-                                isSelected={selectedAlert?.id === alert.id} 
-                            />
-                            ))}
-                        </div>
+                        {loadingAlerts ? (
+                             <div className="flex flex-col gap-2">
+                                <Skeleton className="h-20 w-full" />
+                                <Skeleton className="h-20 w-full" />
+                                <Skeleton className="h-20 w-full" />
+                             </div>
+                        ) : (
+                            <div className="flex flex-col gap-2">
+                                {alerts.map((alert) => (
+                                <AlertCard 
+                                    key={alert.id}
+                                    alert={alert} 
+                                    onSelect={handleAlertSelect} 
+                                    isSelected={selectedAlert?.id === alert.id} 
+                                />
+                                ))}
+                            </div>
+                        )}
                     </ScrollArea>
                 </div>
                 <div className="p-4 border-t">
@@ -154,7 +197,7 @@ export default function HomePage() {
             </div>
             {/* Right Panel (Map) */}
             <div className="relative h-full">
-                <MapView alerts={MOCK_ALERTS} selectedAlert={selectedAlert} onMarkerClick={handleAlertSelect} />
+                <MapView alerts={alerts} selectedAlert={selectedAlert} onMarkerClick={handleAlertSelect} />
                 
                 {selectedAlert && (
                     <Card className="absolute bottom-4 left-1/2 -translate-x-1/2 z-10 w-full max-w-md shadow-2xl">
