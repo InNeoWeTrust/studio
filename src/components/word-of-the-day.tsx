@@ -37,8 +37,6 @@ export function WordOfTheDay() {
     const fetchWord = useCallback(() => {
         setLoading(true);
         try {
-            // In a real app, this might come from Firestore.
-            // For now, we'll pick a random word daily and store it in localStorage.
             const today = new Date().toDateString();
             const storedWord = localStorage.getItem('wordOfDay');
             const storedDate = localStorage.getItem('wordOfDayDate');
@@ -88,13 +86,25 @@ export function WordOfTheDay() {
                     <Skeleton className="h-6 w-3/4" />
                     <Skeleton className="h-4 w-1/2" />
                 </CardHeader>
-                <CardContent className="grid md:grid-cols-2 gap-6">
-                   <div className="space-y-4">
-                        <Skeleton className="h-10 w-3/4" />
-                        <Skeleton className="h-4 w-full" />
-                        <Skeleton className="h-4 w-5/6 mt-2" />
-                   </div>
-                   <Skeleton className="w-full h-48 rounded-lg" />
+                <CardContent>
+                    <div className="grid md:grid-cols-2 gap-6 items-center">
+                        <div className="space-y-4">
+                            <Skeleton className="h-10 w-3/4" />
+                             <div className="space-y-2">
+                                <Skeleton className="h-4 w-1/4" />
+                                <Skeleton className="h-4 w-full" />
+                            </div>
+                             <div className="space-y-2">
+                                 <Skeleton className="h-4 w-1/4" />
+                                <Skeleton className="h-4 w-full" />
+                            </div>
+                           <div className="flex gap-2 pt-4">
+                                <Skeleton className="h-10 w-32" />
+                                <Skeleton className="h-10 w-24" />
+                            </div>
+                        </div>
+                        <Skeleton className="w-full aspect-video rounded-lg" />
+                    </div>
                 </CardContent>
             </Card>
         );
@@ -136,13 +146,15 @@ export function WordOfTheDay() {
                             </div>
                         </div>
                         <div className="relative aspect-video rounded-lg overflow-hidden">
-                             <Image 
-                                src={wordEntry.imageUrl}
-                                alt={wordEntry.word}
-                                fill
-                                className="object-cover"
-                                data-ai-hint={wordEntry.imageHint}
-                             />
+                             {wordEntry.imageUrl && (
+                                <Image 
+                                    src={wordEntry.imageUrl}
+                                    alt={wordEntry.word}
+                                    fill
+                                    className="object-cover"
+                                    data-ai-hint={wordEntry.imageHint}
+                                />
+                             )}
                         </div>
                     </div>
                 ) : (
