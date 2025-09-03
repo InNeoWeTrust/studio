@@ -78,7 +78,7 @@ export default function HomePage() {
   }
 
   const MainNav = () => (
-     <nav className="flex flex-col gap-2">
+     <nav className="flex flex-col gap-2 p-4">
         {NAV_LINKS.map(link => (
             <Button key={link.href} variant="ghost" className="justify-start gap-3" asChild>
                 <Link href={link.href}>
@@ -100,8 +100,8 @@ export default function HomePage() {
                             <Menu />
                         </Button>
                     </SheetTrigger>
-                    <SheetContent side="left" className="p-4">
-                        <Link href="/" className="mb-4">
+                    <SheetContent side="left" className="p-4 sm:max-w-xs">
+                        <Link href="/" className="mb-4 flex">
                             <AppHeader />
                         </Link>
                         <MainNav />
@@ -132,22 +132,23 @@ export default function HomePage() {
         <main className="flex-1 grid md:grid-cols-[350px_1fr] overflow-hidden">
             {/* Left Panel */}
             <div className="hidden md:flex md:flex-col border-r">
-                <div className="p-4">
-                    <h2 className="text-lg font-bold">Community Alerts</h2>
+                <div className="flex-1 flex flex-col">
+                    <MainNav />
+                     <ScrollArea className="flex-1 p-4 border-t">
+                        <h2 className="text-lg font-bold mb-4">Community Alerts</h2>
+                        <div className="flex flex-col gap-2">
+                            {MOCK_ALERTS.map((alert) => (
+                            <AlertCard 
+                                key={alert.id}
+                                alert={alert} 
+                                onSelect={handleAlertSelect} 
+                                isSelected={selectedAlert?.id === alert.id} 
+                            />
+                            ))}
+                        </div>
+                    </ScrollArea>
                 </div>
-                 <ScrollArea className="flex-1 p-4">
-                    <div className="flex flex-col gap-2">
-                        {MOCK_ALERTS.map((alert) => (
-                           <AlertCard 
-                             key={alert.id}
-                             alert={alert} 
-                             onSelect={handleAlertSelect} 
-                             isSelected={selectedAlert?.id === alert.id} 
-                           />
-                        ))}
-                    </div>
-                 </ScrollArea>
-                  <div className="p-4 border-t">
+                <div className="p-4 border-t">
                     <NewsCarousel />
                 </div>
             </div>
