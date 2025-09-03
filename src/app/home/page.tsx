@@ -33,9 +33,8 @@ const NAV_LINKS = [
     { href: "/videos", icon: <Video />, text: "Live Videos" },
     { href: "/news", icon: <Newspaper />, text: "News Hub" },
     { href: "/our-earth", icon: <Globe />, text: "Our Earth" },
-    { href: "/ur-village", icon: <HeartHandshake />, text: "UR Village" },
-    { href: "/learn/rights", icon: <BookOpen />, text: "Know Your Rights"},
     { href: "/support", icon: <LifeBuoy />, text: "Support"},
+    { href: "/ur-village", icon: <HeartHandshake />, text: "UR Village" },
 ];
 
 
@@ -115,9 +114,9 @@ export default function HomePage() {
   }
 
   const MainNav = () => (
-     <nav className="flex flex-col gap-1 p-2">
-        {NAV_LINKS.map(link => (
-            <Button key={link.href} variant="ghost" size="sm" className="justify-start gap-2" asChild>
+     <nav className="flex flex-col gap-0 p-2">
+        {NAV_LINKS.sort((a,b) => a.text.localeCompare(b.text)).map(link => (
+            <Button key={link.href} variant="ghost" size="sm" className="justify-start gap-2 py-1 h-auto" asChild>
                 <Link href={link.href}>
                     {link.icon}
                     {link.text}
