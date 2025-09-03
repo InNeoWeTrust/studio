@@ -18,7 +18,7 @@ import { ChevronDown, ChevronUp } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const MAP_ID = "c1e13635b71fe112";
-const PLACEHOLDER_API_KEY = "YOUR_API_KEY_HERE";
+const API_KEY = "AIzaSyD1A6DUCeZ7XvY3nIGNANTj2tuL-0J_seA";
 
 interface MapViewProps {
   alerts: Alert[];
@@ -28,7 +28,6 @@ interface MapViewProps {
 }
 
 const MapView: FC<MapViewProps> = ({ alerts, selectedAlert, onMarkerClick, showFilters = true }) => {
-  const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
   const [filteredAlerts, setFilteredAlerts] = useState(alerts);
   const [selectedCategories, setSelectedCategories] = useState<Set<AlertCategory>>(
     new Set(ALERT_CATEGORIES)
@@ -57,7 +56,7 @@ const MapView: FC<MapViewProps> = ({ alerts, selectedAlert, onMarkerClick, showF
     setFilteredAlerts(newFilteredAlerts);
   }, [selectedCategories, alerts]);
 
-  if (!apiKey || apiKey === PLACEHOLDER_API_KEY) {
+  if (!API_KEY) {
     return (
       <div className="flex h-full w-full items-center justify-center bg-muted">
         <p className="text-center text-muted-foreground p-4">
@@ -71,7 +70,7 @@ const MapView: FC<MapViewProps> = ({ alerts, selectedAlert, onMarkerClick, showF
   }
 
   return (
-    <APIProvider apiKey={apiKey}>
+    <APIProvider apiKey={API_KEY}>
       <Map
         defaultCenter={{ lat: 39.8283, lng: -98.5795 }}
         defaultZoom={4}
@@ -206,6 +205,7 @@ const MapContent: FC<MapContentProps> = ({ alerts, selectedAlert, onMarkerClick 
 }
 
 export default MapView;
+
 
 
 
