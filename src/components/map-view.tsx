@@ -33,7 +33,7 @@ const MapView: FC<MapViewProps> = ({ alerts, selectedAlert, onMarkerClick, showF
   const [selectedCategories, setSelectedCategories] = useState<Set<AlertCategory>>(
     new Set(ALERT_CATEGORIES)
   );
-  const [isFilterVisible, setIsFilterVisible] = useState(true);
+  const [isFilterVisible, setIsFilterVisible] = useState(false);
 
   const handleCategoryChange = (
     category: AlertCategory,
@@ -206,6 +206,7 @@ const MapContent: FC<MapContentProps> = ({ alerts, selectedAlert, onMarkerClick 
 }
 
 export default MapView;
+
 
 
 
