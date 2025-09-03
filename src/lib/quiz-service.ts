@@ -14,6 +14,24 @@ export interface Quiz {
     active: boolean;
 }
 
+
+// For the new English Quiz
+export interface EnglishQuestion {
+    id: string;
+    question: string;
+    translation?: string; // e.g., "What is the English word for 'Casa'?"
+    options: string[];
+    answer: string;
+}
+
+export interface EnglishQuiz {
+    id: string;
+    title: string;
+    description: string;
+    level: 'beginner' | 'intermediate' | 'advanced';
+}
+
+
 // Note: The new component fetches data directly from Firestore.
 // This service file is now primarily for holding the type definitions.
 const MOCK_QUIZZES: Quiz[] = [

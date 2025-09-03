@@ -3,7 +3,7 @@
 
 import { useState, useMemo, useEffect, useCallback } from "react";
 import Link from 'next/link';
-import { ArrowLeft, GraduationCap, Search, SlidersHorizontal, BookOpen, CheckCircle, List, Sparkles, BrainCircuit, Bot, Code } from "lucide-react";
+import { ArrowLeft, GraduationCap, Search, SlidersHorizontal, BookOpen, CheckCircle, List, Sparkles, BrainCircuit, Bot, Code, Languages } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -22,10 +22,11 @@ import { DiverseCollegesList } from "@/components/diverse-colleges-list";
 import { Progress } from '@/components/ui/progress';
 import { LessonDialog } from '@/components/lesson-dialog';
 import type { Lesson, LessonTopic } from '@/lib/lessons-data';
+import { EnglishQuiz } from "@/components/english-quiz";
 
 
 const LOCAL_STORAGE_KEY_PROFILE = "voz-user-profile";
-const EDUCATION_TABS = [...SCHOLARSHIP_CATEGORIES, 'AI & Coding'] as const;
+const EDUCATION_TABS = [...SCHOLARSHIP_CATEGORIES, 'AI & Coding', 'Learn English'] as const;
 type EducationTab = typeof EDUCATION_TABS[number];
 
 
@@ -273,6 +274,41 @@ export default function EducationPage() {
                 </div>
             );
         }
+
+        if (tab === 'Learn English') {
+            return (
+                <div className="max-w-4xl mx-auto space-y-8 p-4 md:p-8">
+                     <Card className="bg-muted/50 border-primary/20">
+                        <CardHeader>
+                            <CardTitle className="flex items-center gap-2"><Languages /> Learn English with Voz</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <p className="text-muted-foreground">
+                                Welcome to your personal English learning space! Start with the beginner's vocabulary quiz and track your progress. More lessons and games are coming soon!
+                            </p>
+                        </CardContent>
+                    </Card>
+                    
+                    <Card>
+                        <CardHeader>
+                            <CardTitle>Beginner Vocabulary Quiz</CardTitle>
+                             <CardDescription>Test your knowledge of common English words. Earn XP and unlock badges!</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <EnglishQuiz />
+                        </CardContent>
+                    </Card>
+                     <Card>
+                        <CardHeader>
+                            <CardTitle>Word of the Day</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                            <p className="text-muted-foreground">This feature is coming soon!</p>
+                        </CardContent>
+                    </Card>
+                </div>
+            );
+        }
         
         const scholarships = filteredAndSortedScholarships(tab as ScholarshipCategory);
         
@@ -353,7 +389,7 @@ export default function EducationPage() {
             <main className="flex-1 overflow-y-auto">
                  <Tabs defaultValue={EDUCATION_TABS[0]} className="h-full flex flex-col">
                     <div className="p-4 border-b">
-                        <TabsList className="grid w-full grid-cols-4 lg:grid-cols-7">
+                        <TabsList className="grid w-full grid-cols-4 lg:grid-cols-8">
                             {EDUCATION_TABS.map((category) => (
                                 <TabsTrigger key={category} value={category}>{category}</TabsTrigger>
                             ))}
