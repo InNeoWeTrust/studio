@@ -23,6 +23,7 @@ import { Progress } from '@/components/ui/progress';
 import { LessonDialog } from '@/components/lesson-dialog';
 import type { Lesson, LessonTopic } from '@/lib/lessons-data';
 import { EnglishQuiz } from "@/components/english-quiz";
+import { WordOfTheDay } from "@/components/word-of-the-day";
 
 
 const LOCAL_STORAGE_KEY_PROFILE = "voz-user-profile";
@@ -289,23 +290,18 @@ export default function EducationPage() {
                         </CardContent>
                     </Card>
                     
-                    <Card>
-                        <CardHeader>
-                            <CardTitle>Beginner Vocabulary Quiz</CardTitle>
-                             <CardDescription>Test your knowledge of common English words. Earn XP and unlock badges!</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <EnglishQuiz />
-                        </CardContent>
-                    </Card>
-                     <Card>
-                        <CardHeader>
-                            <CardTitle>Word of the Day</CardTitle>
-                        </CardHeader>
-                        <CardContent>
-                            <p className="text-muted-foreground">This feature is coming soon!</p>
-                        </CardContent>
-                    </Card>
+                    <div className="grid md:grid-cols-2 gap-8 items-start">
+                        <Card>
+                            <CardHeader>
+                                <CardTitle>Beginner Vocabulary Quiz</CardTitle>
+                                <CardDescription>Test your knowledge of common English words. Earn XP and unlock badges!</CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                <EnglishQuiz quizId="english-vocab-beginner" />
+                            </CardContent>
+                        </Card>
+                        <WordOfTheDay />
+                    </div>
                 </div>
             );
         }

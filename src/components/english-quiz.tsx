@@ -8,18 +8,37 @@ import { Progress } from '@/components/ui/progress';
 import { CheckCircle, XCircle, Award, RotateCw, Sparkles, Star } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Skeleton } from './ui/skeleton';
-import { getFirestore, doc, getDoc, setDoc, serverTimestamp, runTransaction } from "firebase/firestore";
+import { getFirestore, doc, getDoc, setDoc, serverTimestamp, runTransaction, collection, getDocs } from "firebase/firestore";
 import { useAuth } from "@/hooks/use-auth";
-import type { EnglishQuiz, EnglishQuestion } from '@/lib/quiz-service';
+import type { EnglishQuiz as EnglishQuizType, EnglishQuestion } from '@/lib/quiz-service';
 import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
+
+function shuffle(array: any[]) {
+    let currentIndex = array.length,  randomIndex;
+  
+    // While there remain elements to shuffle.
+    while (currentIndex > 0) {
+  
+      // Pick a remaining element.
+      randomIndex = Math.floor(Math.random() * currentIndex);
+      currentIndex--;
+  
+      // And swap it with the current element.
+      [array[currentIndex], array[randomIndex]] = [
+        array[randomIndex], array[currentIndex]];
+    }
+  
+    return array;
+}
 
 export function EnglishQuiz({ quizId = "english-vocab-beginner" }) {
   const { user } = useAuth();
   const { toast } = useToast();
   const router = useRouter();
   
-  const [quiz, setQuiz] = useState<EnglishQuiz | null>(null);
+  const [quizInfo, setQuizInfo] = useState<EnglishQuizType | null>(null);
+  const [allWords, setAllWords] = useState<string[]>([]);
   const [questions, setQuestions] = useState<EnglishQuestion[]>([]);
   const [loading, setLoading] = useState(true);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
@@ -31,6 +50,31 @@ export function EnglishQuiz({ quizId = "english-vocab-beginner" }) {
   const [xpSummary, setXpSummary] = useState({ base: 0, bonus: 0, newBadges: [] as string[] });
   const [userProfile, setUserProfile] = useState({ xp: 0, level: 1, badges: [] as string[] });
 
+
+  const generateQuestions = useCallback((vocab: Record<string, string[]>, words: string[]) => {
+    const categories = Object.keys(vocab);
+    const shuffledWords = shuffle([...words]).slice(0, 10);
+
+    const generatedQuestions: EnglishQuestion[] = shuffledWords.map((word, index) => {
+        // Find the correct category for the word
+        const correctCategory = categories.find(cat => vocab[cat].includes(word));
+
+        // Get 3 other random categories
+        const otherCategories = shuffle(categories.filter(cat => cat !== correctCategory)).slice(0, 3);
+        
+        const options = shuffle([...otherCategories, correctCategory!]);
+
+        return {
+            id: `q-${index}`,
+            question: `Which category does the word "${word}" belong to?`,
+            options: options,
+            answer: correctCategory!,
+        };
+    });
+
+    setQuestions(generatedQuestions);
+  }, []);
+
   const fetchQuizAndUser = useCallback(async () => {
     if (!user) {
         setLoading(false);
@@ -40,34 +84,43 @@ export function EnglishQuiz({ quizId = "english-vocab-beginner" }) {
     try {
         const db = getFirestore();
         const quizRef = doc(db, "quizzes", quizId);
-        const questionsRef = collection(db, `quizzes/${quizId}/questions`);
+        const vocabCollectionRef = collection(db, 'vocabulary');
         const userRef = doc(db, "users", user.uid);
         
-        const [quizSnap, questionsSnap, userSnap] = await Promise.all([
+        const [quizSnap, vocabSnap, userSnap] = await Promise.all([
             getDoc(quizRef),
-            getDocs(questionsRef),
+            getDocs(vocabCollectionRef),
             getDoc(userRef),
         ]);
 
         if (quizSnap.exists()) {
-            setQuiz(quizSnap.data() as EnglishQuiz);
+            setQuizInfo(quizSnap.data() as EnglishQuizType);
         }
-        if (!questionsSnap.empty) {
-            setQuestions(questionsSnap.docs.map(d => ({id: d.id, ...d.data()}) as EnglishQuestion));
-        }
+
         if (userSnap.exists()) {
             setUserProfile(userSnap.data() as any);
         } else {
-            // Create a default profile if one doesn't exist
             await setDoc(userRef, { xp: 0, level: 1, badges: [], createdAt: serverTimestamp() });
         }
+
+        if (!vocabSnap.empty) {
+            const vocabData: Record<string, string[]> = {};
+            let allWordsList: string[] = [];
+            vocabSnap.forEach(doc => {
+                vocabData[doc.id] = doc.data().words;
+                allWordsList = [...allWordsList, ...doc.data().words];
+            });
+            setAllWords(allWordsList);
+            generateQuestions(vocabData, allWordsList);
+        }
+
     } catch (error) {
         console.error("Error fetching data:", error);
         toast({ variant: "destructive", title: "Error", description: "Could not load the quiz or user profile." });
     } finally {
         setLoading(false);
     }
-  }, [user, quizId, toast]);
+  }, [user, quizId, toast, generateQuestions]);
 
   useEffect(() => {
     fetchQuizAndUser();
@@ -210,7 +263,7 @@ export function EnglishQuiz({ quizId = "english-vocab-beginner" }) {
 
   if (loading) return <QuizSkeleton />;
   if (!user) return <p className="p-4 text-center text-muted-foreground">Please log in to play the quiz.</p>;
-  if (!quiz || questions.length === 0) return <p className="p-4 text-center text-muted-foreground">This quiz is not available. Please try again later.</p>;
+  if (!quizInfo || questions.length === 0) return <p className="p-4 text-center text-muted-foreground">This quiz is not available. Please try again later.</p>;
 
   const currentQuestion = questions[currentQuestionIndex];
   const progress = ((currentQuestionIndex + 1) / questions.length) * 100;
@@ -262,7 +315,7 @@ export function EnglishQuiz({ quizId = "english-vocab-beginner" }) {
 
   return (
     <div>
-        <h3 className="text-lg font-bold mb-1">{quiz.title}</h3>
+        <h3 className="text-lg font-bold mb-1">{quizInfo.title}</h3>
         <div className="flex items-center gap-4 mb-4">
             <Progress value={progress} className="w-full" />
             <span className="text-sm font-medium text-muted-foreground whitespace-nowrap">

@@ -19,7 +19,7 @@ export interface Quiz {
 export interface EnglishQuestion {
     id: string;
     question: string;
-    translation?: string; // e.g., "What is the English word for 'Casa'?"
+    translation?: string;
     options: string[];
     answer: string;
 }
@@ -30,6 +30,20 @@ export interface EnglishQuiz {
     description: string;
     level: 'beginner' | 'intermediate' | 'advanced';
 }
+
+export type VocabCategory =
+  | 'foods'
+  | 'house-parts'
+  | 'family-members'
+  | 'weather'
+  | 'pets'
+  | 'drinks'
+  | 'countries'
+  | 'jobs-occupations'
+  | 'school-education'
+  | 'internet'
+  | 'law-order'
+  | 'computer-software';
 
 
 // Note: The new component fetches data directly from Firestore.

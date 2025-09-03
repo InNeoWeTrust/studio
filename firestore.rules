@@ -1,27 +1,67 @@
 rules_version = '2';
+
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Quizzes are public to read, but only admins can write them
-    match /eco_quizzes/{quizId} {
+  
+    // Allow public read-only access to alerts, news, and official groups
+    match /alerts/{alertId} {
       allow read: if true;
-      allow write: if isAdmin();
+      allow write: if false; // Only backend functions can write
     }
-    
-    // Users can read any leaderboard scores
-    // Users can only write to their own score document
-    match /leaderboards/{game}/{scores}/{uid} {
+    match /environmentNews/{newsId} {
       allow read: if true;
+      allow write: if false; // Only backend functions write
+    }
+     match /groups/{groupId} {
+      allow read: if true;
+      allow write: if request.auth != null && request.auth.uid == resource.data.createdBy; // Creator can edit
+    }
+    match /groups/{groupId} {
+      // Any authenticated user can join a group
+      allow update: if request.auth != null && 'members' in request.resource.data && !(request.auth.uid in resource.data.members);
+    }
+     match /resources/{resourceId} {
+      allow read: if true;
+      allow write: if false; // Managed content
+    }
+     match /eco_quizzes/{quizId} {
+      allow read: if true;
+      allow write: if false;
+    }
+     match /leaderboards/eco_quiz/scores/{uid} {
+      allow read: if true;
+      // Users can only write to their own score document
       allow write: if request.auth != null && request.auth.uid == uid;
     }
-    
-    // Users can only read and write their own game state
-    match /users/{uid}/game_state/{doc} {
-      allow read, write: if request.auth != null && request.auth.uid == uid;
+    match /leaderboards/eco_quiz_top/summary {
+        allow read: if true;
+        allow write: if false; // Only backend can write
     }
-
-    // Helper function to check for admin role
-    function isAdmin() {
-      return request.auth != null && request.auth.token.admin == true;
+     match /reports/{reportId} {
+      // Only authenticated users can create reports
+      allow create: if request.auth != null;
+      // Users cannot read others' reports, but backend can
+      allow read, write: if false;
+    }
+     // User-specific data
+    match /users/{userId}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+     // Conversations for support chat
+    match /conversations/{conversationId} {
+      allow read, create, update: if request.auth != null && request.auth.uid == resource.data.userId;
+    }
+    match /quizzes/{quizId} {
+      allow read: if true;
+      allow write: if false; // Only admin can write
+    }
+     match /quizzes/{quizId}/questions/{questionId} {
+      allow read: if true;
+      allow write: if false;
+    }
+     match /vocabulary/{docId} {
+        allow read: if true;
+        allow write: if false; // Managed content
     }
   }
 }
