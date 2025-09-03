@@ -1,13 +1,12 @@
 
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { AppHeader } from '@/components/app-header';
 
 export default function WelcomePage() {
   return (
     <div className="flex flex-col items-center justify-center h-screen bg-background">
       <div className="text-center">
-        <AppHeader />
+        <h1 className="text-5xl font-bold tracking-tight">Voz</h1>
         <p className="mt-4 text-lg text-muted-foreground">
           Your community safety network.
         </p>
