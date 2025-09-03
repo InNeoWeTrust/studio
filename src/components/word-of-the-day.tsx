@@ -31,7 +31,6 @@ export function WordOfTheDay() {
                 
                 if (vocabSnap.empty) {
                     setWord(null);
-                    // Don't throw an error, just handle the empty state gracefully
                 } else {
                     let allWords: string[] = [];
                     vocabSnap.forEach(doc => {
