@@ -3,7 +3,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Search, Shield, LifeBuoy } from 'lucide-react';
+import { ArrowLeft, Search, Shield, LifeBuoy, ShieldCheck, ExternalLink } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -82,6 +82,44 @@ export default function DetaineeFinderPage() {
               This tool provides access to public information from U.S. government databases, including ICE and the Federal Bureau of Prisons. Voz does not store, modify, or verify this data. All information is handled securely. We strongly advise confirming all details with official legal representatives before taking any action.
             </AlertDescription>
           </Alert>
+
+          <Card>
+                <CardHeader>
+                    <div className="flex items-start gap-4">
+                        <div className="p-3 bg-primary/10 text-primary rounded-lg shrink-0">
+                             <ShieldCheck />
+                        </div>
+                        <div>
+                            <CardTitle>Your Protest Rules and Law</CardTitle>
+                            <CardDescription className="mt-1">Know your rights. Here are essential resources for immigrants and protestors in the U.S.</CardDescription>
+                        </div>
+                    </div>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                    <div className="p-4 border rounded-lg flex items-center justify-between">
+                        <div>
+                            <h3 className="font-semibold">10 Things Noncitizen Protestors Need to Know</h3>
+                            <p className="text-sm text-muted-foreground">From the Immigrant Legal Resource Center (ILRC)</p>
+                        </div>
+                        <Button asChild>
+                            <a href="https://www.ilrc.org/resources/10-things-noncitizen-protestors-need-know" target="_blank" rel="noopener noreferrer">
+                                Read Now <ExternalLink className="ml-2"/>
+                            </a>
+                        </Button>
+                    </div>
+                     <div className="p-4 border rounded-lg flex items-center justify-between">
+                        <div>
+                            <h3 className="font-semibold">Know Your Rights: Immigrants' Rights</h3>
+                            <p className="text-sm text-muted-foreground">From the American Civil Liberties Union (ACLU)</p>
+                        </div>
+                        <Button asChild>
+                           <a href="https://www.aclu.org/know-your-rights/immigrants-rights" target="_blank" rel="noopener noreferrer">
+                                View Guide <ExternalLink className="ml-2"/>
+                            </a>
+                        </Button>
+                    </div>
+                </CardContent>
+            </Card>
 
           <Card>
             <CardHeader>
