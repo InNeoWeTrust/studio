@@ -205,8 +205,3 @@ const MapContent: FC<MapContentProps> = ({ alerts, selectedAlert, onMarkerClick 
 }
 
 export default MapView;
-
-
-
-
-
