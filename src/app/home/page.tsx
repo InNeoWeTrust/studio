@@ -131,7 +131,7 @@ export default function HomePage() {
 
         <main className="flex-1 grid md:grid-cols-[350px_1fr] overflow-hidden">
             {/* Left Panel */}
-            <div className="hidden md:flex md:flex-col border-r">
+            <div className="hidden md:flex md:flex-col border-r sidebar">
                 <div className="flex-1 flex flex-col">
                     <MainNav />
                      <ScrollArea className="flex-1 p-4 border-t">
