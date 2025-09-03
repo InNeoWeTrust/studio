@@ -30,19 +30,20 @@ export function WordOfTheDay() {
                 const vocabSnap = await getDocs(vocabCollectionRef);
                 
                 if (vocabSnap.empty) {
-                    throw new Error("Vocabulary collection is empty.");
+                    setWord(null);
+                    // Don't throw an error, just handle the empty state gracefully
+                } else {
+                    let allWords: string[] = [];
+                    vocabSnap.forEach(doc => {
+                        allWords = [...allWords, ...doc.data().words];
+                    });
+    
+                    const randomWord = allWords[Math.floor(Math.random() * allWords.length)];
+                    setWord(randomWord);
+    
+                    localStorage.setItem('wordOfDay', randomWord);
+                    localStorage.setItem('wordOfDayDate', today);
                 }
-
-                let allWords: string[] = [];
-                vocabSnap.forEach(doc => {
-                    allWords = [...allWords, ...doc.data().words];
-                });
-
-                const randomWord = allWords[Math.floor(Math.random() * allWords.length)];
-                setWord(randomWord);
-
-                localStorage.setItem('wordOfDay', randomWord);
-                localStorage.setItem('wordOfDayDate', today);
             }
         } catch (error) {
             console.error("Error fetching word of the day:", error);
@@ -133,3 +134,5 @@ export function WordOfTheDay() {
         </Card>
     );
 }
+
+    

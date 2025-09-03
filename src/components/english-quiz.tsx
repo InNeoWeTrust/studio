@@ -52,6 +52,10 @@ export function EnglishQuiz({ quizId = "english-vocab-beginner" }) {
 
 
   const generateQuestions = useCallback((vocab: Record<string, string[]>, words: string[]) => {
+    if (words.length === 0) {
+      setQuestions([]);
+      return;
+    }
     const categories = Object.keys(vocab);
     const shuffledWords = shuffle([...words]).slice(0, 10);
 
@@ -103,16 +107,16 @@ export function EnglishQuiz({ quizId = "english-vocab-beginner" }) {
             await setDoc(userRef, { xp: 0, level: 1, badges: [], createdAt: serverTimestamp() });
         }
 
+        const vocabData: Record<string, string[]> = {};
+        let allWordsList: string[] = [];
         if (!vocabSnap.empty) {
-            const vocabData: Record<string, string[]> = {};
-            let allWordsList: string[] = [];
             vocabSnap.forEach(doc => {
                 vocabData[doc.id] = doc.data().words;
                 allWordsList = [...allWordsList, ...doc.data().words];
             });
-            setAllWords(allWordsList);
-            generateQuestions(vocabData, allWordsList);
         }
+        setAllWords(allWordsList);
+        generateQuestions(vocabData, allWordsList);
 
     } catch (error) {
         console.error("Error fetching data:", error);
@@ -390,3 +394,5 @@ const QuizSkeleton = () => (
         </Card>
     </div>
 );
+
+    
