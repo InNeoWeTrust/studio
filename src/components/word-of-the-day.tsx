@@ -3,46 +3,50 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { getFirestore, collection, getDocs } from 'firebase/firestore';
 import { Skeleton } from './ui/skeleton';
-import { Volume2, Bookmark, Share2 } from 'lucide-react';
+import { Volume2 } from 'lucide-react';
 import { Button } from './ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { ShareButton } from './share-button';
 
+// Enhanced vocabulary list with definitions and examples, hardcoded as a fallback.
+const FALLBACK_VOCAB = [
+    { word: "Community", definition: "A group of people living in the same place or having a particular characteristic in common.", example: "The local community organized a park cleanup." },
+    { word: "Advocate", definition: "A person who publicly supports or recommends a particular cause or policy.", example: "She is a strong advocate for immigrant rights." },
+    { word: "Resilience", definition: "The capacity to recover quickly from difficulties; toughness.", example: "The community showed great resilience after the storm." },
+    { word: "Solidarity", definition: "Unity or agreement of feeling or action, especially among individuals with a common interest.", example: "The protest was an act of solidarity with the workers." },
+    { word: "Empower", definition: "To give someone the authority or power to do something; to make someone stronger and more confident.", example: "The workshops aim to empower local entrepreneurs." },
+    { word: "Justice", definition: "Just behavior or treatment; the quality of being fair and reasonable.", example: "They are fighting for social justice for all." },
+    { word: "Dialogue", definition: "A conversation between two or more people as a feature of a book, play, or film.", example: "Open dialogue is essential for understanding." },
+];
+
+type WordEntry = {
+    word: string;
+    definition: string;
+    example: string;
+};
+
 export function WordOfTheDay() {
-    const [word, setWord] = useState<string | null>(null);
+    const [wordEntry, setWordEntry] = useState<WordEntry | null>(null);
     const [loading, setLoading] = useState(true);
     const { toast } = useToast();
 
-    const fetchWord = useCallback(async () => {
+    const fetchWord = useCallback(() => {
         setLoading(true);
-        const db = getFirestore();
         try {
             const today = new Date().toDateString();
             const storedWord = localStorage.getItem('wordOfDay');
             const storedDate = localStorage.getItem('wordOfDayDate');
 
             if (storedWord && storedDate === today) {
-                setWord(storedWord);
+                setWordEntry(JSON.parse(storedWord));
             } else {
-                const vocabCollectionRef = collection(db, 'vocabulary');
-                const vocabSnap = await getDocs(vocabCollectionRef);
-                
-                if (vocabSnap.empty) {
-                    setWord(null);
-                } else {
-                    let allWords: string[] = [];
-                    vocabSnap.forEach(doc => {
-                        allWords = [...allWords, ...doc.data().words];
-                    });
-    
-                    const randomWord = allWords[Math.floor(Math.random() * allWords.length)];
-                    setWord(randomWord);
-    
-                    localStorage.setItem('wordOfDay', randomWord);
-                    localStorage.setItem('wordOfDayDate', today);
-                }
+                // Use the fallback list to select a random word
+                const randomEntry = FALLBACK_VOCAB[Math.floor(Math.random() * FALLBACK_VOCAB.length)];
+                setWordEntry(randomEntry);
+
+                localStorage.setItem('wordOfDay', JSON.stringify(randomEntry));
+                localStorage.setItem('wordOfDayDate', today);
             }
         } catch (error) {
             console.error("Error fetching word of the day:", error);
@@ -61,9 +65,9 @@ export function WordOfTheDay() {
     }, [fetchWord]);
     
     const handlePronunciation = () => {
-        if (!word) return;
+        if (!wordEntry) return;
         try {
-            const utterance = new SpeechSynthesisUtterance(word);
+            const utterance = new SpeechSynthesisUtterance(wordEntry.word);
             utterance.lang = 'en-US';
             window.speechSynthesis.speak(utterance);
         } catch (error) {
@@ -99,16 +103,16 @@ export function WordOfTheDay() {
                 <CardDescription>Expand your vocabulary one word at a time.</CardDescription>
             </CardHeader>
             <CardContent>
-                {word ? (
+                {wordEntry ? (
                     <div className="space-y-4">
-                        <h3 className="text-3xl font-bold text-primary capitalize">{word}</h3>
+                        <h3 className="text-3xl font-bold text-primary capitalize">{wordEntry.word}</h3>
                         <div>
                             <p className="font-semibold">Definition:</p>
-                            <p className="text-muted-foreground">Definitions coming soon!</p>
+                            <p className="text-muted-foreground">{wordEntry.definition}</p>
                         </div>
                         <div>
                             <p className="font-semibold">Example:</p>
-                            <p className="text-muted-foreground">Example sentences coming soon!</p>
+                            <p className="text-muted-foreground italic">"{wordEntry.example}"</p>
                         </div>
                         <div className="flex gap-2 pt-4">
                             <Button onClick={handlePronunciation}>
@@ -116,8 +120,8 @@ export function WordOfTheDay() {
                                 Pronounce
                             </Button>
                              <ShareButton 
-                                title={`Voz Word of the Day: ${word}`}
-                                text={`Today's word is "${word}". Learn English with Voz!`}
+                                title={`Voz Word of the Day: ${wordEntry.word}`}
+                                text={`Today's word is "${wordEntry.word}". Learn English with Voz!`}
                                 url={typeof window !== 'undefined' ? window.location.href : ''}
                                 variant="outline"
                             >
@@ -133,5 +137,3 @@ export function WordOfTheDay() {
         </Card>
     );
 }
-
-    
