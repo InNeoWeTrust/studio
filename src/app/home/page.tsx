@@ -26,7 +26,6 @@ import { Skeleton } from "@/components/ui/skeleton";
 
 
 const NAV_LINKS = [
-    { href: "/learn", icon: <CpuIcon />, text: "A.I. & Coding" },
     { href: "/groups", icon: <Users />, text: "Community Groups" },
     { href: "/detainee-finder", icon: <Shield />, text: "Detainee Finder" },
     { href: "/education", icon: <GraduationCap />, text: "Education Hub" },
