@@ -118,6 +118,17 @@ export default function DetaineeFinderPage() {
                             </a>
                         </Button>
                     </div>
+                     <div className="p-4 border rounded-lg flex items-center justify-between">
+                        <div>
+                            <h3 className="font-semibold">Know Your Rights: Protesters' Rights</h3>
+                            <p className="text-sm text-muted-foreground">From the American Civil Liberties Union (ACLU)</p>
+                        </div>
+                        <Button asChild>
+                           <a href="https://www.aclu.org/know-your-rights/protesters-rights" target="_blank" rel="noopener noreferrer">
+                                View Guide <ExternalLink className="ml-2"/>
+                            </a>
+                        </Button>
+                    </div>
                 </CardContent>
             </Card>
 
